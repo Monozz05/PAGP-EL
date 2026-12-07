@@ -1,0 +1,147 @@
+{
+  "schema_version": "3.0",
+  "id": "t0010-a001",
+  "scenario": {
+    "schema_version": "2.0",
+    "id": "p9-physics-planar-1",
+    "name": "p9-physics-planar-1",
+    "description": "Phase 9 frozen physical realization; same existing geography; no field validation.",
+    "scene_id": "dynamic-reflection",
+    "scene_sha256": "f2ba2b7158eff0b3e44f1b905b059251edbd29dde42b329ae487bac0f94ad678",
+    "purpose": "compatibility_fixture",
+    "clock": {
+      "duration_s": 4.0,
+      "step_s": 0.25
+    },
+    "solver": {
+      "scene_id": "dynamic-reflection",
+      "frequency_hz": 3500000000.0,
+      "transmit_power_dbm": 30.0,
+      "max_depth": 1,
+      "samples_per_src": 50000,
+      "max_num_paths_per_src": 100000,
+      "seed": 9201,
+      "los": true,
+      "specular_reflection": true,
+      "deterministic": true,
+      "antenna": "single_isotropic_vertical",
+      "entities": [
+        {
+          "id": "tx-01",
+          "kind": "transmitter",
+          "position_m": [
+            -8.0,
+            -8.0,
+            2.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "rx-01",
+          "kind": "receiver",
+          "position_m": [
+            3.0,
+            -8.0,
+            2.9386312014783176
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "vehicles": [],
+    "receivers": [
+      {
+        "id": "rx-01",
+        "kind": "independent",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                3.0,
+                -8.0,
+                2.9386312014783176
+              ],
+              "time_s": 0.0
+            },
+            {
+              "position_m": [
+                10.201258189532474,
+                -8.0,
+                3.738771000315259
+              ],
+              "time_s": 4.0
+            }
+          ],
+          "speed_m_s": null,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        },
+        "parent_vehicle_id": null,
+        "local_offset_m": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "antenna": "single_isotropic_vertical"
+      }
+    ]
+  },
+  "scenario_sha256": "5f47c7d26bac5bebe779de6f741756afe692c977a1aed9fcf7c7c5e0fd869360",
+  "state": "cancelled",
+  "stage": "Cancelled at frame boundary; committed research frames preserved",
+  "created_at": "2026-12-07T06:41:09.698403+00:00",
+  "updated_at": "2026-12-07T06:41:12.690681+00:00",
+  "expected_frames": 17,
+  "frames": [],
+  "error": null,
+  "request": null,
+  "packages": {
+    "numpy": "2.3.5",
+    "pydantic": "2.12.5",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0",
+    "filelock": "3.20.0",
+    "shapely": "2.1.2",
+    "sionna-rt": "2.2.1",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "cupy-cuda12x": "14.2.0",
+    "cuda-toolkit": "12.9.2.0"
+  },
+  "adapter": "cuda_ad_mono_polarized",
+  "gpu_memory": {},
+  "timings_s": {
+    "worker_preflight_before_gpu_imports": 0.01336099999025464,
+    "worker_gpu_imports": 2.1928202998824418,
+    "scene_initialization": 0.18524860008619726,
+    "cpu_surface_index_initialization": 0.0032458000350743532,
+    "worker_wall_total": 2.4115903999190778
+  },
+  "worker_pid": 55612,
+  "update_mechanism": "Selectable visibility backend; unchanged CPU method/physics; Sionna FULL",
+  "execution": {
+    "backend": "CPU",
+    "strict": true,
+    "block_size": 128,
+    "max_pairs": 2000000,
+    "memory_limit_mb": 256
+  },
+  "method": {
+    "id": "DISTANCE",
+    "refresh_interval": null,
+    "refresh_on_invalidation": false,
+    "explicit_refresh_frames": [],
+    "max_cache_entries": 5000
+  },
+  "method_sha256": "d8f5bf49a0c3b06058f128669ac1ccef1640d163dee297e02a122a2441ecf58c",
+  "reference_recording_guard_active": true
+}
