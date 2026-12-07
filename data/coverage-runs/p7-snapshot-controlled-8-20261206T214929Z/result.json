@@ -1,0 +1,257 @@
+{
+  "schema_version": "7.0",
+  "id": "p7-snapshot-controlled-8-20261206T214929Z",
+  "cache_key": "5accd0b011bb694d81d08ae91eee613184ac9218d9c6d1c68f79b5d90eb9826b",
+  "config": {
+    "schema_version": "7.0",
+    "scene_id": "dynamic-obstruction",
+    "source_kind": "research",
+    "source_run": "p3-los-obstruction-distance-k4-20261206T164652Z",
+    "source_frame": 8,
+    "center_m": [
+      0.0,
+      0.0
+    ],
+    "size_m": [
+      40.0,
+      30.0
+    ],
+    "height_m": 1.5,
+    "cell_size_m": 2.0,
+    "samples_per_tx": 500000,
+    "seed": 42,
+    "max_depth": 0,
+    "los": true,
+    "specular_reflection": true,
+    "frequency_hz": 3500000000.0,
+    "transmitters": [
+      {
+        "id": "tx-01",
+        "position_m": [
+          -10.0,
+          0.0,
+          1.5
+        ],
+        "power_dbm": 30.0
+      }
+    ],
+    "antenna": "single_isotropic_vertical",
+    "receiver": "ideal_matched_noncoherent_cell_average"
+  },
+  "source": {
+    "kind": "research",
+    "run": "p3-los-obstruction-distance-k4-20261206T164652Z",
+    "frame": 8,
+    "state_sha256": "ce6c40758c517e2687b0b7419ada457feae412eed684bc4b27e62767ffd4f7bb",
+    "frame_sha256": "c3b732f0151acb4774164b9ddbf02226293aa9055ef4257663d89632de71303e",
+    "vehicles": [
+      {
+        "id": "van-01",
+        "model": "van",
+        "color": "#32aabb",
+        "dimensions_m": [
+          4.8,
+          2.0,
+          2.8
+        ],
+        "material_id": "vehicle-metal",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                0.0,
+                -7.0,
+                0.0
+              ],
+              "time_s": 0.0
+            },
+            {
+              "position_m": [
+                0.0,
+                7.0,
+                0.0
+              ],
+              "time_s": 4.0
+            }
+          ],
+          "speed_m_s": null,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        }
+      }
+    ],
+    "poses": [
+      {
+        "id": "van-01",
+        "kind": "vehicle",
+        "position_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation_rad": [
+          1.5707963267948966,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "scene_sha256": "c8a154d5c49c4f2d0154e51987026492132aaf41a2d8f152b511ca63d45dd0df",
+  "geometry_sha256": "760ecf2afb141b4c7923e5f62e2e40efaa48c3a3ddb31993ba50c02069f2dee2",
+  "solver_versions": {
+    "sionna-rt": "2.2.1",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0"
+  },
+  "shape": [
+    1,
+    15,
+    20
+  ],
+  "grid": {
+    "rows": 15,
+    "cols": 20,
+    "effective_size_m": [
+      40.0,
+      30.0
+    ],
+    "orientation_rad": [
+      0,
+      0,
+      0
+    ],
+    "row_direction": "north",
+    "column_direction": "east",
+    "binary": "little-endian float32 transmitter,row,column C order"
+  },
+  "settings": {
+    "center": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "orientation": [
+      0,
+      0,
+      0
+    ],
+    "size": [
+      40.0,
+      30.0
+    ],
+    "cell_size": [
+      2.0,
+      2.0
+    ],
+    "samples_per_tx": 500000,
+    "max_depth": 0,
+    "seed": 42,
+    "los": true,
+    "specular_reflection": true,
+    "diffuse_reflection": false,
+    "refraction": false,
+    "diffraction": false,
+    "edge_diffraction": false,
+    "rr_depth": -1
+  },
+  "files": {
+    "arrays.npz": {
+      "bytes": 1614,
+      "sha256": "d5de1ac9f9f390808f951e0e1deef1494fdcb29207abdd028a0126e864f59836"
+    },
+    "gain.f32": {
+      "bytes": 1200,
+      "sha256": "23f5a9f45bfbd7d3092238eac04a240b4b6f7eaec8da00c15287530a95a9ca46"
+    },
+    "status.u8": {
+      "bytes": 300,
+      "sha256": "f4ddb0ecba4aabc4f031d197931e7be0c2d29c493e7764a6bbba581b835fa7d6"
+    },
+    "mask.u8": {
+      "bytes": 300,
+      "sha256": "4d589f89bf33fb54046b592c71fd621ba0c80f192151f4b1d08b0ee0baafd2eb"
+    }
+  },
+  "statistics": {
+    "tx-01": {
+      "all": {
+        "eligible_cells": 300,
+        "valid_estimate_cells": 300,
+        "positive_cells": 2,
+        "zero_estimate_cells": 298,
+        "unavailable_cells": 0,
+        "min_dbm": -3.5353884562186275,
+        "max_dbm": -2.177152892122284,
+        "median_positive_dbm": -2.8562706741704558,
+        "p10_positive_dbm": -3.3995648998089933,
+        "p90_positive_dbm": -2.312976448531918,
+        "mean_linear_w": 3.4959881061998506e-06,
+        "threshold_dbm": -90,
+        "above_threshold_area_m2": 8.0,
+        "eligible_area_m2": 1200.0,
+        "percent_eligible_above": 0.6666666666666666,
+        "weak_estimated_area_m2": 1192.0,
+        "denominator": "Full cells whose centers are inside requested bounds; optional outdoor mask excludes footprint-intersecting cells. Zero estimates included; unknown values excluded from numerical mean."
+      },
+      "outdoor": {
+        "eligible_cells": 300,
+        "valid_estimate_cells": 300,
+        "positive_cells": 2,
+        "zero_estimate_cells": 298,
+        "unavailable_cells": 0,
+        "min_dbm": -3.5353884562186275,
+        "max_dbm": -2.177152892122284,
+        "median_positive_dbm": -2.8562706741704558,
+        "p10_positive_dbm": -3.3995648998089933,
+        "p90_positive_dbm": -2.312976448531918,
+        "mean_linear_w": 3.4959881061998506e-06,
+        "threshold_dbm": -90,
+        "above_threshold_area_m2": 8.0,
+        "eligible_area_m2": 1200.0,
+        "percent_eligible_above": 0.6666666666666666,
+        "weak_estimated_area_m2": 1192.0,
+        "denominator": "Full cells whose centers are inside requested bounds; optional outdoor mask excludes footprint-intersecting cells. Zero estimates included; unknown values excluded from numerical mean."
+      }
+    }
+  },
+  "geometry_adapter_max_error_m": 9.536743172944284e-08,
+  "validity": {
+    "0": "positive estimate",
+    "1": "zero estimate; sampling coverage unknown; logarithm undefined",
+    "2": "numerical failure",
+    "hit_counts": "unavailable in public API"
+  },
+  "timings_s": {
+    "scene_setup_and_initialization": 2.7017432001885027,
+    "solver": 0.02993279998190701,
+    "extraction": 0.010795699898153543,
+    "masks_statistics": 0.0008700999896973372,
+    "serialization_storage": 0.01981179998256266,
+    "total": 2.7649292000569403
+  },
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "device_used_mib": 0.0,
+    "device_total_mib": 6144.0,
+    "driver": "621.14",
+    "scope": "device-wide instantaneous sample, not worker allocation or peak",
+    "unavailable_reason": null
+  },
+  "gpu_after": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "device_used_mib": 221.0,
+    "device_total_mib": 6144.0,
+    "driver": "621.14",
+    "scope": "device-wide instantaneous sample, not worker allocation or peak",
+    "unavailable_reason": null
+  },
+  "assumptions": [
+    "Native Sionna noncoherent cell-average gain; ideal polarization-matched receiver, not vertical point receiver",
+    "Outdoor mask excludes any building footprint intersection regardless of height; analysis choice only",
+    "No hit-count confidence; zero estimate is not evidence of physical absence",
+    "No SINR/noise/network model",
+    "No incremental CUDA acceleration claim"
+  ]
+}
