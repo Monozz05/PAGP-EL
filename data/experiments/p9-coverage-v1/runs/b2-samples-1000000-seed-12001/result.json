@@ -1,0 +1,201 @@
+{
+  "schema_version": "7.0",
+  "id": "b2-samples-1000000-seed-12001",
+  "cache_key": "436eb579b7868a34d8a0a01aef1b8e2e95b3d0aa8b61eb760fadb2a8261cfd2e",
+  "config": {
+    "schema_version": "7.0",
+    "scene_id": "bengaluru-indiranagar-1200",
+    "source_kind": "static",
+    "source_run": null,
+    "source_frame": 0,
+    "center_m": [
+      0.0,
+      0.0
+    ],
+    "size_m": [
+      1000.0,
+      1000.0
+    ],
+    "height_m": 1.5,
+    "cell_size_m": 5.0,
+    "samples_per_tx": 1000000,
+    "seed": 12001,
+    "max_depth": 1,
+    "los": true,
+    "specular_reflection": true,
+    "frequency_hz": 3500000000.0,
+    "transmitters": [
+      {
+        "id": "tx-01",
+        "position_m": [
+          55.4284,
+          -64.1672,
+          6.0
+        ],
+        "power_dbm": 30.0
+      }
+    ],
+    "antenna": "single_isotropic_vertical",
+    "receiver": "ideal_matched_noncoherent_cell_average"
+  },
+  "source": null,
+  "scene_sha256": "019ea7226a0a96d08b67b0dacdbbf64fae8ad6dd0b5f510fae2ca0d91c3e97d9",
+  "geometry_sha256": "019ea7226a0a96d08b67b0dacdbbf64fae8ad6dd0b5f510fae2ca0d91c3e97d9",
+  "solver_versions": {
+    "sionna-rt": "2.2.1",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0"
+  },
+  "shape": [
+    1,
+    200,
+    200
+  ],
+  "grid": {
+    "rows": 200,
+    "cols": 200,
+    "effective_size_m": [
+      1000.0,
+      1000.0
+    ],
+    "orientation_rad": [
+      0,
+      0,
+      0
+    ],
+    "row_direction": "north",
+    "column_direction": "east",
+    "binary": "little-endian float32 transmitter,row,column C order"
+  },
+  "settings": {
+    "center": [
+      0.0,
+      0.0,
+      1.5
+    ],
+    "orientation": [
+      0,
+      0,
+      0
+    ],
+    "size": [
+      1000.0,
+      1000.0
+    ],
+    "cell_size": [
+      5.0,
+      5.0
+    ],
+    "samples_per_tx": 1000000,
+    "max_depth": 1,
+    "seed": 12001,
+    "los": true,
+    "specular_reflection": true,
+    "diffuse_reflection": false,
+    "refraction": false,
+    "diffraction": false,
+    "edge_diffraction": false,
+    "rr_depth": -1
+  },
+  "files": {
+    "arrays.npz": {
+      "bytes": 85859,
+      "sha256": "a500b4f8311eef6dd9b531ae12757c984371d0e6ae734dd99e54ab6efbe6bfd1"
+    },
+    "gain.f32": {
+      "bytes": 160000,
+      "sha256": "aab551d590bff76a952c583aacc04448b8303a9c38e8f925b0f9f0b71641b0ea"
+    },
+    "status.u8": {
+      "bytes": 40000,
+      "sha256": "a836ebc8e5fcb4c8f432069382074b524af77b3069b779211857c5153e607527"
+    },
+    "mask.u8": {
+      "bytes": 40000,
+      "sha256": "d0a14097276bb0079c080fc080dd64396bcfc16e4050de0deba05c6b74803e88"
+    }
+  },
+  "statistics": {
+    "tx-01": {
+      "all": {
+        "eligible_cells": 40000,
+        "valid_estimate_cells": 40000,
+        "positive_cells": 1472,
+        "zero_estimate_cells": 38528,
+        "unavailable_cells": 0,
+        "min_dbm": -71.65370665268154,
+        "max_dbm": -27.941927432157357,
+        "median_positive_dbm": -55.303795401251804,
+        "p10_positive_dbm": -61.30189133305468,
+        "p90_positive_dbm": -44.065862526201094,
+        "mean_linear_w": 7.739639595320813e-10,
+        "threshold_dbm": -90,
+        "above_threshold_area_m2": 36800.0,
+        "eligible_area_m2": 1000000.0,
+        "percent_eligible_above": 3.68,
+        "weak_estimated_area_m2": 963200.0,
+        "denominator": "Full cells whose centers are inside requested bounds; optional outdoor mask excludes footprint-intersecting cells. Zero estimates included; unknown values excluded from numerical mean."
+      },
+      "outdoor": {
+        "eligible_cells": 15822,
+        "valid_estimate_cells": 15822,
+        "positive_cells": 1192,
+        "zero_estimate_cells": 14630,
+        "unavailable_cells": 0,
+        "min_dbm": -71.65370665268154,
+        "max_dbm": -27.941927432157357,
+        "median_positive_dbm": -54.91116512180815,
+        "p10_positive_dbm": -60.373633488967656,
+        "p90_positive_dbm": -43.47113166007229,
+        "mean_linear_w": 1.7416937198555609e-09,
+        "threshold_dbm": -90,
+        "above_threshold_area_m2": 29800.0,
+        "eligible_area_m2": 395550.0,
+        "percent_eligible_above": 7.5338136771583875,
+        "weak_estimated_area_m2": 365750.0,
+        "denominator": "Full cells whose centers are inside requested bounds; optional outdoor mask excludes footprint-intersecting cells. Zero estimates included; unknown values excluded from numerical mean."
+      }
+    }
+  },
+  "geometry_adapter_max_error_m": 3.0515624985127943e-05,
+  "validity": {
+    "0": "positive estimate",
+    "1": "zero estimate; sampling coverage unknown; logarithm undefined",
+    "2": "numerical failure",
+    "hit_counts": "unavailable in public API"
+  },
+  "timings_s": {
+    "worker_runtime_initialization": 3.6245381999760866,
+    "scene_setup": 26.193188099889085,
+    "authoritative_snapshot_preparation": 2.3470364999957383,
+    "scene_setup_and_initialization": 29.81772629986517,
+    "solver": 0.6055427000392228,
+    "extraction": 0.021182999946177006,
+    "masks_statistics": 1.4981061001308262,
+    "serialization_storage": 0.09092919994145632,
+    "total": 32.03608509991318
+  },
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "device_used_mib": 0.0,
+    "device_total_mib": 6144.0,
+    "driver": "621.14",
+    "scope": "device-wide instantaneous sample, not worker allocation or peak",
+    "unavailable_reason": null
+  },
+  "gpu_after": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "device_used_mib": 221.0,
+    "device_total_mib": 6144.0,
+    "driver": "621.14",
+    "scope": "device-wide instantaneous sample, not worker allocation or peak",
+    "unavailable_reason": null
+  },
+  "assumptions": [
+    "Native Sionna noncoherent cell-average gain; ideal polarization-matched receiver, not vertical point receiver",
+    "Outdoor mask excludes any building footprint intersection regardless of height; analysis choice only",
+    "No hit-count confidence; zero estimate is not evidence of physical absence",
+    "No SINR/noise/network model",
+    "No incremental CUDA acceleration claim"
+  ]
+}
