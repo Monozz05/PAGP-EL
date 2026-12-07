@@ -1,0 +1,198 @@
+{
+  "schema_version": "7.0",
+  "id": "p7-urban-preview",
+  "cache_key": "ea990407dacf2a662198fc29e0c02788d5e70cf6841b897496d5c563f5ac6b2e",
+  "config": {
+    "schema_version": "7.0",
+    "scene_id": "bengaluru-indiranagar-300",
+    "source_kind": "static",
+    "source_run": null,
+    "source_frame": 0,
+    "center_m": [
+      2.0,
+      2.5
+    ],
+    "size_m": [
+      332.0,
+      331.0
+    ],
+    "height_m": 1.5,
+    "cell_size_m": 5.0,
+    "samples_per_tx": 100000,
+    "seed": 42,
+    "max_depth": 1,
+    "los": true,
+    "specular_reflection": true,
+    "frequency_hz": 3500000000.0,
+    "transmitters": [
+      {
+        "id": "tx-01",
+        "position_m": [
+          74.4694,
+          -30.6998,
+          6.0
+        ],
+        "power_dbm": 30.0
+      }
+    ],
+    "antenna": "single_isotropic_vertical",
+    "receiver": "ideal_matched_noncoherent_cell_average"
+  },
+  "source": null,
+  "scene_sha256": "e60d70022a577d2db8fec2dd0d68e6c0cf483d844d750d2deacc1cfa2884106f",
+  "geometry_sha256": "e60d70022a577d2db8fec2dd0d68e6c0cf483d844d750d2deacc1cfa2884106f",
+  "solver_versions": {
+    "sionna-rt": "2.2.1",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0"
+  },
+  "shape": [
+    1,
+    67,
+    67
+  ],
+  "grid": {
+    "rows": 67,
+    "cols": 67,
+    "effective_size_m": [
+      335.0,
+      335.0
+    ],
+    "orientation_rad": [
+      0,
+      0,
+      0
+    ],
+    "row_direction": "north",
+    "column_direction": "east",
+    "binary": "little-endian float32 transmitter,row,column C order"
+  },
+  "settings": {
+    "center": [
+      2.0,
+      2.5,
+      1.5
+    ],
+    "orientation": [
+      0,
+      0,
+      0
+    ],
+    "size": [
+      332.0,
+      331.0
+    ],
+    "cell_size": [
+      5.0,
+      5.0
+    ],
+    "samples_per_tx": 100000,
+    "max_depth": 1,
+    "seed": 42,
+    "los": true,
+    "specular_reflection": true,
+    "diffuse_reflection": false,
+    "refraction": false,
+    "diffraction": false,
+    "edge_diffraction": false,
+    "rr_depth": -1
+  },
+  "files": {
+    "arrays.npz": {
+      "bytes": 12637,
+      "sha256": "733dae2824176fbd1d057726a3f28c744996afd8974d4561cee8752b9283229b"
+    },
+    "gain.f32": {
+      "bytes": 17956,
+      "sha256": "3ede18cc351a9aaa2fa3fd1c3888a7e07b70bf95dca9139ce30f9700ac43f441"
+    },
+    "status.u8": {
+      "bytes": 4489,
+      "sha256": "d9b818e5103d1067c77bb502853891691ee38550815aed44a0f0f26286c34a1f"
+    },
+    "mask.u8": {
+      "bytes": 4489,
+      "sha256": "6d129da267786c06cc04f820d0a85fcab3af7dc6302f5d9bbe97de3a0c7ab92f"
+    }
+  },
+  "statistics": {
+    "tx-01": {
+      "all": {
+        "eligible_cells": 4489,
+        "valid_estimate_cells": 4489,
+        "positive_cells": 764,
+        "zero_estimate_cells": 3725,
+        "unavailable_cells": 0,
+        "min_dbm": -64.99353535821595,
+        "max_dbm": -28.255106887607305,
+        "median_positive_dbm": -48.730690913294644,
+        "p10_positive_dbm": -54.6229810675272,
+        "p90_positive_dbm": -40.80208134726004,
+        "mean_linear_w": 7.456301590279373e-09,
+        "threshold_dbm": -90,
+        "above_threshold_area_m2": 19100.0,
+        "eligible_area_m2": 112225.0,
+        "percent_eligible_above": 17.019380708398305,
+        "weak_estimated_area_m2": 93125.0,
+        "denominator": "Full cells whose centers are inside requested bounds; optional outdoor mask excludes footprint-intersecting cells. Zero estimates included; unknown values excluded from numerical mean."
+      },
+      "outdoor": {
+        "eligible_cells": 1976,
+        "valid_estimate_cells": 1976,
+        "positive_cells": 599,
+        "zero_estimate_cells": 1377,
+        "unavailable_cells": 0,
+        "min_dbm": -60.99543871674854,
+        "max_dbm": -28.255106887607305,
+        "median_positive_dbm": -48.23802204895684,
+        "p10_positive_dbm": -53.915787070322864,
+        "p90_positive_dbm": -39.796522528979516,
+        "mean_linear_w": 1.5579643423535932e-08,
+        "threshold_dbm": -90,
+        "above_threshold_area_m2": 14975.0,
+        "eligible_area_m2": 49400.0,
+        "percent_eligible_above": 30.313765182186234,
+        "weak_estimated_area_m2": 34425.0,
+        "denominator": "Full cells whose centers are inside requested bounds; optional outdoor mask excludes footprint-intersecting cells. Zero estimates included; unknown values excluded from numerical mean."
+      }
+    }
+  },
+  "geometry_adapter_max_error_m": 7.6132812409923645e-06,
+  "validity": {
+    "0": "positive estimate",
+    "1": "zero estimate; sampling coverage unknown; logarithm undefined",
+    "2": "numerical failure",
+    "hit_counts": "unavailable in public API"
+  },
+  "timings_s": {
+    "scene_setup_and_initialization": 7.289876200025901,
+    "solver": 0.6242263000458479,
+    "extraction": 0.021142000099644065,
+    "masks_statistics": 0.05551119986921549,
+    "serialization_storage": 0.2045381001662463,
+    "total": 8.19771090010181
+  },
+  "gpu_before": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "device_used_mib": 0.0,
+    "device_total_mib": 6144.0,
+    "driver": "621.14",
+    "scope": "device-wide instantaneous sample, not worker allocation or peak",
+    "unavailable_reason": null
+  },
+  "gpu_after": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "device_used_mib": 221.0,
+    "device_total_mib": 6144.0,
+    "driver": "621.14",
+    "scope": "device-wide instantaneous sample, not worker allocation or peak",
+    "unavailable_reason": null
+  },
+  "assumptions": [
+    "Native Sionna noncoherent cell-average gain; ideal polarization-matched receiver, not vertical point receiver",
+    "Outdoor mask excludes any building footprint intersection regardless of height; analysis choice only",
+    "No hit-count confidence; zero estimate is not evidence of physical absence",
+    "No SINR/noise/network model",
+    "No incremental CUDA acceleration claim"
+  ]
+}
