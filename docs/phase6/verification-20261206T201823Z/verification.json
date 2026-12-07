@@ -1,0 +1,88 @@
+{
+  "captured_at": "2026-12-06T20:19:02.918848+00:00",
+  "scope": "Phase 0 + Phase 1 + Phase 2 + Phase 3 + Phase 4 + Phase 5 + Phase 6 software checks; GPU and browser probes are separate evidence",
+  "checks": [
+    {
+      "name": "python-lint",
+      "command": [
+        "C:\\Users\\Manjo\\Desktop\\7thSemEL2\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.1218321998603642,
+      "log": "logs/python-lint.txt"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\Users\\Manjo\\Desktop\\7thSemEL2\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=C:\\Users\\Manjo\\Desktop\\7thSemEL2\\docs\\phase6\\verification-20261206T201823Z\\python-tests.xml"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 15.358934000134468,
+      "log": "logs/python-tests.txt"
+    },
+    {
+      "name": "pip-check",
+      "command": [
+        "C:\\Users\\Manjo\\Desktop\\7thSemEL2\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.7637924000155181,
+      "log": "logs/pip-check.txt"
+    },
+    {
+      "name": "frontend-types",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.458449499914423,
+      "log": "logs/frontend-types.txt"
+    },
+    {
+      "name": "frontend-lint",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.015834099845961,
+      "log": "logs/frontend-lint.txt"
+    },
+    {
+      "name": "frontend-tests",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "test"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.292866399977356,
+      "log": "logs/frontend-tests.txt"
+    },
+    {
+      "name": "production-build",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.248524299822748,
+      "log": "logs/production-build.txt"
+    }
+  ]
+}

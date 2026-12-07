@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "repeat": 0,
+      "segments": 265,
+      "triangles": 260,
+      "all_scalar_positive_pairs_preserved": 5975,
+      "mismatches": 0
+    },
+    {
+      "repeat": 1,
+      "segments": 265,
+      "triangles": 260,
+      "all_scalar_positive_pairs_preserved": 5975,
+      "mismatches": 0
+    },
+    {
+      "repeat": 2,
+      "segments": 265,
+      "triangles": 260,
+      "all_scalar_positive_pairs_preserved": 5975,
+      "mismatches": 0
+    }
+  ],
+  "faults": [
+    {
+      "type": "bounded capacity rejection",
+      "error": "Pair capacity exceeded: 68900 > 1"
+    },
+    {
+      "type": "strict injected failure",
+      "error": "INJECTED bounded allocation failure; no system memory exhaustion attempted"
+    }
+  ],
+  "nonfinite": "all pairs conservatively flagged for reference resolution; production validator rejects before dispatch",
+  "explicit_cpu_fallback": {
+    "schema_version": "1.0",
+    "requested": "CUDA",
+    "actual": "CPU",
+    "strict": false,
+    "config_sha256": "8b11d8cffb51d413ac84f1e62590d8827f8e50a7a1b007ee2da9b57544df8b4b",
+    "kernels": [],
+    "calls": 1,
+    "work_items": 260,
+    "segments": 1,
+    "reference_resolutions": 0,
+    "block_size": 128,
+    "max_grid_blocks": 0,
+    "precision": "float64",
+    "device_buffer_bytes": 81620,
+    "pool_reserved_bytes": 100864,
+    "timings_s": {},
+    "fallback_reasons": [
+      "CUDA operation failed; CPU resolution: MemoryError: INJECTED bounded allocation failure; no system memory exhaustion attempted"
+    ],
+    "cpu_operations": [
+      "candidate filtering/ranking",
+      "image reconstruction/finite membership",
+      "ambiguity and endpoint resolution",
+      "coefficients",
+      "scheduling",
+      "cache",
+      "serialization"
+    ],
+    "semantics": "Pair-parallel visibility; CPU resolves ambiguity and canonical first obstruction. FULL remains Sionna CUDA. Timings contain nested scopes."
+  },
+  "recovery_after_injected_failure": "passed",
+  "pool_after_close": 0,
+  "unavailable_gpu": [
+    "CUDA initialization failed: RuntimeError: INJECTED unavailable GPU"
+  ],
+  "strict_unavailable": "passed"
+}

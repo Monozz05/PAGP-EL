@@ -1,0 +1,18 @@
+
+jitc_llvm_init(): LLVM API initialization failed ..
+Traceback (most recent call last):
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\research_worker.py", line 121, in main
+    execute(run, scene, args.root, lease)
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\research_worker.py", line 41, in execute
+    engine = RefitEngine(
+             ^^^^^^^^^^^^
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\incremental.py", line 91, in __init__
+    self.static_visibility = self.visibility_factory(scene.scene.meshes)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\gpu\backend.py", line 88, in visibility
+    signature = content_hash([m.model_dump(mode="json") for m in meshes])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\storage.py", line 13, in content_hash
+    model.model_dump(mode="json"), sort_keys=True, separators=(",", ":"), allow_nan=False
+    ^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'model_dump'

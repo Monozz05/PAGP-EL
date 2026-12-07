@@ -1,0 +1,45 @@
+# Phase 7 implementation and scientific boundary
+
+The coverage service is independent of point-link research methods. It uses installed Sionna RT 2.2.1 RadioMapSolver on CUDA through a dedicated subprocess holding the existing machine GPU lease. API imports, validation, export and replay do not load Mitsuba, Dr.Jit or CuPy. No dependency upgrade, external imagery, paid service, Git or previous-project access was required.
+
+## Verified solver conventions
+
+The installed `radio_map_solver.py`, `planar_radio_map.py` and `radio_map.py` were inspected alongside the [official solver API](https://nvlabs.github.io/sionna/rt/api/radio_map_solvers.html), [map API](https://nvlabs.github.io/sionna/rt/api/radio_maps.html), and [technical report section 4](https://nvlabs.github.io/sionna/rt/tech-report/S4.html). Radio maps estimate area-averaged sums of individual path powers. The receive-pattern projection used by PathSolver is absent: the field norm corresponds to an ideal polarization-matched receiver. This is distinct from the existing coherent global-V SISO receiver. The independent reflection reference therefore uses the norm of the reflected electric field, not the existing vertical-receiver coefficient.
+
+Native path_gain is dimensionless linear gain, stored as float32 with original transmitter,row,column ordering. Native rss is watts and is checked against gain times configured watts. Display conversions are 10 log10(g) and 10 log10(1000 P_W g). Independent transmitters are combined only by sum of linear power, maximum power or argmax identity. Strongest identity is not handover or network association. SINR is unavailable.
+
+Production scope is 3.5 GHz, one isotropic vertically polarized transmit antenna per transmitter, zero antenna rotation, existing ITU materials with 0.1 m slabs, LOS and at most one specular reflection. Diffuse/refraction/diffraction/edge diffraction are explicitly disabled, despite wider native support. Russian roulette is disabled (rr_depth=-1). Existing incremental physics/methods are unchanged. Source order is checked against the solver dictionary.
+
+Direct source rays use a Fibonacci lattice in the installed implementation. Three seed repetitions showed almost identical direct-only estimates: seed variation is not an independent uncertainty estimate here. Finite sampling can miss cells. The API does not expose per-cell hit counts; these are not invented.
+
+## Coordinates and validity
+
+A horizontal ENU plane has orientation (0,0,0), normal +U and physical height h. Columns increase E, rows increase N. Each dimension is ceil(requested_size/cell_size). Effective bounds remain centered and expand symmetrically. Cell center E=centerE+(col+0.5-cols/2)d, N=centerN+(row+0.5-rows/2)d. World-to-cell uses floor and rejects outside effective bounds. Every actual solve verifies native cell centers against the independent CPU construction (absolute tolerance 30 micrometers).
+
+The Three.js plane is rotated -pi/2 about X, so its local vertical is north mapped to -Z. Texture row zero is the southern row with flipY=false. Nearest filtering retains discrete cells; no resampling is labeled as higher numerical resolution. Screenshot selection and asymmetric coordinate unit tests verify orientation. Numerical PNG exports reverse rows explicitly for north-up images.
+
+Status bytes are 0 positive estimate, 1 zero estimate with undefined log, 2 nonfinite/negative numerical failure. A separate mask stores outdoor eligibility and center-inside-requested-region eligibility. Gray/translucent no-data treatment never substitutes a very low dBm number. No hit-confidence or unobserved-vs-unreachable classification is claimed. Outdoor analysis excludes any cell intersecting a building footprint, regardless of measurement height; it is an explicit conservative analysis choice, not an indoor RF result. Geometry-intersection masks beyond this footprint choice are not inferred.
+
+Statistics use full cell area for centers inside requested bounds, optionally excluding footprint-intersecting cells. Positive-only dBm median/percentiles exclude undefined logs; linear mean includes finite zero estimates. Threshold area includes only finite estimates meeting the threshold. Percentage denominator is eligible requested-region area, including unavailable cells. These are finite-grid estimates, not calibrated field coverage.
+
+## Snapshots, storage and jobs
+
+CoverageConfig/Run use schema 7.0, independently of old recording formats. Submissions bind authoritative scene and posed RF geometry hashes, source run/frame/hash, ordered transmitter powers/positions, grid, height, interaction flags, seed, sampling, antenna convention and installed solver versions. Configurations reject unsupported resource sizes, nonfinite coordinates, transmitters less than 0.1 m from the plane height, and transmitters on RF faces. The last two gates arose from actual failed exploratory fixtures; those outputs are excluded from scientific validation.
+
+Recorded dynamic/research frames are read through their original checksum and motion validation. Vehicle cuboids are rebuilt from recorded poses before adapter export; the adapter verifies loaded vertex/primitive consistency. Vehicle rotation uses the first Sionna Euler angle (yaw). Decorative vehicle detail does not alter RF geometry. Snapshot identity, physical geometry and transmitter settings are frozen into snapshot.json. The viewer is locked to that snapshot and hides an overlay while another job is selected. No continuous coverage recomputation is installed.
+
+DynamicJobs provides a bounded queue, dedicated child process, atomic stage updates, owned process timeout/shutdown and interrupted-state recovery. Workers wait for the machine GPU lease before importing GPU libraries. Progress is indeterminate; no fictional percentage. Cancellation is checked while waiting, before native execution and after extraction, not during the native call. A completed worker refuses a rerun/overwrite. The CLI also holds the recording-root supervisor lock, avoiding simultaneous API recovery of a CLI job.
+
+Each fresh directory stores snapshot.json, mutable lifecycle run.json, worker.log and immutable completed result.json, its SHA-256 seal, arrays.npz, little-endian gain.f32, status.u8 and mask.u8. Array files are checksummed and bounded; clients verify checksums and dimensions before use. NPZ loads forbid pickle. Small metadata is separate. The last 100 library entries are searched for matching successful cache identities; older artifacts remain on disk and are addressable by ID. Rendering controls are excluded from identity. Metadata seals were added to initial Phase 7 outputs without changing original bytes.
+
+## Rendering and transport
+
+CoverageWorkspace reuses CityViewport's batched static geometry, materials, cameras and on-demand renderer. Coverage uses one DataTexture and one plane, plus one selected-cell outline. Changing selection/opacity/projection does not rebuild texture data or city geometry. Palette/range/mask changes update a bounded RGBA buffer; texture resources are explicitly disposed. The browser holds one displayed result and one bounded loading result, with an AbortController for superseded loads. One polling request runs at a time. Static maps never stream per playback frame.
+
+A separate inspector exposes raw cell values, coordinates, masks, source identity, selected metric, actual statistics and assumptions. Fixed scales persist while switching maps; comparisons reject incompatible grids/transmitters/receiver conventions and report paired-positive deltas separately from zero counts. CSV is capped at 250,000 transmitter-cells; larger exports use NPZ. PNG is a discrete numerical map with declared palette/range available in the workspace; metadata/configuration and comparison JSON are available independently.
+
+The profiler displays native coverage timing independently from historical custom visibility-kernel benchmarks. CPU snapshot preparation, worker runtime initialization, scene setup, synchronized native execution, extraction, mask/statistics work, serialization/storage and total time are recorded. Some initial evaluation artifacts combine initialization and setup; final code separates them. Texture preparation and completed upload timings are measured in an effect; gl.finish is used only on a changed texture for measurement. Device memory samples are device-wide snapshots, never per-worker peak claims. Render callbacks are not visible FPS.
+
+## Limits
+
+At most four transmitters, two million transmitter-cells, four million total samples, 400 m plane dimensions, 0.5-10 m cell sizes, and 0.5-100 m heights. These are validated workload limits, not GPU memory predictions. The tested RTX 3060 remains a 6 GB device. No AUTO sampling/convergence rule, continuous spatial incremental acceleration, field calibration, scene expansion, new propagation physics, noise/interference model or publication-scale inference is claimed.
