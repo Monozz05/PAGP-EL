@@ -1,0 +1,12 @@
+E501 Line too long (105 > 100)
+   --> src\wave_twin\coverage_storage.py:173:101
+    |
+171 |     exclusion = root / safe_id(identity) / "excluded.json"
+172 |     if exclusion.is_file():
+173 |         raise ValueError("Excluded exploratory coverage: " + json.loads(exclusion.read_text())["reason"])
+    |                                                                                                     ^^^^^
+174 |     run = read_run(identity, root)
+175 |     if run.state != "completed":
+    |
+
+Found 1 error.
