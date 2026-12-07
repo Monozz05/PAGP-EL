@@ -1,0 +1,14 @@
+I001 [*] Import block is un-sorted or un-formatted
+   --> tests\test_scale.py:99:5
+    |
+ 98 |   def test_ply_roundtrips_float32_midpoints(tmp_path):
+ 99 | /     from types import SimpleNamespace
+100 | |     from wave_twin.meshing import write_ply
+    | |___________________________________________^
+101 |       # Decimal formatting of the original double can cross a float32 midpoint.
+102 |       low = np.float32(123.456)
+    |
+help: Organize imports
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.
