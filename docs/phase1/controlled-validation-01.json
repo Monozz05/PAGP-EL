@@ -1,0 +1,574 @@
+{
+  "purpose": "controlled_numerical_fixtures",
+  "status": "passed",
+  "free_space": {
+    "variant": "cuda_ad_mono_polarized",
+    "frequency_hz": 3500000000.0,
+    "seed": 91,
+    "deterministic": true,
+    "distances_m": "10, 40, 20",
+    "max_relative_amplitude_error": 8.621687590475183e-08,
+    "delay_s_at_20m": 6.671281482795166e-08,
+    "path_gain_db_at_20m": -69.34974327329827,
+    "amplitude_rtol": 0.0005,
+    "complex_rtol": 0.002,
+    "scope": "LOS only; reflections, obstruction, coverage and urban geometry untested"
+  },
+  "reflection": {
+    "point_error_m": 1.811981201171875e-05,
+    "length_error_m": 2.3215207534121873e-11,
+    "expected_point_m": [
+      0,
+      0,
+      2
+    ],
+    "expected_length_m": 14.142135623730951,
+    "result": {
+      "schema_version": "1.0",
+      "id": "fixture-reflector-check",
+      "created_at": "2026-12-06T12:53:19.826676+00:00",
+      "config": {
+        "scene_id": "fixture-reflector",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 1,
+        "samples_per_src": 20000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical",
+        "entities": [
+          {
+            "id": "tx",
+            "kind": "transmitter",
+            "position_m": [
+              -5.0,
+              -5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "rx",
+            "kind": "receiver",
+            "position_m": [
+              5.0,
+              -5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "config_sha256": "a7a7f5db12cc8aa60a1045a67904d619c9bd9d00a769e377e7af23cf5b853c5d",
+      "frame": {
+        "schema_version": "1.0",
+        "run_id": "fixture-reflector-check",
+        "scene_id": "fixture-reflector",
+        "scene_sha256": "2566a8a180da5d4a6a756dd9591bfce374260223d8211ecb9e9052274f7e3375",
+        "frame_index": 0,
+        "simulation_time_s": 0.0,
+        "frequency_hz": 3500000000.0,
+        "provenance": "sionna_rt",
+        "purpose": "compatibility_fixture",
+        "entities": [
+          {
+            "id": "tx",
+            "kind": "transmitter",
+            "position_m": [
+              -5.0,
+              -5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "rx",
+            "kind": "receiver",
+            "position_m": [
+              5.0,
+              -5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "paths": [
+          {
+            "id": "rx-path-0000",
+            "transmitter_id": "tx",
+            "receiver_id": "rx",
+            "vertices_m": [
+              [
+                -5.0,
+                -5.0,
+                2.0
+              ],
+              [
+                5.0,
+                -5.0,
+                2.0
+              ]
+            ],
+            "interaction_object_ids": [],
+            "kind": "los",
+            "state": "computed",
+            "delay_s": 3.335640741397583e-08,
+            "coefficient_real": -1.1034779163310304e-05,
+            "coefficient_imag": 0.0006815314409323037,
+            "coefficient_convention": "baseband_at_carrier"
+          },
+          {
+            "id": "rx-path-0001",
+            "transmitter_id": "tx",
+            "receiver_id": "rx",
+            "vertices_m": [
+              [
+                -5.0,
+                -5.0,
+                2.0
+              ],
+              [
+                -1.811981201171875e-05,
+                0.0,
+                2.0
+              ],
+              [
+                5.0,
+                -5.0,
+                2.0
+              ]
+            ],
+            "interaction_object_ids": [
+              "wall"
+            ],
+            "kind": "specular",
+            "state": "computed",
+            "delay_s": 4.717308499380124e-08,
+            "coefficient_real": -0.00018075252592097968,
+            "coefficient_imag": 0.00013995106564834714,
+            "coefficient_convention": "baseband_at_carrier"
+          }
+        ]
+      },
+      "path_details": [
+        {
+          "path_id": "rx-path-0000",
+          "length_m": 10.0,
+          "gain_db": -63.32914371464693,
+          "primitive_indices": [],
+          "material_ids": [],
+          "maximum_surface_error_m": 0.0,
+          "maximum_specular_error": 0.0,
+          "delay_length_error_m": 6.313147622449833e-07
+        },
+        {
+          "path_id": "rx-path-0001",
+          "length_m": 14.142135623754166,
+          "gain_db": -72.81849073684198,
+          "primitive_indices": [
+            0
+          ],
+          "material_ids": [
+            "concrete"
+          ],
+          "maximum_surface_error_m": 0.0,
+          "maximum_specular_error": 3.623962402372329e-06,
+          "delay_length_error_m": 5.220195777866365e-07
+        }
+      ],
+      "links": [
+        {
+          "receiver_id": "rx",
+          "path_count": 2,
+          "los_count": 1,
+          "reflected_count": 1,
+          "coherent_power_dbm": -31.47754369625109,
+          "incoherent_power_dbm": -32.86623171487509,
+          "rms_delay_spread_s": 4.165288354459009e-09,
+          "unavailable_reason": null
+        }
+      ],
+      "packages": {
+        "numpy": "2.3.5",
+        "pydantic": "2.12.5",
+        "fastapi": "0.165.2",
+        "uvicorn": "0.55.0",
+        "filelock": "3.20.0",
+        "sionna-rt": "2.2.1",
+        "mitsuba": "3.9.1",
+        "drjit": "1.5.0",
+        "cupy-cuda12x": "14.2.0",
+        "cuda-toolkit": "12.9.2.0"
+      },
+      "timings_s": {
+        "scene_build_and_imports": 0.13088409998454154,
+        "initial_trace_and_jit": 1.0185712999664247,
+        "steady_full_trace": 0.013043200131505728,
+        "extraction_and_validation": 0.044097699923440814,
+        "worker_compute_total": 1.2065963000059128
+      },
+      "adapter": "cuda_ad_mono_polarized",
+      "geometry_maximum_error_m": 0.0,
+      "worker_pid": 43056,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 221.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      },
+      "limitations": [
+        "Geometrical-optics LOS and specular reflection only; diffraction, refraction and diffuse scattering disabled.",
+        "Finite candidate sampling is not an exhaustive path-completeness guarantee.",
+        "Isotropic vertically polarized single-element antennas; carrier baseband coefficients from cir(normalize_delays=False).",
+        "Coherent power is narrowband |sum a|\u00b2; incoherent power sums |a|\u00b2. Neither is field-measured validation.",
+        "Steady trace is synchronized wall time in this worker after one identical warm-up; scene build, extraction and process startup excluded."
+      ]
+    },
+    "scope": "Image-source point, length, delay and specular geometry; no analytical reflected-amplitude claim"
+  },
+  "obstruction": {
+    "blocked_path_count": 0,
+    "blocked_los_count": 0,
+    "unblocked_los_count": 1,
+    "blocked_result": {
+      "schema_version": "1.0",
+      "id": "fixture-obstruction-check",
+      "created_at": "2026-12-06T12:53:20.345650+00:00",
+      "config": {
+        "scene_id": "fixture-obstruction",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 1,
+        "samples_per_src": 20000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical",
+        "entities": [
+          {
+            "id": "tx",
+            "kind": "transmitter",
+            "position_m": [
+              0.0,
+              -5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "rx",
+            "kind": "receiver",
+            "position_m": [
+              0.0,
+              5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "config_sha256": "01b351e8312d02ad4230812acbec32dac3c0dc6b1d6053153accf73ea54b4fa7",
+      "frame": {
+        "schema_version": "1.0",
+        "run_id": "fixture-obstruction-check",
+        "scene_id": "fixture-obstruction",
+        "scene_sha256": "5857bdf13d345a105e7575ebe42d81fbdd2fb5a45bae768045e3850f6037b489",
+        "frame_index": 0,
+        "simulation_time_s": 0.0,
+        "frequency_hz": 3500000000.0,
+        "provenance": "sionna_rt",
+        "purpose": "compatibility_fixture",
+        "entities": [
+          {
+            "id": "tx",
+            "kind": "transmitter",
+            "position_m": [
+              0.0,
+              -5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "rx",
+            "kind": "receiver",
+            "position_m": [
+              0.0,
+              5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "paths": []
+      },
+      "path_details": [],
+      "links": [
+        {
+          "receiver_id": "rx",
+          "path_count": 0,
+          "los_count": 0,
+          "reflected_count": 0,
+          "coherent_power_dbm": null,
+          "incoherent_power_dbm": null,
+          "rms_delay_spread_s": null,
+          "unavailable_reason": "No nonzero paths found within configured model and sampling budget"
+        }
+      ],
+      "packages": {
+        "numpy": "2.3.5",
+        "pydantic": "2.12.5",
+        "fastapi": "0.165.2",
+        "uvicorn": "0.55.0",
+        "filelock": "3.20.0",
+        "sionna-rt": "2.2.1",
+        "mitsuba": "3.9.1",
+        "drjit": "1.5.0",
+        "cupy-cuda12x": "14.2.0",
+        "cuda-toolkit": "12.9.2.0"
+      },
+      "timings_s": {
+        "scene_build_and_imports": 0.004421000136062503,
+        "initial_trace_and_jit": 0.4088065999094397,
+        "steady_full_trace": 0.012770600151270628,
+        "extraction_and_validation": 0.0003992000129073858,
+        "worker_compute_total": 0.4263974002096802
+      },
+      "adapter": "cuda_ad_mono_polarized",
+      "geometry_maximum_error_m": 0.0,
+      "worker_pid": 43056,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 223.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      },
+      "limitations": [
+        "Geometrical-optics LOS and specular reflection only; diffraction, refraction and diffuse scattering disabled.",
+        "Finite candidate sampling is not an exhaustive path-completeness guarantee.",
+        "Isotropic vertically polarized single-element antennas; carrier baseband coefficients from cir(normalize_delays=False).",
+        "Coherent power is narrowband |sum a|\u00b2; incoherent power sums |a|\u00b2. Neither is field-measured validation.",
+        "Steady trace is synchronized wall time in this worker after one identical warm-up; scene build, extraction and process startup excluded."
+      ]
+    },
+    "unblocked_result": {
+      "schema_version": "1.0",
+      "id": "fixture-obstruction-control",
+      "created_at": "2026-12-06T12:53:20.911019+00:00",
+      "config": {
+        "scene_id": "fixture-obstruction",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 1,
+        "samples_per_src": 20000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical",
+        "entities": [
+          {
+            "id": "tx",
+            "kind": "transmitter",
+            "position_m": [
+              0.0,
+              -5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "rx",
+            "kind": "receiver",
+            "position_m": [
+              0.0,
+              5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "config_sha256": "01b351e8312d02ad4230812acbec32dac3c0dc6b1d6053153accf73ea54b4fa7",
+      "frame": {
+        "schema_version": "1.0",
+        "run_id": "fixture-obstruction-control",
+        "scene_id": "fixture-obstruction",
+        "scene_sha256": "35bc6a3e6dc82bc2c7d5d83ec8cd197d263566b835c09d7e0e6e16ff284aed4d",
+        "frame_index": 0,
+        "simulation_time_s": 0.0,
+        "frequency_hz": 3500000000.0,
+        "provenance": "sionna_rt",
+        "purpose": "compatibility_fixture",
+        "entities": [
+          {
+            "id": "tx",
+            "kind": "transmitter",
+            "position_m": [
+              0.0,
+              -5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "rx",
+            "kind": "receiver",
+            "position_m": [
+              0.0,
+              5.0,
+              2.0
+            ],
+            "orientation_rad": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "paths": [
+          {
+            "id": "rx-path-0000",
+            "transmitter_id": "tx",
+            "receiver_id": "rx",
+            "vertices_m": [
+              [
+                0.0,
+                -5.0,
+                2.0
+              ],
+              [
+                0.0,
+                5.0,
+                2.0
+              ]
+            ],
+            "interaction_object_ids": [],
+            "kind": "los",
+            "state": "computed",
+            "delay_s": 3.335640741397583e-08,
+            "coefficient_real": -1.1034779163310304e-05,
+            "coefficient_imag": 0.0006815314409323037,
+            "coefficient_convention": "baseband_at_carrier"
+          }
+        ]
+      },
+      "path_details": [
+        {
+          "path_id": "rx-path-0000",
+          "length_m": 10.0,
+          "gain_db": -63.32914371464693,
+          "primitive_indices": [],
+          "material_ids": [],
+          "maximum_surface_error_m": 0.0,
+          "maximum_specular_error": 0.0,
+          "delay_length_error_m": 6.313147622449833e-07
+        }
+      ],
+      "links": [
+        {
+          "receiver_id": "rx",
+          "path_count": 1,
+          "los_count": 1,
+          "reflected_count": 0,
+          "coherent_power_dbm": -33.32914371464693,
+          "incoherent_power_dbm": -33.32914371464693,
+          "rms_delay_spread_s": 0.0,
+          "unavailable_reason": null
+        }
+      ],
+      "packages": {
+        "numpy": "2.3.5",
+        "pydantic": "2.12.5",
+        "fastapi": "0.165.2",
+        "uvicorn": "0.55.0",
+        "filelock": "3.20.0",
+        "sionna-rt": "2.2.1",
+        "mitsuba": "3.9.1",
+        "drjit": "1.5.0",
+        "cupy-cuda12x": "14.2.0",
+        "cuda-toolkit": "12.9.2.0"
+      },
+      "timings_s": {
+        "scene_build_and_imports": 0.002859200118109584,
+        "initial_trace_and_jit": 0.44613080006092787,
+        "steady_full_trace": 0.010042499983683228,
+        "extraction_and_validation": 0.016581699950620532,
+        "worker_compute_total": 0.4756142001133412
+      },
+      "adapter": "cuda_ad_mono_polarized",
+      "geometry_maximum_error_m": 0.0,
+      "worker_pid": 43056,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 223.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      },
+      "limitations": [
+        "Geometrical-optics LOS and specular reflection only; diffraction, refraction and diffuse scattering disabled.",
+        "Finite candidate sampling is not an exhaustive path-completeness guarantee.",
+        "Isotropic vertically polarized single-element antennas; carrier baseband coefficients from cir(normalize_delays=False).",
+        "Coherent power is narrowband |sum a|\u00b2; incoherent power sums |a|\u00b2. Neither is field-measured validation.",
+        "Steady trace is synchronized wall time in this worker after one identical warm-up; scene build, extraction and process startup excluded."
+      ]
+    }
+  },
+  "limitation": "Numerical model checks, not physical-world measurement validation"
+}

@@ -1,0 +1,38 @@
+[WebServer] INFO:     Started server process [37780]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8017 (Press CTRL+C to quit)
+
+Running 2 tests using 1 worker
+
+  ok 1 e2e\city.spec.ts:206:1 › backend failure, invalid settings and stale result protection (2.1s)
+  x  2 e2e\dynamic.spec.ts:245:1 › controlled and urban recorded LOS transitions, reflection and scientific geometry (45.1s)
+
+
+  1) e2e\dynamic.spec.ts:245:1 › controlled and urban recorded LOS transitions, reflection and scientific geometry 
+
+    Test timeout of 45000ms exceeded.
+
+    Error: page.waitForResponse: Test timeout of 45000ms exceeded.
+
+      62 |   // page would reset the list and detach the target (observed once recordings span pages).
+      63 |   const listed = (offset: number) =>
+    > 64 |     page.waitForResponse((r) => r.url().endsWith("/api/dynamic/runs?offset=" + offset) && r.ok());
+         |          ^
+      65 |   await Promise.all([
+      66 |     listed(0),
+      67 |     page.getByRole("button", { name: "Refresh recordings", exact: true }).click(),
+        at listed (C:\Users\Manjo\Desktop\7thSemEL2\frontend\e2e\dynamic.spec.ts:64:10)
+        at openRecording (C:\Users\Manjo\Desktop\7thSemEL2\frontend\e2e\dynamic.spec.ts:72:7)
+        at C:\Users\Manjo\Desktop\7thSemEL2\frontend\e2e\dynamic.spec.ts:287:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\dynamic-controlled-and-urb-b2b4e-ion-and-scientific-geometry\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\dynamic-controlled-and-urb-b2b4e-ion-and-scientific-geometry\error-context.md
+
+  1 failed
+    e2e\dynamic.spec.ts:245:1 › controlled and urban recorded LOS transitions, reflection and scientific geometry 
+  1 passed (52.9s)
+exit=1

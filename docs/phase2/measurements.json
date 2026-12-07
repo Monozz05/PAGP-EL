@@ -1,0 +1,875 @@
+{
+  "derived_from": [
+    "docs\\phase2\\validation-20261206T140205Z\\validation.json",
+    "docs\\phase2\\performance-1796573116780.json"
+  ],
+  "scope": "Descriptive short-run measurements; no speedup, field-validation or path-completeness claim",
+  "scenarios": [
+    {
+      "scenario": "free-space-motion",
+      "run_id": "phase2-free-space-motion-20261206T140205Z",
+      "frames": 17,
+      "vehicles": 0,
+      "receivers": 2,
+      "clock": {
+        "duration_s": 4.0,
+        "step_s": 0.25
+      },
+      "solver": {
+        "scene_id": "dynamic-free-space",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 0,
+        "samples_per_src": 50000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical"
+      },
+      "checks": {
+        "frame_count": 17,
+        "geometry_maximum_error_m": 0.0,
+        "max_amplitude_relative_error": 1.1947630951247845e-07,
+        "max_complex_relative_error": 0.00012561328461833284,
+        "max_delay_error_s": 5.1661097833040475e-15,
+        "path_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "passed"
+      },
+      "worker_timings_s": {
+        "worker_gpu_imports": 2.900655400007963,
+        "scene_initialization": 0.11598940007388592,
+        "worker_wall_total": 4.0847000000067055
+      },
+      "first_frame_s": {
+        "geometry_update": 0.0002164000179618597,
+        "full_trace_including_lazy_acceleration_update": 0.5119715000037104,
+        "extraction_validation_tracking": 0.036252900026738644,
+        "serialization_and_atomic_frame_write": 0.0013806999195367098,
+        "frame_compute_and_write": 0.5500733000226319
+      },
+      "steady_median_s": {
+        "geometry_update": 0.00022564991377294064,
+        "full_trace_including_lazy_acceleration_update": 0.01920214993879199,
+        "extraction_validation_tracking": 0.0009435000829398632,
+        "serialization_and_atomic_frame_write": 0.0014393001329153776,
+        "frame_compute_and_write": 0.022170449956320226
+      },
+      "steady_total_frame_min_s": 0.021152899833396077,
+      "steady_total_frame_max_s": 0.02349509997293353,
+      "frame_bytes": 51922,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 151.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      }
+    },
+    {
+      "scenario": "controlled-obstruction",
+      "run_id": "phase2-controlled-obstruction-20261206T140205Z",
+      "frames": 17,
+      "vehicles": 1,
+      "receivers": 1,
+      "clock": {
+        "duration_s": 4.0,
+        "step_s": 0.25
+      },
+      "solver": {
+        "scene_id": "dynamic-obstruction",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 1,
+        "samples_per_src": 50000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical"
+      },
+      "checks": {
+        "frame_count": 17,
+        "geometry_maximum_error_m": 3.8146972691777137e-07,
+        "observed_los": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cpu_vehicle_intersection_los": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "path_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "status": "passed"
+      },
+      "worker_timings_s": {
+        "worker_gpu_imports": 2.269915899960324,
+        "scene_initialization": 0.1779549999628216,
+        "worker_wall_total": 3.308920499868691
+      },
+      "first_frame_s": {
+        "geometry_update": 0.047350999899208546,
+        "full_trace_including_lazy_acceleration_update": 0.2408873001113534,
+        "extraction_validation_tracking": 0.033516000024974346,
+        "serialization_and_atomic_frame_write": 0.001608199905604124,
+        "frame_compute_and_write": 0.32362859998829663
+      },
+      "steady_median_s": {
+        "geometry_update": 0.010283000068739057,
+        "full_trace_including_lazy_acceleration_update": 0.011940099997445941,
+        "extraction_validation_tracking": 0.0011180000146850944,
+        "serialization_and_atomic_frame_write": 0.0013854500139132142,
+        "frame_compute_and_write": 0.025562900002114475
+      },
+      "steady_total_frame_min_s": 0.01871700002811849,
+      "steady_total_frame_max_s": 0.03329479997046292,
+      "frame_bytes": 44173,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 221.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      }
+    },
+    {
+      "scenario": "controlled-reflection",
+      "run_id": "phase2-controlled-reflection-20261206T140205Z",
+      "frames": 17,
+      "vehicles": 0,
+      "receivers": 1,
+      "clock": {
+        "duration_s": 4.0,
+        "step_s": 0.25
+      },
+      "solver": {
+        "scene_id": "dynamic-reflection",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 1,
+        "samples_per_src": 50000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical"
+      },
+      "checks": {
+        "frame_count": 17,
+        "geometry_maximum_error_m": 0.0,
+        "valid_finite_reflection": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "max_image_point_error_m": 8.39234245093959e-05,
+        "max_reflection_delay_length_error_m": 4.568812663308108e-06,
+        "path_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "status": "passed"
+      },
+      "worker_timings_s": {
+        "worker_gpu_imports": 2.3239398000296205,
+        "scene_initialization": 0.2009920000564307,
+        "worker_wall_total": 3.9621127999853343
+      },
+      "first_frame_s": {
+        "geometry_update": 0.00025829998776316643,
+        "full_trace_including_lazy_acceleration_update": 0.7974788998253644,
+        "extraction_validation_tracking": 0.03461990016512573,
+        "serialization_and_atomic_frame_write": 0.0013991000596433878,
+        "frame_compute_and_write": 0.8339939001016319
+      },
+      "steady_median_s": {
+        "geometry_update": 0.00019705004524439573,
+        "full_trace_including_lazy_acceleration_update": 0.019870699965395033,
+        "extraction_validation_tracking": 0.001165949972346425,
+        "serialization_and_atomic_frame_write": 0.0014647499192506075,
+        "frame_compute_and_write": 0.02285894996020943
+      },
+      "steady_total_frame_min_s": 0.022078000009059906,
+      "steady_total_frame_max_s": 0.10140489996410906,
+      "frame_bytes": 43969,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 221.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      }
+    },
+    {
+      "scenario": "urban-traffic",
+      "run_id": "phase2-urban-traffic-20261206T140205Z",
+      "frames": 17,
+      "vehicles": 3,
+      "receivers": 1,
+      "clock": {
+        "duration_s": 4.0,
+        "step_s": 0.25
+      },
+      "solver": {
+        "scene_id": "bengaluru-indiranagar-300",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 2,
+        "samples_per_src": 50000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical"
+      },
+      "checks": {
+        "frame_count": 17,
+        "geometry_maximum_error_m": 9.748237985718333e-06,
+        "path_counts": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "status": "passed"
+      },
+      "worker_timings_s": {
+        "worker_gpu_imports": 2.8165472999680787,
+        "scene_initialization": 1.022154500009492,
+        "worker_wall_total": 8.09847249998711
+      },
+      "first_frame_s": {
+        "geometry_update": 0.08816349995322526,
+        "full_trace_including_lazy_acceleration_update": 1.2035922000650316,
+        "extraction_validation_tracking": 0.062376099871471524,
+        "serialization_and_atomic_frame_write": 0.0015366999432444572,
+        "frame_compute_and_write": 1.356023499974981
+      },
+      "steady_median_s": {
+        "geometry_update": 0.048908299999311566,
+        "full_trace_including_lazy_acceleration_update": 0.10891724994871765,
+        "extraction_validation_tracking": 0.008648250019177794,
+        "serialization_and_atomic_frame_write": 0.001439299900084734,
+        "frame_compute_and_write": 0.16740870010107756
+      },
+      "steady_total_frame_min_s": 0.15038440003991127,
+      "steady_total_frame_max_s": 0.23313169996254146,
+      "frame_bytes": 136204,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 223.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      }
+    },
+    {
+      "scenario": "urban-moving-receiver",
+      "run_id": "phase2-urban-moving-receiver-20261206T140205Z",
+      "frames": 17,
+      "vehicles": 0,
+      "receivers": 1,
+      "clock": {
+        "duration_s": 4.0,
+        "step_s": 0.25
+      },
+      "solver": {
+        "scene_id": "bengaluru-indiranagar-300",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 2,
+        "samples_per_src": 50000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical"
+      },
+      "checks": {
+        "frame_count": 17,
+        "geometry_maximum_error_m": 7.6132812409923645e-06,
+        "path_counts": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "status": "passed"
+      },
+      "worker_timings_s": {
+        "worker_gpu_imports": 2.258584100054577,
+        "scene_initialization": 0.8937075000721961,
+        "worker_wall_total": 6.485685200197622
+      },
+      "first_frame_s": {
+        "geometry_update": 0.00030230008997023106,
+        "full_trace_including_lazy_acceleration_update": 1.2415455000009388,
+        "extraction_validation_tracking": 0.06264969985932112,
+        "serialization_and_atomic_frame_write": 0.0017729999963194132,
+        "frame_compute_and_write": 1.3065943999681622
+      },
+      "steady_median_s": {
+        "geometry_update": 0.00021670002024620771,
+        "full_trace_including_lazy_acceleration_update": 0.10532079997938126,
+        "extraction_validation_tracking": 0.008033449994400144,
+        "serialization_and_atomic_frame_write": 0.0014807499246671796,
+        "frame_compute_and_write": 0.11533504992257804
+      },
+      "steady_total_frame_min_s": 0.11139170010574162,
+      "steady_total_frame_max_s": 0.13962069991976023,
+      "frame_bytes": 113451,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 221.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      }
+    },
+    {
+      "scenario": "urban-mounted",
+      "run_id": "phase2-urban-mounted-20261206T140205Z",
+      "frames": 17,
+      "vehicles": 1,
+      "receivers": 1,
+      "clock": {
+        "duration_s": 4.0,
+        "step_s": 0.25
+      },
+      "solver": {
+        "scene_id": "bengaluru-indiranagar-300",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 2,
+        "samples_per_src": 50000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical"
+      },
+      "checks": {
+        "frame_count": 17,
+        "geometry_maximum_error_m": 9.748237985718333e-06,
+        "path_counts": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          6,
+          6,
+          6,
+          6,
+          8,
+          8,
+          6,
+          6,
+          5,
+          5,
+          5
+        ],
+        "status": "passed"
+      },
+      "worker_timings_s": {
+        "worker_gpu_imports": 2.288131499895826,
+        "scene_initialization": 0.9256327000912279,
+        "worker_wall_total": 7.058569099986926
+      },
+      "first_frame_s": {
+        "geometry_update": 0.04902700008824468,
+        "full_trace_including_lazy_acceleration_update": 1.169440999859944,
+        "extraction_validation_tracking": 0.06190900015644729,
+        "serialization_and_atomic_frame_write": 0.0017578001134097576,
+        "frame_compute_and_write": 1.282514899969101
+      },
+      "steady_median_s": {
+        "geometry_update": 0.012678499915637076,
+        "full_trace_including_lazy_acceleration_update": 0.10815389989875257,
+        "extraction_validation_tracking": 0.00809164997190237,
+        "serialization_and_atomic_frame_write": 0.0014700000174343586,
+        "frame_compute_and_write": 0.13854075002018362
+      },
+      "steady_total_frame_min_s": 0.12443710002116859,
+      "steady_total_frame_max_s": 0.2204475998878479,
+      "frame_bytes": 116555,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 221.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      }
+    },
+    {
+      "scenario": "urban-multiple",
+      "run_id": "phase2-urban-multiple-20261206T140205Z",
+      "frames": 17,
+      "vehicles": 3,
+      "receivers": 3,
+      "clock": {
+        "duration_s": 4.0,
+        "step_s": 0.25
+      },
+      "solver": {
+        "scene_id": "bengaluru-indiranagar-300",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 2,
+        "samples_per_src": 50000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical"
+      },
+      "checks": {
+        "frame_count": 17,
+        "geometry_maximum_error_m": 9.748237985718333e-06,
+        "path_counts": [
+          14,
+          15,
+          15,
+          15,
+          16,
+          18,
+          18,
+          19,
+          16,
+          16,
+          19,
+          19,
+          15,
+          15,
+          15,
+          15,
+          17
+        ],
+        "status": "passed"
+      },
+      "worker_timings_s": {
+        "worker_gpu_imports": 2.2635536999441683,
+        "scene_initialization": 0.8845734000205994,
+        "worker_wall_total": 8.034434800036252
+      },
+      "first_frame_s": {
+        "geometry_update": 0.09056319994851947,
+        "full_trace_including_lazy_acceleration_update": 1.316287700086832,
+        "extraction_validation_tracking": 0.0715431000571698,
+        "serialization_and_atomic_frame_write": 0.001968699973076582,
+        "frame_compute_and_write": 1.4809578000567853
+      },
+      "steady_median_s": {
+        "geometry_update": 0.049252300057560205,
+        "full_trace_including_lazy_acceleration_update": 0.12875875004101545,
+        "extraction_validation_tracking": 0.010659199906513095,
+        "serialization_and_atomic_frame_write": 0.0015843999572098255,
+        "frame_compute_and_write": 0.19065369991585612
+      },
+      "steady_total_frame_min_s": 0.17351220012642443,
+      "steady_total_frame_max_s": 0.25743379979394376,
+      "frame_bytes": 286174,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 255.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      }
+    },
+    {
+      "scenario": "urban-obstruction",
+      "run_id": "phase2-urban-obstruction-20261206T140205Z",
+      "frames": 17,
+      "vehicles": 1,
+      "receivers": 1,
+      "clock": {
+        "duration_s": 4.0,
+        "step_s": 0.25
+      },
+      "solver": {
+        "scene_id": "bengaluru-indiranagar-300",
+        "frequency_hz": 3500000000.0,
+        "transmit_power_dbm": 30.0,
+        "max_depth": 2,
+        "samples_per_src": 50000,
+        "max_num_paths_per_src": 100000,
+        "seed": 91,
+        "los": true,
+        "specular_reflection": true,
+        "deterministic": true,
+        "antenna": "single_isotropic_vertical"
+      },
+      "checks": {
+        "frame_count": 17,
+        "geometry_maximum_error_m": 8.98296222828776e-06,
+        "observed_los": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cpu_vehicle_intersection_los": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "path_counts": [
+          11,
+          11,
+          11,
+          10,
+          10,
+          10,
+          1,
+          1,
+          1,
+          2,
+          2,
+          11,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "status": "passed"
+      },
+      "worker_timings_s": {
+        "worker_gpu_imports": 2.272714699851349,
+        "scene_initialization": 0.8429527999833226,
+        "worker_wall_total": 6.066886899992824
+      },
+      "first_frame_s": {
+        "geometry_update": 0.04746320005506277,
+        "full_trace_including_lazy_acceleration_update": 0.34716679994016886,
+        "extraction_validation_tracking": 0.06242030020803213,
+        "serialization_and_atomic_frame_write": 0.0014521998818963766,
+        "frame_compute_and_write": 0.45881729992106557
+      },
+      "steady_median_s": {
+        "geometry_update": 0.012170449947007,
+        "full_trace_including_lazy_acceleration_update": 0.10668095003347844,
+        "extraction_validation_tracking": 0.00903865008149296,
+        "serialization_and_atomic_frame_write": 0.001498349942266941,
+        "frame_compute_and_write": 0.1293144499650225
+      },
+      "steady_total_frame_min_s": 0.11656760005280375,
+      "steady_total_frame_max_s": 0.22724459995515645,
+      "frame_bytes": 145149,
+      "gpu_memory": {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "device_used_mib": 221.0,
+        "device_total_mib": 6144.0,
+        "driver": "621.14",
+        "scope": "device-wide instantaneous sample, not worker allocation or peak",
+        "unavailable_reason": null
+      }
+    }
+  ],
+  "rendering": {
+    "before": {
+      "adapter": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxTextureSize": 16384
+      },
+      "frames": 330,
+      "drawCalls": 58,
+      "triangles": 24430,
+      "geometries": 39,
+      "textures": 3,
+      "pixelRatio": 1,
+      "canvas": [
+        836,
+        408
+      ],
+      "elapsedMs": 2012.4000000953674,
+      "summary": {
+        "samples": 329,
+        "mean_fps": 164.74712068102153,
+        "median_ms": 6.099999904632568,
+        "p95_ms": 6.599999904632568
+      }
+    },
+    "during": {
+      "adapter": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxTextureSize": 16384
+      },
+      "frames": 299,
+      "drawCalls": 58,
+      "triangles": 24430,
+      "geometries": 39,
+      "textures": 3,
+      "pixelRatio": 1,
+      "canvas": [
+        836,
+        408
+      ],
+      "elapsedMs": 2003.3000001907349,
+      "summary": {
+        "samples": 298,
+        "mean_fps": 149.05962386376095,
+        "median_ms": 6.099999904632568,
+        "p95_ms": 10.700000047683716
+      }
+    },
+    "pausedNavigation": {
+      "adapter": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxTextureSize": 16384
+      },
+      "frames": 325,
+      "drawCalls": 58,
+      "triangles": 24448,
+      "geometries": 39,
+      "textures": 3,
+      "pixelRatio": 1,
+      "canvas": [
+        836,
+        408
+      ],
+      "elapsedMs": 2009.0999999046326,
+      "summary": {
+        "samples": 324,
+        "mean_fps": 161.894768404397,
+        "median_ms": 6.099999904632568,
+        "p95_ms": 6.900000095367432
+      }
+    },
+    "playback": {
+      "adapter": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxTextureSize": 16384
+      },
+      "frames": 473,
+      "drawCalls": 56,
+      "triangles": 24352,
+      "geometries": 37,
+      "textures": 3,
+      "pixelRatio": 1,
+      "canvas": [
+        836,
+        408
+      ],
+      "elapsedMs": 3013.7000000476837,
+      "summary": {
+        "samples": 472,
+        "mean_fps": 156.93576273938243,
+        "median_ms": 6.099999904632568,
+        "p95_ms": 10.400000095367432
+      }
+    },
+    "after": {
+      "adapter": {
+        "renderer": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "maxTextureSize": 16384
+      },
+      "frames": 326,
+      "drawCalls": 58,
+      "triangles": 24430,
+      "geometries": 39,
+      "textures": 3,
+      "pixelRatio": 1,
+      "canvas": [
+        836,
+        408
+      ],
+      "elapsedMs": 2012,
+      "summary": {
+        "samples": 325,
+        "mean_fps": 162.57315792882005,
+        "median_ms": 6,
+        "p95_ms": 6.5
+      }
+    }
+  },
+  "lifecycle": {
+    "cancelled_run_id": "dynamic-54bad64e9e0c4d5a",
+    "preserved_frames": 16,
+    "recovery_run_id": "dynamic-86e71e0eb6b446a9",
+    "worker_timings_s": {
+      "worker_preflight_before_gpu_imports": 0.14743939996697009,
+      "worker_gpu_imports": 2.8450565000530332,
+      "scene_initialization": 1.0994651999790221,
+      "worker_wall_total": 14.13951490004547
+    }
+  },
+  "resources": {
+    "idle_frames_1500ms": 0,
+    "resources_before": 39,
+    "resources_after": 39,
+    "cache": {
+      "frames": 3,
+      "bytes": 44954
+    }
+  }
+}

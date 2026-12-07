@@ -1,0 +1,88 @@
+{
+  "captured_at": "2026-12-06T13:37:23.312421+00:00",
+  "scope": "Phase 0 + Phase 1 software checks; GPU and browser probes are separate evidence",
+  "checks": [
+    {
+      "name": "python-lint",
+      "command": [
+        "C:\\Users\\Manjo\\Desktop\\7thSemEL2\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.1311188000254333,
+      "log": "logs/python-lint.txt"
+    },
+    {
+      "name": "python-tests",
+      "command": [
+        "C:\\Users\\Manjo\\Desktop\\7thSemEL2\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml=C:\\Users\\Manjo\\Desktop\\7thSemEL2\\docs\\phase1\\verification-20261206T133700Z\\python-tests.xml"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.404521299991757,
+      "log": "logs/python-tests.txt"
+    },
+    {
+      "name": "pip-check",
+      "command": [
+        "C:\\Users\\Manjo\\Desktop\\7thSemEL2\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.8717264998704195,
+      "log": "logs/pip-check.txt"
+    },
+    {
+      "name": "frontend-types",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "typecheck"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.156753099989146,
+      "log": "logs/frontend-types.txt"
+    },
+    {
+      "name": "frontend-lint",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "lint"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.175533199915662,
+      "log": "logs/frontend-lint.txt"
+    },
+    {
+      "name": "frontend-tests",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "test"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.950514700030908,
+      "log": "logs/frontend-tests.txt"
+    },
+    {
+      "name": "production-build",
+      "command": [
+        "C:\\Program Files\\nodejs\\npm.cmd",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.576006099814549,
+      "log": "logs/production-build.txt"
+    }
+  ]
+}

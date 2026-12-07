@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "purpose": "compatibility_fixture",
+  "captured_at": "2026-12-06T12:09:46.857286+00:00",
+  "worker_pid": 33184,
+  "status": "failed",
+  "packages": {
+    "numpy": "2.3.5",
+    "pydantic": "2.12.5",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0",
+    "filelock": "3.20.0",
+    "sionna-rt": "2.2.1",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "cupy-cuda12x": "14.2.0",
+    "cuda-toolkit": "12.9.2.0"
+  },
+  "checks": [
+    {
+      "name": "cuda_numpy_agreement",
+      "status": "passed",
+      "detail": "Executed numerical compatibility assertions",
+      "measurements": {
+        "samples": 8192.0,
+        "seed": 91.0,
+        "max_absolute_error_m": 4.547473508864641e-13,
+        "rtol": 1e-12,
+        "atol_m": 1e-10,
+        "runtime_version": 12090.0,
+        "driver_version": 13050.0,
+        "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "kernel_backend": "NVRTC",
+        "precision": "float64"
+      }
+    },
+    {
+      "name": "sionna_free_space",
+      "status": "failed",
+      "detail": "TypeError: float() argument must be a string or a real number, not 'drjit.cuda.ad.Float'",
+      "measurements": {}
+    }
+  ],
+  "scene": null,
+  "frame": null
+}
