@@ -1,0 +1,103 @@
+
+Running 32 tests using 1 worker
+
+[1/32] e2e\adaptive.spec.ts:44:1 › adaptive risk, allocation, fallback, paired measured charts and exact playback
+[2/32] e2e\adaptive.spec.ts:232:1 › genuine adaptive urban worker preserves responsive renderer and persisted policy
+[3/32] e2e\city.spec.ts:10:1 › urban workstation fits a narrow browser without horizontal overflow
+[4/32] e2e\city.spec.ts:32:1 › real city, cameras, selection, layers and genuine persisted paths
+[5/32] e2e\city.spec.ts:206:1 › backend failure, invalid settings and stale result protection
+[6/32] e2e\coverage.spec.ts:5:1 › genuine coverage workspace, binary replay, cell inspection and profiler
+[7/32] e2e\coverage.spec.ts:105:1 › coverage submission, responsive generation, cache hit, binary and exports
+[8/32] e2e\discovery.spec.ts:79:1 › discovery births, restoration, selected diagnostics, budgets and paired comparisons
+[9/32] e2e\discovery.spec.ts:199:1 › genuine urban discovery execution remains interactive and exact replay records video
+[10/32] e2e\experiments.spec.ts:4:1 › actual frozen experiments, bounded progress and configuration inspection
+[11/32] e2e\experiments.spec.ts:31:1 › actual analyzed results retain null semantics, paired charts and filtered exports
+[12/32] e2e\experiments.spec.ts:48:1 › sealed B2 trial renders recorded city and exact frame beside results
+[13/32] e2e\experiments.spec.ts:70:1 › final verified publication shows checksum-bound figures and tables
+[14/32] e2e\gpu.spec.ts:6:1 › recorded CUDA profiler null metrics and clean city visual recheck
+[15/32] e2e\gpu.spec.ts:50:1 › custom CUDA urban execution, profiler evidence and replay
+[16/32] e2e\research.spec.ts:88:1 › research recordings, independent reuse, surfaces, diagnostics and paired metrics
+[17/32] e2e\research.spec.ts:165:1 › research job executes through API and persists genuine incremental frames
+[18/32] e2e\scale-coverage.spec.ts:6:1 › B2 actual million-cell map, multi-transmitter and recorded snapshots
+[19/32] e2e\scale-intersection.spec.ts:4:1 › B2 recorded intersection turn and scalability dashboard
+[20/32] e2e\scale-live.spec.ts:3:1 › B2 live coverage keeps city interactive and reuses numerical cache
+[21/32] e2e\scale-population.spec.ts:4:1 › 64 recorded B2 receivers remain interactive with bounded replay resources
+[22/32] e2e\scale-replay.spec.ts:6:1 › actual B2 multi-entity replay and follow camera
+[23/32] e2e\scale.spec.ts:7:1 › B2 city navigation, actual geometry, presets and scene disposal
+[24/32] e2e\workspace.spec.ts:5:1 › local production viewport, controls, contracts and idle rendering
+[25/32] e2e\workspace.spec.ts:49:1 › actual solver fixture remains explicitly labeled and inspectable
+  1) e2e\workspace.spec.ts:49:1 › actual solver fixture remains explicitly labeled and inspectable ─
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('VALIDATION FIXTURE Â· FREE SPACE', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('VALIDATION FIXTURE Â· FREE SPACE', { exact: true }) with timeout 5000ms
+      - waiting for getByText('VALIDATION FIXTURE Â· FREE SPACE', { exact: true })
+
+
+      53 |   await page.goto('/?workspace=validation');
+      54 |   await page.getByRole('button', { name: 'Open validation fixture' }).click();
+    > 55 |   await expect(page.getByText('VALIDATION FIXTURE Â· FREE SPACE', { exact: true })).toBeVisible();
+         |                                                                                     ^
+      56 |   await page.getByRole('button', { name: 'PATH Computed LOS' }).click();
+      57 |   await expect(page.getByRole('heading', { name: 'Computed propagation path' })).toBeVisible();
+      58 |   const ns = (data.report.frame.paths[0].delay_s * 1e9).toFixed(4);
+        at C:\Users\Manjo\Desktop\7thSemEL2\frontend\e2e\workspace.spec.ts:55:85
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\workspace-actual-solver-fi-bb15d-tly-labeled-and-inspectable\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\workspace-actual-solver-fi-bb15d-tly-labeled-and-inspectable\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-actual-solver-fi-bb15d-tly-labeled-and-inspectable\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\workspace-actual-solver-fi-bb15d-tly-labeled-and-inspectable\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[26/32] e2e\workspace.spec.ts:63:1 › backend failure displays an error without invented results
+[27/32] e2e\workspace.spec.ts:71:1 › narrow viewport does not overflow horizontally
+[28/32] e2e\dynamic.spec.ts:91:1 › saved dynamic city, vehicles, cameras, timeline, exact and interpolated playback
+[29/32] e2e\dynamic.spec.ts:223:1 › controlled and urban recorded LOS transitions, reflection and scientific geometry
+  2) e2e\dynamic.spec.ts:223:1 › controlled and urban recorded LOS transitions, reflection and scientific geometry 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: undefined
+
+      49 |       r.id.startsWith("phase2-"),
+      50 |   )!;
+    > 51 |   expect(run).toBeTruthy();
+         |               ^
+      52 |   await page.getByRole("button", { name: "Recordings", exact: true }).click();
+      53 |   await page
+      54 |     .getByRole("button", { name: "Refresh recordings", exact: true })
+        at openRecording (C:\Users\Manjo\Desktop\7thSemEL2\frontend\e2e\dynamic.spec.ts:51:15)
+        at C:\Users\Manjo\Desktop\7thSemEL2\frontend\e2e\dynamic.spec.ts:272:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\dynamic-controlled-and-urb-b2b4e-ion-and-scientific-geometry\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\dynamic-controlled-and-urb-b2b4e-ion-and-scientific-geometry\error-context.md
+
+
+[30/32] e2e\dynamic.spec.ts:283:1 › real worker pause resume cancel, responsive rendering and bounded replay
+[31/32] e2e\dynamic.spec.ts:477:1 › invalid scenario, backend failure and narrow layout are explicit
+[32/32] e2e\performance.spec.ts:23:1 › measured navigation, actual GPU job, cancellation and bounded renderer resources
+e2e\performance.spec.ts:23:1 › measured navigation, actual GPU job, cancellation and bounded renderer resources
+{"file":"../docs/phase9/regression/phase8/regression/phase7/regression/phase6/regression/phase5/regression/phase4/regression/phase3/regression/phase2/phase1-regression/performance-1796643059448.json","adapter":"ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)","presets":[{"preset":"Performance","fps":[131.78977727424754,131.9208474915051,131.189504849621]},{"preset":"Balanced","fps":[131.38920044362672,131.23674629146475,130.97813026215294]},{"preset":"Ultra","fps":[131.66319833771337,131.2,130.63514325786414]}],"before_fps":130.8261652330466,"during_fps":130.66871637202152,"after_fps":131.5842098973221,"idleFrames":0,"resourcesBefore":35,"resourcesAfter":33,"interactionLatencyMs":86.64549999999872}
+
+  2 failed
+    e2e\dynamic.spec.ts:223:1 › controlled and urban recorded LOS transitions, reflection and scientific geometry 
+    e2e\workspace.spec.ts:49:1 › actual solver fixture remains explicitly labeled and inspectable ──
+  30 passed (7.3m)
