@@ -1,0 +1,240 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: research.spec.ts >> research recordings, independent reuse, surfaces, diagnostics and paired metrics
+- Location: e2e\research.spec.ts:56:1
+
+# Error details
+
+```
+Test timeout of 45000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - link "WAVE TWINIncremental research" [ref=e5] [cursor=pointer]:
+      - /url: /?workspace=research
+    - navigation [ref=e6]:
+      - link "Dynamic lab" [ref=e7] [cursor=pointer]:
+        - /url: /?workspace=dynamic
+      - link "Scene studio" [ref=e8] [cursor=pointer]:
+        - /url: /?workspace=static
+    - generic [ref=e9]: Local ENU / 3.5 GHz
+  - main [ref=e10]:
+    - complementary [ref=e11]:
+      - button "Collapse controls" [ref=e12] [cursor=pointer]
+      - heading "Simulation method" [level=2] [ref=e13]
+      - generic [ref=e14]:
+        - text: Scenario
+        - combobox "Research scenario" [ref=e15]:
+          - option "CONTROLLED | unchanged free space" [selected]
+          - option "CONTROLLED | two moving free-space receivers"
+          - option "CONTROLLED | supported planar reflection"
+          - option "CONTROLLED | reflection leaves finite face"
+          - option "CONTROLLED | LOS blockage and restoration"
+          - option "CONTROLLED | reflected segment obstruction"
+          - option "CONTROLLED | initially absent LOS appears"
+          - option "Indiranagar | LOS-only moving receiver"
+          - option "Indiranagar | reflection fallback evaluation"
+          - option "Indiranagar | held-out mounted LOS trajectory"
+          - option "CONTROLLED | receiver emerges beyond wall"
+          - option "CONTROLLED | reflection enters finite wall"
+          - option "CONTROLLED | reflected segment blocks and restores"
+          - option "CONTROLLED | reflection crosses triangulation seam"
+          - option "Indiranagar | near-link reflection development"
+          - option "Indiranagar | frozen held-out near-link motion"
+      - generic [ref=e16]:
+        - text: Method
+        - combobox "Research method" [ref=e17]:
+          - option "FULL / Sionna every frame"
+          - option "REFIT / independent physics" [selected]
+          - option "DISCOVER / validated candidate search"
+          - option "DISTANCE / approximate"
+      - generic [ref=e18]:
+        - text: Refresh every N frames (0 disables)
+        - spinbutton "Refresh interval" [ref=e19]: "4"
+      - generic [ref=e20]:
+        - checkbox "Refresh on invalidation" [ref=e21]
+        - text: Refresh on invalidation
+      - paragraph [ref=e22]: LOS and one static planar reflection. Between full solves, newly available paths may be missing.
+      - button "Compute recording" [ref=e23] [cursor=pointer]
+      - heading "Recorded runs" [level=2] [ref=e24]
+      - button "Load older recordings" [active] [ref=e25] [cursor=pointer]
+      - combobox "Research recording" [ref=e26]:
+        - option "Choose a recording" [selected]
+        - option "p4-urban-near-reflections / DISCOVER / off / b8f4cae"
+        - option "p4-urban-heldout-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-heldout-reflections / REFIT / off / 181430Z"
+        - option "p4-urban-heldout-reflections / FULL / off / 181430Z"
+        - option "p4-urban-near-reflections / FULL / off / 181430Z"
+        - option "p4-urban-near-reflections / REFIT / off / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-near-reflections / REFIT / off / 181430Z"
+        - option "p4-urban-near-reflections / FULL / off / 181430Z"
+        - option "p4-urban-near-reflections / FULL / off / 181430Z"
+        - option "p4-urban-near-reflections / REFIT / off / 181430Z"
+        - option "p4-urban-near-reflections / REFIT / 4 / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / 4 / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181430Z"
+        - option "p3-urban-reflections / DISCOVER / off / 181430Z"
+        - option "p3-urban-reflections / REFIT / off / 181430Z"
+        - option "p3-urban-reflections / FULL / off / 181430Z"
+        - option "p3-urban-los / FULL / off / 181430Z"
+        - option "p3-urban-los / REFIT / off / 181430Z"
+        - option "p3-urban-los / DISCOVER / off / 181430Z"
+        - option "p3-moving-free / DISCOVER / off / 181430Z"
+        - option "p3-moving-free / REFIT / off / 181430Z"
+        - option "p3-moving-free / FULL / off / 181430Z"
+        - option "p4-seam / FULL / off / 181430Z"
+        - option "p4-seam / REFIT / off / 181430Z"
+        - option "p4-seam / DISCOVER / off / 181430Z"
+        - option "p4-reflection-restoration / DISCOVER / 4 / 181430Z"
+        - option "p4-reflection-restoration / REFIT / 4 / 181430Z"
+        - option "p4-reflection-restoration / DISCOVER / off / 181430Z"
+        - option "p4-reflection-restoration / REFIT / off / 181430Z"
+        - option "p4-reflection-restoration / FULL / off / 181430Z"
+        - option "p4-reflection-entry / FULL / off / 181430Z"
+        - option "p4-reflection-entry / REFIT / off / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p4-reflection-entry / REFIT / off / 181430Z"
+        - option "p4-reflection-entry / FULL / off / 181430Z"
+        - option "p4-reflection-entry / FULL / off / 181430Z"
+        - option "p4-reflection-entry / REFIT / off / 181430Z"
+        - option "p4-reflection-entry / REFIT / 4 / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / 4 / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181430Z"
+        - option "p3-los-obstruction / DISCOVER / 4 / 181430Z"
+        - option "p3-los-obstruction / REFIT / 4 / 181430Z"
+        - option "p3-los-obstruction / DISCOVER / off / 181430Z"
+        - option "p3-los-obstruction / REFIT / off / 181430Z"
+        - option "p3-los-obstruction / FULL / off / 181430Z"
+        - option "p3-los-birth / FULL / off / 181430Z"
+        - option "p3-los-birth / REFIT / off / 181430Z"
+        - option "p3-los-birth / DISCOVER / off / 181430Z"
+        - option "p3-los-birth / REFIT / 4 / 181430Z"
+        - option "p3-los-birth / DISCOVER / 4 / 181430Z"
+        - option "p4-receiver-los-birth / DISCOVER / off / 181430Z"
+        - option "p4-receiver-los-birth / REFIT / off / 181430Z"
+        - option "p4-receiver-los-birth / FULL / off / 181430Z"
+        - option "p3-los-birth / FULL / off / 181213Z"
+        - option "p3-los-birth / REFIT / off / 181213Z"
+        - option "p3-los-birth / DISCOVER / off / 181213Z"
+        - option "p3-los-birth / REFIT / 4 / 181213Z"
+        - option "p3-los-birth / DISCOVER / 4 / 181213Z"
+        - option "p4-receiver-los-birth / DISCOVER / off / 181213Z"
+        - option "p4-receiver-los-birth / REFIT / off / 181213Z"
+        - option "p4-receiver-los-birth / FULL / off / 181213Z"
+        - option "p4-urban-near-reflections / DISCOVER / off / 181055Z"
+        - option "p4-reflection-entry / DISCOVER / off / 181055Z"
+        - option "p3-los-birth / DISCOVER / off / 181055Z"
+        - option "p3-urban-reflections / REFIT / 4 / 175955Z"
+        - option "p3-urban-reflections / REFIT / off / 175955Z"
+        - option "p3-urban-reflections / FULL / off / 175955Z"
+        - option "p3-los-birth / REFIT / 4 / 175955Z"
+        - option "p3-los-birth / REFIT / off / 175955Z"
+        - option "p3-los-birth / FULL / off / 175955Z"
+        - option "p3-reflection-blocker / REFIT / 4 / 175955Z"
+        - option "p3-reflection-blocker / REFIT / off / 175955Z"
+        - option "p3-reflection-blocker / FULL / off / 175955Z"
+        - option "p3-planar-motion / REFIT / 4 / 175955Z"
+        - option "p3-planar-motion / REFIT / off / 175955Z"
+        - option "p3-planar-motion / FULL / off / 175955Z"
+        - option "p3-stationary-free / REFIT / 4 / 171217Z"
+        - option "p3-stationary-free / REFIT / 4 / a56480a"
+        - option "p3-stationary-free / REFIT / 4 / 9914582"
+        - option "p3-stationary-free / REFIT / 4 / cfc4663"
+        - option "p3-urban-heldout-los / DISTANCE / 4 / 164652Z"
+        - option "p3-urban-heldout-los / REFIT / 4 / 164652Z"
+        - option "p3-urban-heldout-los / FULL / off / 164652Z"
+        - option "p3-urban-seed-173 / FULL / off / 164652Z"
+        - option "p3-urban-seed-37 / FULL / off / 164652Z"
+      - paragraph [ref=e27]: No recording loaded
+      - heading "Rendering" [level=2] [ref=e28]
+      - generic [ref=e29]:
+        - text: Quality
+        - combobox "Quality" [ref=e30]:
+          - option "Performance"
+          - option "Balanced" [selected]
+          - option "Ultra"
+      - generic [ref=e31]:
+        - text: Path colour
+        - combobox "Path colour" [ref=e32]:
+          - option "Kind"
+          - option "Gain"
+          - option "Delay"
+          - option "Provenance" [selected]
+          - option "Validation"
+      - generic [ref=e33]:
+        - checkbox "Rejected candidate diagnostics" [ref=e34]
+        - text: Rejected candidate diagnostics
+      - generic [ref=e35]:
+        - checkbox "Candidate search diagnostics" [ref=e36]
+        - text: Candidate search diagnostics
+      - generic [ref=e37]:
+        - text: Follow entity
+        - combobox "Follow entity" [ref=e38]:
+          - option "Free camera" [selected]
+      - paragraph [ref=e39]: Controlled numerical fixtureANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)
+    - generic [ref=e40]:
+      - generic [ref=e41]:
+        - strong [ref=e42]: CONTROLLED | unchanged free space
+        - generic [ref=e43]:
+          - button "Perspective" [ref=e44] [cursor=pointer]
+          - button "Top-down" [ref=e45] [cursor=pointer]
+          - button "Street" [ref=e46] [cursor=pointer]
+      - generic "Active path legend" [ref=e51]:
+        - generic [ref=e52]: Fresh FULL
+        - generic [ref=e53]: Continuing REFIT
+        - generic [ref=e54]: New discovery
+        - generic [ref=e55]: Restored
+        - generic [ref=e56]: Approximate
+        - generic [ref=e57]: Unsupported
+      - generic [ref=e58]:
+        - button "Play replay" [disabled] [ref=e59] [cursor=pointer]
+        - button "Reset" [ref=e60] [cursor=pointer]
+        - slider "Research frame" [ref=e61]: "0"
+        - status [ref=e62]: Frame 0 / -- s
+        - combobox "Playback speed" [ref=e63]:
+          - option "0.25x"
+          - option "0.5x"
+          - option "1x" [selected]
+          - option "2x"
+          - option "4x"
+      - generic [ref=e64]:
+        - text: Select or compute a recording
+        - generic [ref=e65]: Cached topologies only; births may be missing
+    - complementary [ref=e66]:
+      - heading "Path topology" [level=2] [ref=e67]
+      - combobox "Inspect path" [ref=e68]:
+        - option "Select a current path" [selected]
+      - heading "Paired comparison" [level=2] [ref=e69]
+      - generic [ref=e70]:
+        - text: Matching comparison recording
+        - combobox "Reference recording" [ref=e71]:
+          - option "No overlay" [selected]
+      - paragraph [ref=e72]: Identical physical configuration, clock and seed required. Numerical reference, not field validation.
+      - group [ref=e73]:
+        - generic "Measured component timings" [ref=e74]
+```

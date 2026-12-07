@@ -1,0 +1,124 @@
+{
+  "scenario": {
+    "schema_version": "2.0",
+    "id": "p3-urban-heldout-los",
+    "name": "Indiranagar | held-out mounted LOS trajectory",
+    "description": "Held-out motion/receiver configuration; same geography, LOS-only. No held-out-geography claim.",
+    "scene_id": "bengaluru-indiranagar-300",
+    "scene_sha256": "e60d70022a577d2db8fec2dd0d68e6c0cf483d844d750d2deacc1cfa2884106f",
+    "purpose": "research",
+    "clock": {
+      "duration_s": 4.0,
+      "step_s": 0.25
+    },
+    "solver": {
+      "scene_id": "bengaluru-indiranagar-300",
+      "frequency_hz": 3500000000.0,
+      "transmit_power_dbm": 30.0,
+      "max_depth": 0,
+      "samples_per_src": 50000,
+      "max_num_paths_per_src": 100000,
+      "seed": 91,
+      "los": true,
+      "specular_reflection": true,
+      "deterministic": true,
+      "antenna": "single_isotropic_vertical",
+      "entities": [
+        {
+          "id": "tx-01",
+          "kind": "transmitter",
+          "position_m": [
+            74.4694,
+            -30.6998,
+            6.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "rx-01",
+          "kind": "receiver",
+          "position_m": [
+            63.973356220835164,
+            104.03745995480352,
+            1.8
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "vehicles": [
+      {
+        "id": "car-01",
+        "model": "car",
+        "color": "#30b3c4",
+        "dimensions_m": [
+          4.4,
+          1.8,
+          1.5
+        ],
+        "material_id": "vehicle-metal",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                63.973356220835164,
+                104.03745995480352,
+                0.0
+              ],
+              "time_s": null
+            },
+            {
+              "position_m": [
+                66.584005,
+                27.768276,
+                0.0
+              ],
+              "time_s": null
+            },
+            {
+              "position_m": [
+                66.71110051138983,
+                24.0843190803399,
+                0.0
+              ],
+              "time_s": null
+            }
+          ],
+          "speed_m_s": 8.0,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": "road-27227507-0"
+        }
+      }
+    ],
+    "receivers": [
+      {
+        "id": "rx-01",
+        "kind": "mounted",
+        "trajectory": null,
+        "parent_vehicle_id": "car-01",
+        "local_offset_m": [
+          0.0,
+          0.0,
+          1.8
+        ],
+        "antenna": "single_isotropic_vertical"
+      }
+    ]
+  },
+  "method": {
+    "id": "DISTANCE",
+    "refresh_interval": 4,
+    "refresh_on_invalidation": false,
+    "explicit_refresh_frames": [],
+    "max_cache_entries": 5000
+  }
+}

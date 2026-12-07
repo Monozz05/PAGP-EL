@@ -1,0 +1,21 @@
+# Discovery and comparison metrics
+
+All correspondence uses the existing canonical topology, unique mapping and **1 mm** reflection-point/path-length matching gates. Ambiguous or geometrically mismatched paths do not count as matches. FULL is a finite-budget numerical reference, not a complete physical oracle. REFIT comparisons are explicitly labeled differences.
+
+For frame i let R_i be the unique nonambiguous observed reference topology set, M_i the matched topology set and D_i the independently discovered output set (new or restored, excluding FULL and continuing reuse).
+
+- Apparent births B_i = R_i minus the previous observed reference set. B_0 is empty: initial presence is not an observed within-recording birth. Reference restoration means a member of B_i appeared at an earlier frame in the same recorded prefix. This offline evaluation history is distinct from bounded production history.
+- Birth recall = |B_i intersection M_i| / |B_i|. Missed births = B_i minus M_i. Aggregate recall weights events, not averages of undefined frame ratios.
+- Discovery precision = |D_i intersection M_i| / |D_i|. Unmatched discoveries may reflect a reference miss, unsupported correspondence or an invalid method result; the metric alone cannot distinguish them. Retain their actual vertices/coefficient/audit for investigation.
+- Discovery delay = first matched frame at or after a reference birth minus its frame, **within that contiguous reference-visibility episode**. If no match occurs before the next disappearance/end, delay is null with a reason. Do not assign a later episode's restoration to an earlier missed birth. A method already present before an apparent reference birth is flagged separately.
+- Active path recall/precision = matched count / reference or method active count. Report missing, additional and ambiguous counts alongside it.
+- Matched coefficient NMSE = sum |b_method−b_ref|² / sum |b_ref|² over matched paths. It excludes missing paths; never report it alone. Amplitude error, phase error (only above the existing magnitude floor), reflection-point, length and delay errors remain available.
+- Channel H(delta_f) = sum b_p exp(−j2π delta_f tau_p). Serialized b already includes carrier phase. The default offsets are -5 MHz, 0 and +5 MHz, recorded in each comparison. All-path channel NMSE sums error and reference energy across offsets/receivers; missing paths are therefore included.
+- Incoherent power = P_tx sum |b_p|²; coherent narrowband power = P_tx |sum b_p|². Signed dB errors use 10 log10(P_method/P_ref) only when both are positive. Otherwise null and a reason.
+- Unmatched reference energy ratio = missing/ambiguous reference coefficient energy / all reference path energy. Output reuse, discoveries, restorations, FULL calls, search attempts, accepted candidates, duplicates, rejected reasons, visibility checks and truncation are actual counts with distinct denominators.
+
+Zero denominators yield null with a reason, including no births/no discoveries/no reference energy. `discovery_metrics.recording_events` requires equal contiguous frame prefixes starting at zero. Pairing validates each physical state. Events and comparisons are calculated **after** workers finish; no reference identity enters a DISCOVER request.
+
+Candidate acceptance counts attempts before a possible conservative FULL fallback; final independently discovered path counts count committed output only. Restoration is a subset of independent discovery, not an additional active path. Search truncation is reported even when all observed FULL paths happen to remain cached. The budget-zero finite-entry case is deliberately retained as a failure to recover the new reflection.
+
+End-to-end timing excludes process initialization and includes frame persistence. Report initial worker costs, frame zero, subsequent 16-frame distribution and complete worker total separately. Repeated scenarios have three independently started workers per main method, alternating order; pooled 48 steady frames are correlated trajectory samples, not 48 independent experiments. Median, p95, IQR, min/max and per-run medians are descriptive. Do not add overlapping timing scopes or confuse renderer FPS with simulation rate.
