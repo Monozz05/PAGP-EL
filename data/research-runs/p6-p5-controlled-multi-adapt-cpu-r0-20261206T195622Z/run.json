@@ -1,0 +1,262 @@
+{
+  "schema_version": "5.0",
+  "id": "p6-p5-controlled-multi-adapt-cpu-r0-20261206T195622Z",
+  "scenario": {
+    "schema_version": "2.0",
+    "id": "p5-controlled-multi",
+    "name": "CONTROLLED | heterogeneous motion and finite boundary",
+    "description": "Short deterministic full-recomputation demonstration; not a large research study",
+    "scene_id": "dynamic-reflection",
+    "scene_sha256": "f2ba2b7158eff0b3e44f1b905b059251edbd29dde42b329ae487bac0f94ad678",
+    "purpose": "compatibility_fixture",
+    "clock": {
+      "duration_s": 4.0,
+      "step_s": 0.25
+    },
+    "solver": {
+      "scene_id": "dynamic-reflection",
+      "frequency_hz": 3500000000.0,
+      "transmit_power_dbm": 30.0,
+      "max_depth": 1,
+      "samples_per_src": 50000,
+      "max_num_paths_per_src": 100000,
+      "seed": 91,
+      "los": true,
+      "specular_reflection": true,
+      "deterministic": true,
+      "antenna": "single_isotropic_vertical",
+      "entities": [
+        {
+          "id": "tx-01",
+          "kind": "transmitter",
+          "position_m": [
+            14.0,
+            -5.0,
+            2.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "rx-fast",
+          "kind": "receiver",
+          "position_m": [
+            32.0,
+            -5.0,
+            2.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "rx-stable",
+          "kind": "receiver",
+          "position_m": [
+            10.0,
+            -5.0,
+            2.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "rx-slow",
+          "kind": "receiver",
+          "position_m": [
+            28.0,
+            -6.0,
+            2.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "vehicles": [],
+    "receivers": [
+      {
+        "id": "rx-fast",
+        "kind": "independent",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                32.0,
+                -5.0,
+                2.0
+              ],
+              "time_s": 0.0
+            },
+            {
+              "position_m": [
+                18.0,
+                -5.0,
+                2.0
+              ],
+              "time_s": 4.0
+            }
+          ],
+          "speed_m_s": null,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        },
+        "parent_vehicle_id": null,
+        "local_offset_m": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "antenna": "single_isotropic_vertical"
+      },
+      {
+        "id": "rx-stable",
+        "kind": "independent",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                10.0,
+                -5.0,
+                2.0
+              ],
+              "time_s": 0.0
+            },
+            {
+              "position_m": [
+                10.0,
+                -5.0,
+                2.0
+              ],
+              "time_s": 4.0
+            }
+          ],
+          "speed_m_s": null,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        },
+        "parent_vehicle_id": null,
+        "local_offset_m": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "antenna": "single_isotropic_vertical"
+      },
+      {
+        "id": "rx-slow",
+        "kind": "independent",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                28.0,
+                -6.0,
+                2.0
+              ],
+              "time_s": 0.0
+            },
+            {
+              "position_m": [
+                22.0,
+                -6.0,
+                2.0
+              ],
+              "time_s": 4.0
+            }
+          ],
+          "speed_m_s": null,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        },
+        "parent_vehicle_id": null,
+        "local_offset_m": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "antenna": "single_isotropic_vertical"
+      }
+    ]
+  },
+  "scenario_sha256": "42cfe401351e78ab86e4268db566113408ea99ba5400ea4990a4a98b518fac66",
+  "state": "failed",
+  "stage": "Research worker failed",
+  "created_at": "2026-12-06T19:56:23.011003+00:00",
+  "updated_at": "2026-12-06T19:56:27.036318+00:00",
+  "expected_frames": 17,
+  "frames": [],
+  "error": "AttributeError: 'list' object has no attribute 'model_dump'",
+  "request": null,
+  "packages": {},
+  "adapter": null,
+  "gpu_memory": {},
+  "timings_s": {
+    "worker_preflight_before_gpu_imports": 0.015164300100877881
+  },
+  "worker_pid": 45344,
+  "update_mechanism": "CPU topology reconstruction/visibility/coefficients; explicit Sionna FULL refresh",
+  "execution": {
+    "backend": "CPU",
+    "strict": true,
+    "block_size": 128,
+    "max_pairs": 2000000,
+    "memory_limit_mb": 256
+  },
+  "method": {
+    "id": "ADAPT",
+    "refresh_interval": null,
+    "refresh_on_invalidation": false,
+    "explicit_refresh_frames": [],
+    "max_cache_entries": 5000,
+    "search_mode": "bounded",
+    "candidate_budget": 6,
+    "inactive_history_frames": 240,
+    "policy": {
+      "name": "p5-interpretable-v1",
+      "weights": {
+        "motion": 2.0,
+        "full_motion": 1.0,
+        "turn": 0.5,
+        "obstacle": 2.0,
+        "churn": 2.0,
+        "boundary": 1.0,
+        "incidence": 1.0,
+        "age": 1.0,
+        "backlog": 0.5,
+        "refresh_age": 0.5
+      },
+      "motion_scale_m": 1.0,
+      "full_motion_scale_m": 5.0,
+      "obstacle_scale_m": 1.0,
+      "obstacle_radius_m": 10.0,
+      "boundary_scale_m": 0.5,
+      "service_age_scale_frames": 4,
+      "minimum_service": 1,
+      "maximum_allocation": 16,
+      "max_refresh_age": 12,
+      "discretionary_refresh": true,
+      "high_risk_threshold": 0.65,
+      "high_risk_frames": 2,
+      "refresh_cooldown": 4,
+      "uniform_risk": false,
+      "candidate_order": "length"
+    }
+  },
+  "method_sha256": "5b4bf22d9d70d97dcfa3ecbfca174863060b813ba5937b14703baa08407cbebe",
+  "reference_recording_guard_active": true
+}

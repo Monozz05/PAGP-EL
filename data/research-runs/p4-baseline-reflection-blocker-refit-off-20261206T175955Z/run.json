@@ -1,0 +1,654 @@
+{
+  "schema_version": "3.0",
+  "id": "p4-baseline-reflection-blocker-refit-off-20261206T175955Z",
+  "scenario": {
+    "schema_version": "2.0",
+    "id": "p3-reflection-blocker",
+    "name": "CONTROLLED | reflected segment obstruction",
+    "description": "Short deterministic full-recomputation demonstration; not a large research study",
+    "scene_id": "dynamic-reflection",
+    "scene_sha256": "f2ba2b7158eff0b3e44f1b905b059251edbd29dde42b329ae487bac0f94ad678",
+    "purpose": "compatibility_fixture",
+    "clock": {
+      "duration_s": 4.0,
+      "step_s": 0.25
+    },
+    "solver": {
+      "scene_id": "dynamic-reflection",
+      "frequency_hz": 3500000000.0,
+      "transmit_power_dbm": 30.0,
+      "max_depth": 1,
+      "samples_per_src": 50000,
+      "max_num_paths_per_src": 100000,
+      "seed": 91,
+      "los": false,
+      "specular_reflection": true,
+      "deterministic": true,
+      "antenna": "single_isotropic_vertical",
+      "entities": [
+        {
+          "id": "tx-01",
+          "kind": "transmitter",
+          "position_m": [
+            -8.0,
+            -8.0,
+            1.5
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "rx-01",
+          "kind": "receiver",
+          "position_m": [
+            8.0,
+            -8.0,
+            1.5
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "vehicles": [
+      {
+        "id": "van-01",
+        "model": "van",
+        "color": "#32aabb",
+        "dimensions_m": [
+          4.8,
+          1.9,
+          2.4
+        ],
+        "material_id": "vehicle-metal",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                -12.0,
+                -4.0,
+                0.0
+              ],
+              "time_s": 0.0
+            },
+            {
+              "position_m": [
+                4.0,
+                -4.0,
+                0.0
+              ],
+              "time_s": 4.0
+            }
+          ],
+          "speed_m_s": null,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        }
+      }
+    ],
+    "receivers": [
+      {
+        "id": "rx-01",
+        "kind": "stationary",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                8.0,
+                -8.0,
+                1.5
+              ],
+              "time_s": null
+            }
+          ],
+          "speed_m_s": null,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        },
+        "parent_vehicle_id": null,
+        "local_offset_m": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "antenna": "single_isotropic_vertical"
+      }
+    ]
+  },
+  "scenario_sha256": "a15b0fd6891548f9f6448e4e78e258f0804a73d4545e82f2290d5c27fa9e8f65",
+  "state": "completed",
+  "stage": "Every requested authoritative state committed",
+  "created_at": "2026-12-06T18:00:22.773258+00:00",
+  "updated_at": "2026-12-06T18:00:28.022942+00:00",
+  "expected_frames": 17,
+  "frames": [
+    {
+      "index": 0,
+      "simulation_time_s": 0.0,
+      "sha256": "6c4e03f327fe3e96992dec412aaba13a75c4eacf6998c65949918ba57a5b93db",
+      "bytes": 3506,
+      "timings_s": {
+        "authoritative_state": 0.0004488001577556133,
+        "visibility_scene_update": 0.0,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0639392000157386,
+        "full_trace_including_lazy_acceleration_update": 0.3027212000451982,
+        "full_result_extraction": 0.05179059994406998,
+        "cache_construction": 0.00021520000882446766,
+        "engine_frame_total": 0.41948799998499453,
+        "serialization_and_atomic_frame_write": 0.002070399932563305,
+        "frame_compute_and_write": 0.42174949985928833,
+        "metadata_index_commit": 0.014261600095778704,
+        "frame_end_to_end": 0.43601109995506704
+      },
+      "path_count": 1,
+      "los_count": 0,
+      "full_solver_calls": 1,
+      "reused_paths": 0,
+      "refresh_reasons": [
+        "initial_full_solve"
+      ]
+    },
+    {
+      "index": 1,
+      "simulation_time_s": 0.25,
+      "sha256": "a1dbf336c165eab048c07ad7989d4336a039ce4da712e7fafff2b86018dea5c5",
+      "bytes": 3502,
+      "timings_s": {
+        "authoritative_state": 0.0003574998117983341,
+        "visibility_scene_update": 0.0007712000515311956,
+        "geometry_reconstruction": 0.000309299910441041,
+        "visibility_validation": 0.0006835998501628637,
+        "coefficient_calculation": 0.00035930005833506584,
+        "cache_maintenance": 0.0003348998725414276,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0029684999026358128,
+        "serialization_and_atomic_frame_write": 0.0022309001069515944,
+        "frame_compute_and_write": 0.005464799934998155,
+        "metadata_index_commit": 0.0034304000437259674,
+        "frame_end_to_end": 0.008895199978724122
+      },
+      "path_count": 1,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 1,
+      "refresh_reasons": []
+    },
+    {
+      "index": 2,
+      "simulation_time_s": 0.5,
+      "sha256": "f1ee57eb6c4d250a55c137742c66ac69819d4d8b3a6a7b6033f5fe169ff45cfb",
+      "bytes": 3503,
+      "timings_s": {
+        "authoritative_state": 0.00037400005385279655,
+        "visibility_scene_update": 0.0009280000813305378,
+        "geometry_reconstruction": 0.00031129992567002773,
+        "visibility_validation": 0.0006881000008434057,
+        "coefficient_calculation": 0.00038739992305636406,
+        "cache_maintenance": 0.0003133001737296581,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.003110199933871627,
+        "serialization_and_atomic_frame_write": 0.0020782998763024807,
+        "frame_compute_and_write": 0.005417499924078584,
+        "metadata_index_commit": 0.003770400071516633,
+        "frame_end_to_end": 0.009187899995595217
+      },
+      "path_count": 1,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 1,
+      "refresh_reasons": []
+    },
+    {
+      "index": 3,
+      "simulation_time_s": 0.75,
+      "sha256": "ad42ba9d1f3eb96bc2ac2319789655dbb12e5a0549d6d3778166035eb4b7bdf8",
+      "bytes": 3501,
+      "timings_s": {
+        "authoritative_state": 0.0004838001914322376,
+        "visibility_scene_update": 0.0010335000697523355,
+        "geometry_reconstruction": 0.0003299999516457319,
+        "visibility_validation": 0.0007462999783456326,
+        "coefficient_calculation": 0.0003562001511454582,
+        "cache_maintenance": 0.00027389987371861935,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.003312700195237994,
+        "serialization_and_atomic_frame_write": 0.0022922998759895563,
+        "frame_compute_and_write": 0.005792899988591671,
+        "metadata_index_commit": 0.00343000004068017,
+        "frame_end_to_end": 0.009222900029271841
+      },
+      "path_count": 1,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 1,
+      "refresh_reasons": []
+    },
+    {
+      "index": 4,
+      "simulation_time_s": 1.0,
+      "sha256": "d7f2e950a0ab769b03f6f4ab0e7e53a21fd994537520ac0b9a601649f6b59461",
+      "bytes": 3501,
+      "timings_s": {
+        "authoritative_state": 0.00033190008252859116,
+        "visibility_scene_update": 0.0008156001567840576,
+        "geometry_reconstruction": 0.00034670019522309303,
+        "visibility_validation": 0.0006852999795228243,
+        "coefficient_calculation": 0.000317899975925684,
+        "cache_maintenance": 0.0002481001429259777,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0028403999749571085,
+        "serialization_and_atomic_frame_write": 0.002404900034889579,
+        "frame_compute_and_write": 0.005494700046256185,
+        "metadata_index_commit": 0.00360619998537004,
+        "frame_end_to_end": 0.009100900031626225
+      },
+      "path_count": 1,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 1,
+      "refresh_reasons": []
+    },
+    {
+      "index": 5,
+      "simulation_time_s": 1.25,
+      "sha256": "7e8992316bb95e9b7a7b76df2ecd6e551b259a17882d89e17ef1e2a0d4b2e6c7",
+      "bytes": 2456,
+      "timings_s": {
+        "authoritative_state": 0.0003900001756846905,
+        "visibility_scene_update": 0.0008590999059379101,
+        "geometry_reconstruction": 0.000283299945294857,
+        "visibility_validation": 0.0006194999441504478,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 2.500019036233425e-05,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.002239400055259466,
+        "serialization_and_atomic_frame_write": 0.002043199958279729,
+        "frame_compute_and_write": 0.004437899915501475,
+        "metadata_index_commit": 0.003049700055271387,
+        "frame_end_to_end": 0.0074875999707728624
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 6,
+      "simulation_time_s": 1.5,
+      "sha256": "44880592031e804f32ce2ef1dee05fb850afc5a93b8c3847c181bbdd6a66301a",
+      "bytes": 2132,
+      "timings_s": {
+        "authoritative_state": 0.0003829000052064657,
+        "visibility_scene_update": 0.0011016998905688524,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0015963998157531023,
+        "serialization_and_atomic_frame_write": 0.0027242000214755535,
+        "frame_compute_and_write": 0.004595600068569183,
+        "metadata_index_commit": 0.0051120000425726175,
+        "frame_end_to_end": 0.009707600111141801
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 7,
+      "simulation_time_s": 1.75,
+      "sha256": "6be6acc27bd05e1972b34bca1761dbcbf1165830f59421bccf8268fd2aabe094",
+      "bytes": 2133,
+      "timings_s": {
+        "authoritative_state": 0.0004976000636816025,
+        "visibility_scene_update": 0.0011528998147696257,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0017464999109506607,
+        "serialization_and_atomic_frame_write": 0.0023786998353898525,
+        "frame_compute_and_write": 0.004363799933344126,
+        "metadata_index_commit": 0.0036599000450223684,
+        "frame_end_to_end": 0.008023699978366494
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 8,
+      "simulation_time_s": 2.0,
+      "sha256": "a8a25e78da70321366ea60c7e043828c7620758a62ad09930acec7e417bc4274",
+      "bytes": 2133,
+      "timings_s": {
+        "authoritative_state": 0.00044000009074807167,
+        "visibility_scene_update": 0.0009904000908136368,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0014977001119405031,
+        "serialization_and_atomic_frame_write": 0.001896000001579523,
+        "frame_compute_and_write": 0.0035620001144707203,
+        "metadata_index_commit": 0.0032418998889625072,
+        "frame_end_to_end": 0.0068039000034332275
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 9,
+      "simulation_time_s": 2.25,
+      "sha256": "c8a916a1093c861054d43dd879a26020298f97665de7a441b58756d352c07cba",
+      "bytes": 2134,
+      "timings_s": {
+        "authoritative_state": 0.00033119996078312397,
+        "visibility_scene_update": 0.0011693001724779606,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0016767000779509544,
+        "serialization_and_atomic_frame_write": 0.0036740999203175306,
+        "frame_compute_and_write": 0.00573229999281466,
+        "metadata_index_commit": 0.004733400186523795,
+        "frame_end_to_end": 0.010465700179338455
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 10,
+      "simulation_time_s": 2.5,
+      "sha256": "78daeec31a6b6f77e7f4c6b1253f014c944392c5c69ec4df8dbc5fdb3c0fb67e",
+      "bytes": 2133,
+      "timings_s": {
+        "authoritative_state": 0.0003752000629901886,
+        "visibility_scene_update": 0.0009449000936001539,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0013860000763088465,
+        "serialization_and_atomic_frame_write": 0.0025396000128239393,
+        "frame_compute_and_write": 0.004121900070458651,
+        "metadata_index_commit": 0.004199499962851405,
+        "frame_end_to_end": 0.008321400033310056
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 11,
+      "simulation_time_s": 2.75,
+      "sha256": "4ca1689d52536c1e53ed766bfc93f61536bb7f96fff12f70a7f7ff239c6fb787",
+      "bytes": 2134,
+      "timings_s": {
+        "authoritative_state": 0.00037800008431077003,
+        "visibility_scene_update": 0.0008370999712496996,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.001295400084927678,
+        "serialization_and_atomic_frame_write": 0.0021231998689472675,
+        "frame_compute_and_write": 0.0035860000643879175,
+        "metadata_index_commit": 0.0036325999535620213,
+        "frame_end_to_end": 0.007218600017949939
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 12,
+      "simulation_time_s": 3.0,
+      "sha256": "e3d8671d5ab64fe077045c414de589e44c6578f7c650b6fb7156bc73665e4dcb",
+      "bytes": 2132,
+      "timings_s": {
+        "authoritative_state": 0.0006384998559951782,
+        "visibility_scene_update": 0.0013627998996526003,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0021265000104904175,
+        "serialization_and_atomic_frame_write": 0.0024603998754173517,
+        "frame_compute_and_write": 0.004892400000244379,
+        "metadata_index_commit": 0.0043212000746279955,
+        "frame_end_to_end": 0.009213600074872375
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 13,
+      "simulation_time_s": 3.25,
+      "sha256": "b32e63e9064c9aba0cd93eb18d3c9350ff952e0fd475511d61acdc525d346220",
+      "bytes": 2133,
+      "timings_s": {
+        "authoritative_state": 0.0003807998728007078,
+        "visibility_scene_update": 0.0009118998423218727,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0013717999681830406,
+        "serialization_and_atomic_frame_write": 0.0023759000468999147,
+        "frame_compute_and_write": 0.003929200116544962,
+        "metadata_index_commit": 0.003946099895983934,
+        "frame_end_to_end": 0.007875300012528896
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 14,
+      "simulation_time_s": 3.5,
+      "sha256": "26979ad8b98961d5e4be656a8abe6571d587bedb124294652764779d0e8099d0",
+      "bytes": 2131,
+      "timings_s": {
+        "authoritative_state": 0.0006093000993132591,
+        "visibility_scene_update": 0.0012791999615728855,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.001985900104045868,
+        "serialization_and_atomic_frame_write": 0.0027516998816281557,
+        "frame_compute_and_write": 0.004964499967172742,
+        "metadata_index_commit": 0.00517410016618669,
+        "frame_end_to_end": 0.010138600133359432
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 15,
+      "simulation_time_s": 3.75,
+      "sha256": "32db6af85c53e789014d14fb9cb181c2f202479cf6e8988bcd8478b5407e7824",
+      "bytes": 2134,
+      "timings_s": {
+        "authoritative_state": 0.00028200005181133747,
+        "visibility_scene_update": 0.0009455999825149775,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0012802002020180225,
+        "serialization_and_atomic_frame_write": 0.002071100054308772,
+        "frame_compute_and_write": 0.0034850002266466618,
+        "metadata_index_commit": 0.003221499966457486,
+        "frame_end_to_end": 0.006706500193104148
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    },
+    {
+      "index": 16,
+      "simulation_time_s": 4.0,
+      "sha256": "12a12b0787998c2b1736940f749a71e6316bfd9b6c1c0dd5dc4525369d225129",
+      "bytes": 2133,
+      "timings_s": {
+        "authoritative_state": 0.00033760000951588154,
+        "visibility_scene_update": 0.0008735000155866146,
+        "geometry_reconstruction": 0.0,
+        "visibility_validation": 0.0,
+        "coefficient_calculation": 0.0,
+        "cache_maintenance": 0.0,
+        "full_geometry_update": 0.0,
+        "full_trace_including_lazy_acceleration_update": 0.0,
+        "full_result_extraction": 0.0,
+        "cache_construction": 0.0,
+        "engine_frame_total": 0.0012648999691009521,
+        "serialization_and_atomic_frame_write": 0.0020314999856054783,
+        "frame_compute_and_write": 0.0034449000377207994,
+        "metadata_index_commit": 0.004520700080320239,
+        "frame_end_to_end": 0.007965600118041039
+      },
+      "path_count": 0,
+      "los_count": 0,
+      "full_solver_calls": 0,
+      "reused_paths": 0,
+      "refresh_reasons": []
+    }
+  ],
+  "error": null,
+  "request": null,
+  "packages": {
+    "numpy": "2.3.5",
+    "pydantic": "2.12.5",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0",
+    "filelock": "3.20.0",
+    "shapely": "2.1.2",
+    "sionna-rt": "2.2.1",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "cupy-cuda12x": "14.2.0",
+    "cuda-toolkit": "12.9.2.0"
+  },
+  "adapter": "cuda_ad_mono_polarized",
+  "gpu_memory": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "device_used_mib": 221.0,
+    "device_total_mib": 6144.0,
+    "driver": "621.14",
+    "scope": "device-wide instantaneous sample, not worker allocation or peak",
+    "unavailable_reason": null
+  },
+  "timings_s": {
+    "worker_preflight_before_gpu_imports": 0.018580800155177712,
+    "worker_gpu_imports": 3.4311244001146406,
+    "scene_initialization": 0.27109309984371066,
+    "cpu_surface_index_initialization": 0.0023101000115275383,
+    "worker_wall_total": 4.459719900041819
+  },
+  "worker_pid": 9152,
+  "update_mechanism": "CPU topology reconstruction/visibility/coefficients; explicit Sionna FULL refresh",
+  "method": {
+    "id": "REFIT",
+    "refresh_interval": null,
+    "refresh_on_invalidation": false,
+    "explicit_refresh_frames": [],
+    "max_cache_entries": 5000
+  },
+  "method_sha256": "28d7590b5303f5eaa25b1b7b293d80dfdc24a818bbada7633d363384f22179fa",
+  "reference_recording_guard_active": true
+}
