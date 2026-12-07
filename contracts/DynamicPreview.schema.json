@@ -1,0 +1,119 @@
+{
+  "$defs": {
+    "EntityState": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "transmitter",
+            "receiver",
+            "vehicle"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "orientation_rad": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Orientation Rad",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "position_m",
+        "orientation_rad"
+      ],
+      "title": "EntityState",
+      "type": "object"
+    },
+    "PoseState": {
+      "additionalProperties": false,
+      "properties": {
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/EntityState"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "vehicles": {
+          "items": {
+            "$ref": "#/$defs/EntityState"
+          },
+          "title": "Vehicles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entities",
+        "vehicles"
+      ],
+      "title": "PoseState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "purpose": {
+      "const": "configuration_preview_not_solver_result",
+      "default": "configuration_preview_not_solver_result",
+      "title": "Purpose",
+      "type": "string"
+    },
+    "scenario_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Scenario Sha256",
+      "type": "string"
+    },
+    "state": {
+      "$ref": "#/$defs/PoseState"
+    }
+  },
+  "required": [
+    "purpose",
+    "scenario_sha256",
+    "state"
+  ],
+  "title": "DynamicPreview",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

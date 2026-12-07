@@ -1,0 +1,126 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sampled_at": {
+      "title": "Sampled At",
+      "type": "string"
+    },
+    "scope": {
+      "default": "Device-wide NVIDIA GPU 0, not utilization attributable to WAVE TWIN",
+      "title": "Scope",
+      "type": "string"
+    },
+    "device": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Device"
+    },
+    "driver": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Driver"
+    },
+    "memory_total_mb": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Memory Total Mb"
+    },
+    "memory_used_mb": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Memory Used Mb"
+    },
+    "utilization_percent": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Utilization Percent"
+    },
+    "temperature_c": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Temperature C"
+    },
+    "power_w": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Power W"
+    },
+    "unavailable": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unavailable",
+      "type": "array"
+    },
+    "minimum_interval_s": {
+      "default": 5,
+      "title": "Minimum Interval S",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "sampled_at",
+    "scope",
+    "device",
+    "driver",
+    "memory_total_mb",
+    "memory_used_mb",
+    "utilization_percent",
+    "temperature_c",
+    "power_w",
+    "unavailable",
+    "minimum_interval_s"
+  ],
+  "title": "DeviceTelemetry",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

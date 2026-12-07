@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "CatalogueSurface": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "object_id": {
+          "title": "Object Id",
+          "type": "string"
+        },
+        "material_id": {
+          "title": "Material Id",
+          "type": "string"
+        },
+        "primitives": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Primitives",
+          "type": "array"
+        },
+        "normal": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Normal",
+          "type": "array"
+        },
+        "origin": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origin",
+          "type": "array"
+        },
+        "lower_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Lower M",
+          "type": "array"
+        },
+        "upper_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Upper M",
+          "type": "array"
+        },
+        "geometry_version": {
+          "title": "Geometry Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "object_id",
+        "material_id",
+        "primitives",
+        "normal",
+        "origin",
+        "lower_m",
+        "upper_m",
+        "geometry_version"
+      ],
+      "title": "CatalogueSurface",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scene_sha256": {
+      "title": "Scene Sha256",
+      "type": "string"
+    },
+    "surfaces": {
+      "items": {
+        "$ref": "#/$defs/CatalogueSurface"
+      },
+      "title": "Surfaces",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scene_sha256",
+    "surfaces"
+  ],
+  "title": "SurfaceCatalogueData",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

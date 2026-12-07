@@ -1,0 +1,248 @@
+{
+  "$defs": {
+    "EntityState": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "transmitter",
+            "receiver",
+            "vehicle"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "orientation_rad": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Orientation Rad",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "position_m",
+        "orientation_rad"
+      ],
+      "title": "EntityState",
+      "type": "object"
+    },
+    "PropagationPath": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "transmitter_id": {
+          "title": "Transmitter Id",
+          "type": "string"
+        },
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "vertices_m": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 2,
+          "title": "Vertices M",
+          "type": "array"
+        },
+        "interaction_object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Interaction Object Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "los",
+            "specular"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "computed",
+            "reused",
+            "discovered"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "delay_s": {
+          "minimum": 0,
+          "title": "Delay S",
+          "type": "number"
+        },
+        "coefficient_real": {
+          "title": "Coefficient Real",
+          "type": "number"
+        },
+        "coefficient_imag": {
+          "title": "Coefficient Imag",
+          "type": "number"
+        },
+        "coefficient_convention": {
+          "const": "baseband_at_carrier",
+          "default": "baseband_at_carrier",
+          "title": "Coefficient Convention",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "transmitter_id",
+        "receiver_id",
+        "vertices_m",
+        "interaction_object_ids",
+        "kind",
+        "state",
+        "delay_s",
+        "coefficient_real",
+        "coefficient_imag",
+        "coefficient_convention"
+      ],
+      "title": "PropagationPath",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scene_id": {
+      "title": "Scene Id",
+      "type": "string"
+    },
+    "scene_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Scene Sha256",
+      "type": "string"
+    },
+    "frame_index": {
+      "minimum": 0,
+      "title": "Frame Index",
+      "type": "integer"
+    },
+    "simulation_time_s": {
+      "minimum": 0,
+      "title": "Simulation Time S",
+      "type": "number"
+    },
+    "frequency_hz": {
+      "exclusiveMinimum": 0,
+      "title": "Frequency Hz",
+      "type": "number"
+    },
+    "provenance": {
+      "enum": [
+        "sionna_rt",
+        "validated_incremental"
+      ],
+      "title": "Provenance",
+      "type": "string"
+    },
+    "purpose": {
+      "enum": [
+        "compatibility_fixture",
+        "research"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/EntityState"
+      },
+      "title": "Entities",
+      "type": "array"
+    },
+    "paths": {
+      "items": {
+        "$ref": "#/$defs/PropagationPath"
+      },
+      "title": "Paths",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "scene_id",
+    "scene_sha256",
+    "frame_index",
+    "simulation_time_s",
+    "frequency_hz",
+    "provenance",
+    "purpose",
+    "entities",
+    "paths"
+  ],
+  "title": "SimulationFrame",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

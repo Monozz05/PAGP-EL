@@ -1,0 +1,214 @@
+{
+  "$defs": {
+    "RiskWeights": {
+      "additionalProperties": false,
+      "properties": {
+        "motion": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Motion",
+          "type": "number"
+        },
+        "full_motion": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Full Motion",
+          "type": "number"
+        },
+        "turn": {
+          "default": 0.5,
+          "minimum": 0,
+          "title": "Turn",
+          "type": "number"
+        },
+        "obstacle": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Obstacle",
+          "type": "number"
+        },
+        "churn": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Churn",
+          "type": "number"
+        },
+        "boundary": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Boundary",
+          "type": "number"
+        },
+        "incidence": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Incidence",
+          "type": "number"
+        },
+        "age": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Age",
+          "type": "number"
+        },
+        "backlog": {
+          "default": 0.5,
+          "minimum": 0,
+          "title": "Backlog",
+          "type": "number"
+        },
+        "refresh_age": {
+          "default": 0.5,
+          "minimum": 0,
+          "title": "Refresh Age",
+          "type": "number"
+        }
+      },
+      "required": [
+        "motion",
+        "full_motion",
+        "turn",
+        "obstacle",
+        "churn",
+        "boundary",
+        "incidence",
+        "age",
+        "backlog",
+        "refresh_age"
+      ],
+      "title": "RiskWeights",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "default": "p5-interpretable-v1",
+      "title": "Name",
+      "type": "string"
+    },
+    "weights": {
+      "$ref": "#/$defs/RiskWeights"
+    },
+    "motion_scale_m": {
+      "default": 1,
+      "exclusiveMinimum": 0,
+      "title": "Motion Scale M",
+      "type": "number"
+    },
+    "full_motion_scale_m": {
+      "default": 5,
+      "exclusiveMinimum": 0,
+      "title": "Full Motion Scale M",
+      "type": "number"
+    },
+    "obstacle_scale_m": {
+      "default": 1,
+      "exclusiveMinimum": 0,
+      "title": "Obstacle Scale M",
+      "type": "number"
+    },
+    "obstacle_radius_m": {
+      "default": 10,
+      "exclusiveMinimum": 0,
+      "title": "Obstacle Radius M",
+      "type": "number"
+    },
+    "boundary_scale_m": {
+      "default": 0.5,
+      "exclusiveMinimum": 0,
+      "title": "Boundary Scale M",
+      "type": "number"
+    },
+    "service_age_scale_frames": {
+      "default": 4,
+      "maximum": 240,
+      "minimum": 1,
+      "title": "Service Age Scale Frames",
+      "type": "integer"
+    },
+    "minimum_service": {
+      "default": 1,
+      "maximum": 64,
+      "minimum": 1,
+      "title": "Minimum Service",
+      "type": "integer"
+    },
+    "maximum_allocation": {
+      "default": 16,
+      "maximum": 20000,
+      "minimum": 1,
+      "title": "Maximum Allocation",
+      "type": "integer"
+    },
+    "max_refresh_age": {
+      "default": 12,
+      "maximum": 240,
+      "minimum": 1,
+      "title": "Max Refresh Age",
+      "type": "integer"
+    },
+    "discretionary_refresh": {
+      "default": true,
+      "title": "Discretionary Refresh",
+      "type": "boolean"
+    },
+    "high_risk_threshold": {
+      "default": 0.65,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "High Risk Threshold",
+      "type": "number"
+    },
+    "high_risk_frames": {
+      "default": 2,
+      "maximum": 240,
+      "minimum": 1,
+      "title": "High Risk Frames",
+      "type": "integer"
+    },
+    "refresh_cooldown": {
+      "default": 4,
+      "maximum": 240,
+      "minimum": 0,
+      "title": "Refresh Cooldown",
+      "type": "integer"
+    },
+    "uniform_risk": {
+      "default": false,
+      "title": "Uniform Risk",
+      "type": "boolean"
+    },
+    "candidate_order": {
+      "default": "length",
+      "enum": [
+        "length",
+        "identity"
+      ],
+      "title": "Candidate Order",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "weights",
+    "motion_scale_m",
+    "full_motion_scale_m",
+    "obstacle_scale_m",
+    "obstacle_radius_m",
+    "boundary_scale_m",
+    "service_age_scale_frames",
+    "minimum_service",
+    "maximum_allocation",
+    "max_refresh_age",
+    "discretionary_refresh",
+    "high_risk_threshold",
+    "high_risk_frames",
+    "refresh_cooldown",
+    "uniform_risk",
+    "candidate_order"
+  ],
+  "title": "RiskPolicy",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

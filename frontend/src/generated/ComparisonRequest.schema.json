@@ -1,0 +1,38 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "reference_run_id": {
+      "title": "Reference Run Id",
+      "type": "string"
+    },
+    "method_run_id": {
+      "title": "Method Run Id",
+      "type": "string"
+    },
+    "frame_index": {
+      "minimum": 0,
+      "title": "Frame Index",
+      "type": "integer"
+    },
+    "reference_kind": {
+      "default": "FULL",
+      "enum": [
+        "FULL",
+        "REFIT",
+        "DISCOVER",
+        "ROUND_ROBIN"
+      ],
+      "title": "Reference Kind",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reference_run_id",
+    "method_run_id",
+    "frame_index",
+    "reference_kind"
+  ],
+  "title": "ComparisonRequest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

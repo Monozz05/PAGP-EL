@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=80,<81"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wave-twin"
+version = "0.1.0"
+description = "Local urban wireless digital twin and incremental ray-tracing research platform"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy==2.3.5",
+  "pydantic==2.12.5",
+  "fastapi==0.165.2",
+  "uvicorn==0.55.0",
+  "filelock==3.20.0",
+  "shapely==2.1.2",
+]
+
+[project.optional-dependencies]
+research = ["psutil==7.2.2", "matplotlib==3.11.2"]
+dev = ["pytest==9.0.2", "httpx==0.28.1", "ruff==0.14.6"]
+gpu = ["sionna-rt==2.2.1", "cupy-cuda12x==14.2.0", "cuda-toolkit[cudart,nvrtc]==12.9.2.0"]
+
+[project.scripts]
+wave-twin = "wave_twin.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wave_twin = ["kernels/*.cu", "gpu/kernels/*.cu"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -p no:cacheprovider"
+markers = ["gpu: explicitly invoked, lease-isolated GPU compatibility checks"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/diagnostics/phase0_probe.py" = ["E501", "I001", "UP"]
+
+

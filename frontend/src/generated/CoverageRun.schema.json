@@ -1,0 +1,317 @@
+{
+  "$defs": {
+    "CoverageConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "7.0",
+          "default": "7.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "scene_id": {
+          "default": "bengaluru-indiranagar-300",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "source_kind": {
+          "default": "static",
+          "enum": [
+            "static",
+            "research",
+            "dynamic"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "source_run": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Run"
+        },
+        "source_frame": {
+          "default": 0,
+          "maximum": 239,
+          "minimum": 0,
+          "title": "Source Frame",
+          "type": "integer"
+        },
+        "center_m": {
+          "default": [
+            0,
+            0
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Center M",
+          "type": "array"
+        },
+        "size_m": {
+          "default": [
+            100,
+            100
+          ],
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Size M",
+          "type": "array"
+        },
+        "height_m": {
+          "default": 1.5,
+          "maximum": 100,
+          "minimum": 0.5,
+          "title": "Height M",
+          "type": "number"
+        },
+        "cell_size_m": {
+          "default": 5,
+          "maximum": 10,
+          "minimum": 0.5,
+          "title": "Cell Size M",
+          "type": "number"
+        },
+        "samples_per_tx": {
+          "default": 100000,
+          "maximum": 2000000,
+          "minimum": 10000,
+          "title": "Samples Per Tx",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 42,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "max_depth": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Max Depth",
+          "type": "integer"
+        },
+        "los": {
+          "default": true,
+          "title": "Los",
+          "type": "boolean"
+        },
+        "specular_reflection": {
+          "default": true,
+          "title": "Specular Reflection",
+          "type": "boolean"
+        },
+        "frequency_hz": {
+          "const": 3500000000.0,
+          "default": 3500000000.0,
+          "title": "Frequency Hz",
+          "type": "number"
+        },
+        "transmitters": {
+          "items": {
+            "$ref": "#/$defs/CoverageTx"
+          },
+          "maxItems": 4,
+          "title": "Transmitters",
+          "type": "array"
+        },
+        "antenna": {
+          "const": "single_isotropic_vertical",
+          "default": "single_isotropic_vertical",
+          "title": "Antenna",
+          "type": "string"
+        },
+        "receiver": {
+          "const": "ideal_matched_noncoherent_cell_average",
+          "default": "ideal_matched_noncoherent_cell_average",
+          "title": "Receiver",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "scene_id",
+        "source_kind",
+        "source_run",
+        "source_frame",
+        "center_m",
+        "size_m",
+        "height_m",
+        "cell_size_m",
+        "samples_per_tx",
+        "seed",
+        "max_depth",
+        "los",
+        "specular_reflection",
+        "frequency_hz",
+        "transmitters",
+        "antenna",
+        "receiver"
+      ],
+      "title": "CoverageConfig",
+      "type": "object"
+    },
+    "CoverageTx": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "power_dbm": {
+          "default": 30,
+          "maximum": 60,
+          "minimum": -30,
+          "title": "Power Dbm",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "position_m",
+        "power_dbm"
+      ],
+      "title": "CoverageTx",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "config": {
+      "$ref": "#/$defs/CoverageConfig"
+    },
+    "cache_key": {
+      "title": "Cache Key",
+      "type": "string"
+    },
+    "state": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "initializing",
+        "running",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "stage": {
+      "default": "Queued",
+      "title": "Stage",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "updated_at": {
+      "title": "Updated At",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "request": {
+      "anyOf": [
+        {
+          "enum": [
+            "cancel",
+            "pause"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request"
+    },
+    "preparation_time_s": {
+      "default": 0,
+      "title": "Preparation Time S",
+      "type": "number"
+    },
+    "frames": {
+      "items": {},
+      "maxItems": 0,
+      "title": "Frames",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "config",
+    "cache_key",
+    "state",
+    "stage",
+    "created_at",
+    "updated_at",
+    "error",
+    "request",
+    "preparation_time_s",
+    "frames"
+  ],
+  "title": "CoverageRun",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,1337 @@
+{
+  "$defs": {
+    "ClockConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_s": {
+          "default": 4,
+          "exclusiveMinimum": 0,
+          "maximum": 120,
+          "title": "Duration S",
+          "type": "number"
+        },
+        "step_s": {
+          "default": 0.25,
+          "maximum": 10,
+          "minimum": 0.05,
+          "title": "Step S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "duration_s",
+        "step_s"
+      ],
+      "title": "ClockConfig",
+      "type": "object"
+    },
+    "DiscoverConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "const": "DISCOVER",
+          "default": "DISCOVER",
+          "title": "Id",
+          "type": "string"
+        },
+        "refresh_interval": {
+          "anyOf": [
+            {
+              "maximum": 240,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 8,
+          "title": "Refresh Interval"
+        },
+        "refresh_on_invalidation": {
+          "default": false,
+          "title": "Refresh On Invalidation",
+          "type": "boolean"
+        },
+        "explicit_refresh_frames": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 240,
+          "title": "Explicit Refresh Frames",
+          "type": "array"
+        },
+        "max_cache_entries": {
+          "default": 5000,
+          "maximum": 5000,
+          "minimum": 1,
+          "title": "Max Cache Entries",
+          "type": "integer"
+        },
+        "search_mode": {
+          "default": "filtered",
+          "enum": [
+            "exhaustive",
+            "filtered",
+            "bounded"
+          ],
+          "title": "Search Mode",
+          "type": "string"
+        },
+        "candidate_budget": {
+          "default": 64,
+          "maximum": 20000,
+          "minimum": 0,
+          "title": "Candidate Budget",
+          "type": "integer"
+        },
+        "inactive_history_frames": {
+          "default": 240,
+          "maximum": 240,
+          "minimum": 1,
+          "title": "Inactive History Frames",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "refresh_interval",
+        "refresh_on_invalidation",
+        "explicit_refresh_frames",
+        "max_cache_entries",
+        "search_mode",
+        "candidate_budget",
+        "inactive_history_frames"
+      ],
+      "title": "DiscoverConfig",
+      "type": "object"
+    },
+    "EntityState": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "transmitter",
+            "receiver",
+            "vehicle"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "orientation_rad": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Orientation Rad",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "position_m",
+        "orientation_rad"
+      ],
+      "title": "EntityState",
+      "type": "object"
+    },
+    "ExecutionConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "default": "CPU",
+          "enum": [
+            "REFERENCE",
+            "CPU",
+            "CUDA"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "strict": {
+          "default": true,
+          "title": "Strict",
+          "type": "boolean"
+        },
+        "block_size": {
+          "default": 128,
+          "enum": [
+            64,
+            128,
+            256,
+            512
+          ],
+          "title": "Block Size",
+          "type": "integer"
+        },
+        "max_pairs": {
+          "default": 2000000,
+          "maximum": 4000000,
+          "minimum": 1,
+          "title": "Max Pairs",
+          "type": "integer"
+        },
+        "memory_limit_mb": {
+          "default": 256,
+          "maximum": 512,
+          "minimum": 16,
+          "title": "Memory Limit Mb",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "backend",
+        "strict",
+        "block_size",
+        "max_pairs",
+        "memory_limit_mb"
+      ],
+      "title": "ExecutionConfig",
+      "type": "object"
+    },
+    "MethodConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "default": "REFIT",
+          "enum": [
+            "FULL",
+            "DISTANCE",
+            "REFIT"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "refresh_interval": {
+          "anyOf": [
+            {
+              "maximum": 240,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": 8,
+          "title": "Refresh Interval"
+        },
+        "refresh_on_invalidation": {
+          "default": false,
+          "title": "Refresh On Invalidation",
+          "type": "boolean"
+        },
+        "explicit_refresh_frames": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 240,
+          "title": "Explicit Refresh Frames",
+          "type": "array"
+        },
+        "max_cache_entries": {
+          "default": 5000,
+          "maximum": 5000,
+          "minimum": 1,
+          "title": "Max Cache Entries",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "refresh_interval",
+        "refresh_on_invalidation",
+        "explicit_refresh_frames",
+        "max_cache_entries"
+      ],
+      "title": "MethodConfig",
+      "type": "object"
+    },
+    "ReceiverMotion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "independent",
+          "enum": [
+            "stationary",
+            "pedestrian",
+            "independent",
+            "mounted"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "trajectory": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Trajectory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "parent_vehicle_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Vehicle Id"
+        },
+        "local_offset_m": {
+          "default": [
+            0,
+            0,
+            2
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Local Offset M",
+          "type": "array"
+        },
+        "antenna": {
+          "const": "single_isotropic_vertical",
+          "default": "single_isotropic_vertical",
+          "title": "Antenna",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "trajectory",
+        "parent_vehicle_id",
+        "local_offset_m",
+        "antenna"
+      ],
+      "title": "ReceiverMotion",
+      "type": "object"
+    },
+    "ResearchIndex": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "simulation_time_s": {
+          "title": "Simulation Time S",
+          "type": "number"
+        },
+        "sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "timings_s": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Timings S",
+          "type": "object"
+        },
+        "path_count": {
+          "minimum": 0,
+          "title": "Path Count",
+          "type": "integer"
+        },
+        "los_count": {
+          "minimum": 0,
+          "title": "Los Count",
+          "type": "integer"
+        },
+        "full_solver_calls": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Full Solver Calls",
+          "type": "integer"
+        },
+        "reused_paths": {
+          "minimum": 0,
+          "title": "Reused Paths",
+          "type": "integer"
+        },
+        "refresh_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Refresh Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "index",
+        "simulation_time_s",
+        "sha256",
+        "bytes",
+        "timings_s",
+        "path_count",
+        "los_count",
+        "full_solver_calls",
+        "reused_paths",
+        "refresh_reasons"
+      ],
+      "title": "ResearchIndex",
+      "type": "object"
+    },
+    "ResearchRun": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "default": "3.0",
+          "enum": [
+            "3.0",
+            "4.0",
+            "5.0"
+          ],
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "scenario": {
+          "$ref": "#/$defs/Scenario"
+        },
+        "scenario_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scenario Sha256",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "initializing",
+            "running",
+            "paused",
+            "completed",
+            "cancelled",
+            "failed"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "title": "Updated At",
+          "type": "string"
+        },
+        "expected_frames": {
+          "maximum": 240,
+          "minimum": 2,
+          "title": "Expected Frames",
+          "type": "integer"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/ResearchIndex"
+          },
+          "maxItems": 240,
+          "title": "Frames",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "request": {
+          "anyOf": [
+            {
+              "enum": [
+                "pause",
+                "cancel"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request"
+        },
+        "packages": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Packages",
+          "type": "object"
+        },
+        "adapter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Adapter"
+        },
+        "gpu_memory": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Gpu Memory",
+          "type": "object"
+        },
+        "timings_s": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Timings S",
+          "type": "object"
+        },
+        "worker_pid": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Worker Pid"
+        },
+        "update_mechanism": {
+          "default": "CPU topology reconstruction/visibility/coefficients; explicit Sionna FULL refresh",
+          "title": "Update Mechanism",
+          "type": "string"
+        },
+        "execution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExecutionConfig"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MethodConfig"
+            },
+            {
+              "$ref": "#/$defs/DiscoverConfig"
+            },
+            {
+              "$ref": "#/$defs/SchedulerConfig"
+            }
+          ],
+          "title": "Method"
+        },
+        "method_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Method Sha256",
+          "type": "string"
+        },
+        "reference_recording_guard_active": {
+          "default": false,
+          "title": "Reference Recording Guard Active",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "scenario",
+        "scenario_sha256",
+        "state",
+        "stage",
+        "created_at",
+        "updated_at",
+        "expected_frames",
+        "frames",
+        "error",
+        "request",
+        "packages",
+        "adapter",
+        "gpu_memory",
+        "timings_s",
+        "worker_pid",
+        "update_mechanism",
+        "method",
+        "method_sha256",
+        "reference_recording_guard_active"
+      ],
+      "title": "ResearchRun",
+      "type": "object"
+    },
+    "RiskPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "default": "p5-interpretable-v1",
+          "title": "Name",
+          "type": "string"
+        },
+        "weights": {
+          "$ref": "#/$defs/RiskWeights"
+        },
+        "motion_scale_m": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Motion Scale M",
+          "type": "number"
+        },
+        "full_motion_scale_m": {
+          "default": 5,
+          "exclusiveMinimum": 0,
+          "title": "Full Motion Scale M",
+          "type": "number"
+        },
+        "obstacle_scale_m": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "title": "Obstacle Scale M",
+          "type": "number"
+        },
+        "obstacle_radius_m": {
+          "default": 10,
+          "exclusiveMinimum": 0,
+          "title": "Obstacle Radius M",
+          "type": "number"
+        },
+        "boundary_scale_m": {
+          "default": 0.5,
+          "exclusiveMinimum": 0,
+          "title": "Boundary Scale M",
+          "type": "number"
+        },
+        "service_age_scale_frames": {
+          "default": 4,
+          "maximum": 240,
+          "minimum": 1,
+          "title": "Service Age Scale Frames",
+          "type": "integer"
+        },
+        "minimum_service": {
+          "default": 1,
+          "maximum": 64,
+          "minimum": 1,
+          "title": "Minimum Service",
+          "type": "integer"
+        },
+        "maximum_allocation": {
+          "default": 16,
+          "maximum": 20000,
+          "minimum": 1,
+          "title": "Maximum Allocation",
+          "type": "integer"
+        },
+        "max_refresh_age": {
+          "default": 12,
+          "maximum": 240,
+          "minimum": 1,
+          "title": "Max Refresh Age",
+          "type": "integer"
+        },
+        "discretionary_refresh": {
+          "default": true,
+          "title": "Discretionary Refresh",
+          "type": "boolean"
+        },
+        "high_risk_threshold": {
+          "default": 0.65,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "High Risk Threshold",
+          "type": "number"
+        },
+        "high_risk_frames": {
+          "default": 2,
+          "maximum": 240,
+          "minimum": 1,
+          "title": "High Risk Frames",
+          "type": "integer"
+        },
+        "refresh_cooldown": {
+          "default": 4,
+          "maximum": 240,
+          "minimum": 0,
+          "title": "Refresh Cooldown",
+          "type": "integer"
+        },
+        "uniform_risk": {
+          "default": false,
+          "title": "Uniform Risk",
+          "type": "boolean"
+        },
+        "candidate_order": {
+          "default": "length",
+          "enum": [
+            "length",
+            "identity"
+          ],
+          "title": "Candidate Order",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "weights",
+        "motion_scale_m",
+        "full_motion_scale_m",
+        "obstacle_scale_m",
+        "obstacle_radius_m",
+        "boundary_scale_m",
+        "service_age_scale_frames",
+        "minimum_service",
+        "maximum_allocation",
+        "max_refresh_age",
+        "discretionary_refresh",
+        "high_risk_threshold",
+        "high_risk_frames",
+        "refresh_cooldown",
+        "uniform_risk",
+        "candidate_order"
+      ],
+      "title": "RiskPolicy",
+      "type": "object"
+    },
+    "RiskWeights": {
+      "additionalProperties": false,
+      "properties": {
+        "motion": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Motion",
+          "type": "number"
+        },
+        "full_motion": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Full Motion",
+          "type": "number"
+        },
+        "turn": {
+          "default": 0.5,
+          "minimum": 0,
+          "title": "Turn",
+          "type": "number"
+        },
+        "obstacle": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Obstacle",
+          "type": "number"
+        },
+        "churn": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Churn",
+          "type": "number"
+        },
+        "boundary": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Boundary",
+          "type": "number"
+        },
+        "incidence": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Incidence",
+          "type": "number"
+        },
+        "age": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Age",
+          "type": "number"
+        },
+        "backlog": {
+          "default": 0.5,
+          "minimum": 0,
+          "title": "Backlog",
+          "type": "number"
+        },
+        "refresh_age": {
+          "default": 0.5,
+          "minimum": 0,
+          "title": "Refresh Age",
+          "type": "number"
+        }
+      },
+      "required": [
+        "motion",
+        "full_motion",
+        "turn",
+        "obstacle",
+        "churn",
+        "boundary",
+        "incidence",
+        "age",
+        "backlog",
+        "refresh_age"
+      ],
+      "title": "RiskWeights",
+      "type": "object"
+    },
+    "Scenario": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "2.0",
+          "default": "2.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 2000,
+          "title": "Description",
+          "type": "string"
+        },
+        "scene_id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "scene_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scene Sha256",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "research",
+            "compatibility_fixture"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "clock": {
+          "$ref": "#/$defs/ClockConfig"
+        },
+        "solver": {
+          "$ref": "#/$defs/StaticConfig"
+        },
+        "vehicles": {
+          "items": {
+            "$ref": "#/$defs/Vehicle"
+          },
+          "maxItems": 16,
+          "title": "Vehicles",
+          "type": "array"
+        },
+        "receivers": {
+          "items": {
+            "$ref": "#/$defs/ReceiverMotion"
+          },
+          "maxItems": 64,
+          "minItems": 1,
+          "title": "Receivers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "name",
+        "description",
+        "scene_id",
+        "scene_sha256",
+        "purpose",
+        "clock",
+        "solver",
+        "vehicles",
+        "receivers"
+      ],
+      "title": "Scenario",
+      "type": "object"
+    },
+    "SchedulerConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "default": "ADAPT",
+          "enum": [
+            "ADAPT",
+            "ROUND_ROBIN"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "refresh_interval": {
+          "anyOf": [
+            {
+              "maximum": 240,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Refresh Interval"
+        },
+        "refresh_on_invalidation": {
+          "default": false,
+          "title": "Refresh On Invalidation",
+          "type": "boolean"
+        },
+        "explicit_refresh_frames": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 240,
+          "title": "Explicit Refresh Frames",
+          "type": "array"
+        },
+        "max_cache_entries": {
+          "default": 5000,
+          "maximum": 5000,
+          "minimum": 1,
+          "title": "Max Cache Entries",
+          "type": "integer"
+        },
+        "search_mode": {
+          "const": "bounded",
+          "default": "bounded",
+          "title": "Search Mode",
+          "type": "string"
+        },
+        "candidate_budget": {
+          "default": 24,
+          "maximum": 20000,
+          "minimum": 0,
+          "title": "Candidate Budget",
+          "type": "integer"
+        },
+        "inactive_history_frames": {
+          "default": 240,
+          "maximum": 240,
+          "minimum": 1,
+          "title": "Inactive History Frames",
+          "type": "integer"
+        },
+        "policy": {
+          "$ref": "#/$defs/RiskPolicy"
+        }
+      },
+      "required": [
+        "id",
+        "refresh_interval",
+        "refresh_on_invalidation",
+        "explicit_refresh_frames",
+        "max_cache_entries",
+        "search_mode",
+        "candidate_budget",
+        "inactive_history_frames",
+        "policy"
+      ],
+      "title": "SchedulerConfig",
+      "type": "object"
+    },
+    "StaticConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "frequency_hz": {
+          "default": 3500000000.0,
+          "maximum": 10000000000.0,
+          "minimum": 1000000000.0,
+          "title": "Frequency Hz",
+          "type": "number"
+        },
+        "transmit_power_dbm": {
+          "default": 30,
+          "maximum": 60,
+          "minimum": -30,
+          "title": "Transmit Power Dbm",
+          "type": "number"
+        },
+        "max_depth": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Max Depth",
+          "type": "integer"
+        },
+        "samples_per_src": {
+          "default": 100000,
+          "maximum": 1000000,
+          "minimum": 1000,
+          "title": "Samples Per Src",
+          "type": "integer"
+        },
+        "max_num_paths_per_src": {
+          "default": 100000,
+          "maximum": 200000,
+          "minimum": 100,
+          "title": "Max Num Paths Per Src",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 91,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "los": {
+          "default": true,
+          "title": "Los",
+          "type": "boolean"
+        },
+        "specular_reflection": {
+          "default": true,
+          "title": "Specular Reflection",
+          "type": "boolean"
+        },
+        "deterministic": {
+          "const": true,
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "antenna": {
+          "const": "single_isotropic_vertical",
+          "default": "single_isotropic_vertical",
+          "title": "Antenna",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/EntityState"
+          },
+          "maxItems": 65,
+          "minItems": 2,
+          "title": "Entities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_id",
+        "frequency_hz",
+        "transmit_power_dbm",
+        "max_depth",
+        "samples_per_src",
+        "max_num_paths_per_src",
+        "seed",
+        "los",
+        "specular_reflection",
+        "deterministic",
+        "antenna",
+        "entities"
+      ],
+      "title": "StaticConfig",
+      "type": "object"
+    },
+    "Trajectory": {
+      "additionalProperties": false,
+      "properties": {
+        "waypoints": {
+          "items": {
+            "$ref": "#/$defs/Waypoint"
+          },
+          "maxItems": 256,
+          "minItems": 1,
+          "title": "Waypoints",
+          "type": "array"
+        },
+        "speed_m_s": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 30,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speed M S"
+        },
+        "end": {
+          "default": "hold",
+          "enum": [
+            "hold",
+            "loop"
+          ],
+          "title": "End",
+          "type": "string"
+        },
+        "stationary_heading_rad": {
+          "default": 0,
+          "title": "Stationary Heading Rad",
+          "type": "number"
+        },
+        "route_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route Id"
+        }
+      },
+      "required": [
+        "waypoints",
+        "speed_m_s",
+        "end",
+        "stationary_heading_rad",
+        "route_id"
+      ],
+      "title": "Trajectory",
+      "type": "object"
+    },
+    "Vehicle": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "model": {
+          "default": "car",
+          "enum": [
+            "car",
+            "van",
+            "bus"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "color": {
+          "default": "#32aabb",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "dimensions_m": {
+          "default": [
+            4.4,
+            1.8,
+            1.5
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Dimensions M",
+          "type": "array"
+        },
+        "material_id": {
+          "const": "vehicle-metal",
+          "default": "vehicle-metal",
+          "title": "Material Id",
+          "type": "string"
+        },
+        "trajectory": {
+          "$ref": "#/$defs/Trajectory"
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "color",
+        "dimensions_m",
+        "material_id",
+        "trajectory"
+      ],
+      "title": "Vehicle",
+      "type": "object"
+    },
+    "Waypoint": {
+      "additionalProperties": false,
+      "properties": {
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "time_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time S"
+        }
+      },
+      "required": [
+        "position_m",
+        "time_s"
+      ],
+      "title": "Waypoint",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "runs": {
+      "items": {
+        "$ref": "#/$defs/ResearchRun"
+      },
+      "title": "Runs",
+      "type": "array"
+    },
+    "unavailable_runs": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unavailable Runs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "runs",
+    "unavailable_runs"
+  ],
+  "title": "ResearchRunList",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

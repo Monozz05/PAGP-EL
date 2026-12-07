@@ -1,0 +1,607 @@
+{
+  "$defs": {
+    "EntityState": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "transmitter",
+            "receiver",
+            "vehicle"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "orientation_rad": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Orientation Rad",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "position_m",
+        "orientation_rad"
+      ],
+      "title": "EntityState",
+      "type": "object"
+    },
+    "LinkSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "path_count": {
+          "title": "Path Count",
+          "type": "integer"
+        },
+        "los_count": {
+          "title": "Los Count",
+          "type": "integer"
+        },
+        "reflected_count": {
+          "title": "Reflected Count",
+          "type": "integer"
+        },
+        "coherent_power_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coherent Power Dbm"
+        },
+        "incoherent_power_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Incoherent Power Dbm"
+        },
+        "rms_delay_spread_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rms Delay Spread S"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unavailable Reason"
+        }
+      },
+      "required": [
+        "receiver_id",
+        "path_count",
+        "los_count",
+        "reflected_count",
+        "coherent_power_dbm",
+        "incoherent_power_dbm",
+        "rms_delay_spread_s",
+        "unavailable_reason"
+      ],
+      "title": "LinkSummary",
+      "type": "object"
+    },
+    "PathDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "path_id": {
+          "title": "Path Id",
+          "type": "string"
+        },
+        "length_m": {
+          "title": "Length M",
+          "type": "number"
+        },
+        "gain_db": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gain Db"
+        },
+        "primitive_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Primitive Indices",
+          "type": "array"
+        },
+        "material_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Material Ids",
+          "type": "array"
+        },
+        "maximum_surface_error_m": {
+          "title": "Maximum Surface Error M",
+          "type": "number"
+        },
+        "maximum_specular_error": {
+          "title": "Maximum Specular Error",
+          "type": "number"
+        },
+        "delay_length_error_m": {
+          "title": "Delay Length Error M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "path_id",
+        "length_m",
+        "gain_db",
+        "primitive_indices",
+        "material_ids",
+        "maximum_surface_error_m",
+        "maximum_specular_error",
+        "delay_length_error_m"
+      ],
+      "title": "PathDetail",
+      "type": "object"
+    },
+    "PropagationPath": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "transmitter_id": {
+          "title": "Transmitter Id",
+          "type": "string"
+        },
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "vertices_m": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 2,
+          "title": "Vertices M",
+          "type": "array"
+        },
+        "interaction_object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Interaction Object Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "los",
+            "specular"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "computed",
+            "reused",
+            "discovered"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "delay_s": {
+          "minimum": 0,
+          "title": "Delay S",
+          "type": "number"
+        },
+        "coefficient_real": {
+          "title": "Coefficient Real",
+          "type": "number"
+        },
+        "coefficient_imag": {
+          "title": "Coefficient Imag",
+          "type": "number"
+        },
+        "coefficient_convention": {
+          "const": "baseband_at_carrier",
+          "default": "baseband_at_carrier",
+          "title": "Coefficient Convention",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "transmitter_id",
+        "receiver_id",
+        "vertices_m",
+        "interaction_object_ids",
+        "kind",
+        "state",
+        "delay_s",
+        "coefficient_real",
+        "coefficient_imag",
+        "coefficient_convention"
+      ],
+      "title": "PropagationPath",
+      "type": "object"
+    },
+    "SimulationFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "scene_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scene Sha256",
+          "type": "string"
+        },
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "simulation_time_s": {
+          "minimum": 0,
+          "title": "Simulation Time S",
+          "type": "number"
+        },
+        "frequency_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Frequency Hz",
+          "type": "number"
+        },
+        "provenance": {
+          "enum": [
+            "sionna_rt",
+            "validated_incremental"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "compatibility_fixture",
+            "research"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/EntityState"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "paths": {
+          "items": {
+            "$ref": "#/$defs/PropagationPath"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "scene_id",
+        "scene_sha256",
+        "frame_index",
+        "simulation_time_s",
+        "frequency_hz",
+        "provenance",
+        "purpose",
+        "entities",
+        "paths"
+      ],
+      "title": "SimulationFrame",
+      "type": "object"
+    },
+    "StaticConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "frequency_hz": {
+          "default": 3500000000.0,
+          "maximum": 10000000000.0,
+          "minimum": 1000000000.0,
+          "title": "Frequency Hz",
+          "type": "number"
+        },
+        "transmit_power_dbm": {
+          "default": 30,
+          "maximum": 60,
+          "minimum": -30,
+          "title": "Transmit Power Dbm",
+          "type": "number"
+        },
+        "max_depth": {
+          "default": 2,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Max Depth",
+          "type": "integer"
+        },
+        "samples_per_src": {
+          "default": 100000,
+          "maximum": 1000000,
+          "minimum": 1000,
+          "title": "Samples Per Src",
+          "type": "integer"
+        },
+        "max_num_paths_per_src": {
+          "default": 100000,
+          "maximum": 200000,
+          "minimum": 100,
+          "title": "Max Num Paths Per Src",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 91,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "los": {
+          "default": true,
+          "title": "Los",
+          "type": "boolean"
+        },
+        "specular_reflection": {
+          "default": true,
+          "title": "Specular Reflection",
+          "type": "boolean"
+        },
+        "deterministic": {
+          "const": true,
+          "default": true,
+          "title": "Deterministic",
+          "type": "boolean"
+        },
+        "antenna": {
+          "const": "single_isotropic_vertical",
+          "default": "single_isotropic_vertical",
+          "title": "Antenna",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/EntityState"
+          },
+          "maxItems": 65,
+          "minItems": 2,
+          "title": "Entities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scene_id",
+        "frequency_hz",
+        "transmit_power_dbm",
+        "max_depth",
+        "samples_per_src",
+        "max_num_paths_per_src",
+        "seed",
+        "los",
+        "specular_reflection",
+        "deterministic",
+        "antenna",
+        "entities"
+      ],
+      "title": "StaticConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "config": {
+      "$ref": "#/$defs/StaticConfig"
+    },
+    "config_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "frame": {
+      "$ref": "#/$defs/SimulationFrame"
+    },
+    "path_details": {
+      "items": {
+        "$ref": "#/$defs/PathDetail"
+      },
+      "title": "Path Details",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/LinkSummary"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "packages": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Packages",
+      "type": "object"
+    },
+    "timings_s": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Timings S",
+      "type": "object"
+    },
+    "adapter": {
+      "title": "Adapter",
+      "type": "string"
+    },
+    "geometry_maximum_error_m": {
+      "title": "Geometry Maximum Error M",
+      "type": "number"
+    },
+    "worker_pid": {
+      "title": "Worker Pid",
+      "type": "integer"
+    },
+    "gpu_memory": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Gpu Memory",
+      "type": "object"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "created_at",
+    "config",
+    "config_sha256",
+    "frame",
+    "path_details",
+    "links",
+    "packages",
+    "timings_s",
+    "adapter",
+    "geometry_maximum_error_m",
+    "worker_pid",
+    "gpu_memory",
+    "limitations"
+  ],
+  "title": "StaticResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

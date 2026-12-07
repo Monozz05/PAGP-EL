@@ -1,0 +1,1679 @@
+{
+  "$defs": {
+    "CandidateDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "topology_id": {
+          "title": "Topology Id",
+          "type": "string"
+        },
+        "source_path_id": {
+          "title": "Source Path Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "invalid",
+            "unsupported",
+            "ambiguous",
+            "uncertain"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "vertices_m": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Vertices M",
+          "type": "array"
+        },
+        "surface_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Surface Ids",
+          "type": "array"
+        },
+        "blocker_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Blocker Object Id"
+        }
+      },
+      "required": [
+        "topology_id",
+        "source_path_id",
+        "status",
+        "reason",
+        "vertices_m",
+        "surface_ids",
+        "blocker_object_id"
+      ],
+      "title": "CandidateDiagnostic",
+      "type": "object"
+    },
+    "DiscoveryProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "discovery_frame": {
+          "minimum": 0,
+          "title": "Discovery Frame",
+          "type": "integer"
+        },
+        "discovery_type": {
+          "enum": [
+            "full",
+            "new_los",
+            "new_reflection",
+            "restored",
+            "continuing"
+          ],
+          "title": "Discovery Type",
+          "type": "string"
+        },
+        "first_observed_frame": {
+          "minimum": 0,
+          "title": "First Observed Frame",
+          "type": "integer"
+        },
+        "last_active_frame": {
+          "minimum": 0,
+          "title": "Last Active Frame",
+          "type": "integer"
+        },
+        "previous_active_frame": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Active Frame"
+        },
+        "candidate_rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Candidate Rank"
+        },
+        "history_scope": {
+          "default": "Bounded observed history; first-time means not retained in history",
+          "title": "History Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "discovery_frame",
+        "discovery_type",
+        "first_observed_frame",
+        "last_active_frame",
+        "previous_active_frame",
+        "candidate_rank",
+        "history_scope"
+      ],
+      "title": "DiscoveryProvenance",
+      "type": "object"
+    },
+    "DiscoveryStats": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "exhaustive",
+            "filtered",
+            "bounded"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "candidate_budget": {
+          "title": "Candidate Budget",
+          "type": "integer"
+        },
+        "catalogue_surfaces": {
+          "title": "Catalogue Surfaces",
+          "type": "integer"
+        },
+        "surfaces_considered": {
+          "default": 0,
+          "title": "Surfaces Considered",
+          "type": "integer"
+        },
+        "safely_filtered": {
+          "default": 0,
+          "title": "Safely Filtered",
+          "type": "integer"
+        },
+        "reconstruction_attempts": {
+          "default": 0,
+          "title": "Reconstruction Attempts",
+          "type": "integer"
+        },
+        "los_attempts": {
+          "default": 0,
+          "title": "Los Attempts",
+          "type": "integer"
+        },
+        "visibility_checks": {
+          "default": 0,
+          "title": "Visibility Checks",
+          "type": "integer"
+        },
+        "coefficient_evaluations": {
+          "default": 0,
+          "title": "Coefficient Evaluations",
+          "type": "integer"
+        },
+        "accepted_candidates": {
+          "default": 0,
+          "title": "Accepted Candidates",
+          "type": "integer"
+        },
+        "duplicate_candidates": {
+          "default": 0,
+          "title": "Duplicate Candidates",
+          "type": "integer"
+        },
+        "newly_discovered_los": {
+          "default": 0,
+          "title": "Newly Discovered Los",
+          "type": "integer"
+        },
+        "newly_discovered_reflections": {
+          "default": 0,
+          "title": "Newly Discovered Reflections",
+          "type": "integer"
+        },
+        "restored_paths": {
+          "default": 0,
+          "title": "Restored Paths",
+          "type": "integer"
+        },
+        "rejected_candidates": {
+          "default": 0,
+          "title": "Rejected Candidates",
+          "type": "integer"
+        },
+        "unsupported_candidates": {
+          "default": 0,
+          "title": "Unsupported Candidates",
+          "type": "integer"
+        },
+        "uncertain_candidates": {
+          "default": 0,
+          "title": "Uncertain Candidates",
+          "type": "integer"
+        },
+        "rejection_reasons": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Rejection Reasons",
+          "type": "object"
+        },
+        "budget_truncated": {
+          "default": false,
+          "title": "Budget Truncated",
+          "type": "boolean"
+        },
+        "truncated_candidates": {
+          "default": 0,
+          "title": "Truncated Candidates",
+          "type": "integer"
+        },
+        "search_performed": {
+          "default": false,
+          "title": "Search Performed",
+          "type": "boolean"
+        },
+        "search_skipped_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Search Skipped Reason"
+        },
+        "output_discarded_for_full": {
+          "default": false,
+          "title": "Output Discarded For Full",
+          "type": "boolean"
+        },
+        "inactive_history_size": {
+          "default": 0,
+          "title": "Inactive History Size",
+          "type": "integer"
+        },
+        "history_evictions": {
+          "default": 0,
+          "title": "History Evictions",
+          "type": "integer"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/SearchDiagnostic"
+          },
+          "maxItems": 64,
+          "title": "Diagnostics",
+          "type": "array"
+        },
+        "diagnostics_omitted": {
+          "default": 0,
+          "title": "Diagnostics Omitted",
+          "type": "integer"
+        },
+        "completeness": {
+          "default": "Declared supported candidate model only; no physical completeness claim",
+          "title": "Completeness",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "candidate_budget",
+        "catalogue_surfaces",
+        "surfaces_considered",
+        "safely_filtered",
+        "reconstruction_attempts",
+        "los_attempts",
+        "visibility_checks",
+        "coefficient_evaluations",
+        "accepted_candidates",
+        "duplicate_candidates",
+        "newly_discovered_los",
+        "newly_discovered_reflections",
+        "restored_paths",
+        "rejected_candidates",
+        "unsupported_candidates",
+        "uncertain_candidates",
+        "rejection_reasons",
+        "budget_truncated",
+        "truncated_candidates",
+        "search_performed",
+        "search_skipped_reason",
+        "output_discarded_for_full",
+        "inactive_history_size",
+        "history_evictions",
+        "diagnostics",
+        "diagnostics_omitted",
+        "completeness"
+      ],
+      "title": "DiscoveryStats",
+      "type": "object"
+    },
+    "EntityState": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "transmitter",
+            "receiver",
+            "vehicle"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "orientation_rad": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Orientation Rad",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "position_m",
+        "orientation_rad"
+      ],
+      "title": "EntityState",
+      "type": "object"
+    },
+    "ExecutionDiagnostics": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "requested": {
+          "enum": [
+            "REFERENCE",
+            "CPU",
+            "CUDA"
+          ],
+          "title": "Requested",
+          "type": "string"
+        },
+        "actual": {
+          "enum": [
+            "REFERENCE",
+            "CPU",
+            "CUDA_HYBRID",
+            "SIONNA_ONLY",
+            "NO_VISIBILITY_WORK"
+          ],
+          "title": "Actual",
+          "type": "string"
+        },
+        "strict": {
+          "title": "Strict",
+          "type": "boolean"
+        },
+        "config_sha256": {
+          "title": "Config Sha256",
+          "type": "string"
+        },
+        "kernels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Kernels",
+          "type": "array"
+        },
+        "calls": {
+          "minimum": 0,
+          "title": "Calls",
+          "type": "integer"
+        },
+        "work_items": {
+          "minimum": 0,
+          "title": "Work Items",
+          "type": "integer"
+        },
+        "segments": {
+          "minimum": 0,
+          "title": "Segments",
+          "type": "integer"
+        },
+        "reference_resolutions": {
+          "minimum": 0,
+          "title": "Reference Resolutions",
+          "type": "integer"
+        },
+        "block_size": {
+          "minimum": 0,
+          "title": "Block Size",
+          "type": "integer"
+        },
+        "max_grid_blocks": {
+          "minimum": 0,
+          "title": "Max Grid Blocks",
+          "type": "integer"
+        },
+        "precision": {
+          "const": "float64",
+          "default": "float64",
+          "title": "Precision",
+          "type": "string"
+        },
+        "device_buffer_bytes": {
+          "minimum": 0,
+          "title": "Device Buffer Bytes",
+          "type": "integer"
+        },
+        "pool_reserved_bytes": {
+          "minimum": 0,
+          "title": "Pool Reserved Bytes",
+          "type": "integer"
+        },
+        "timings_s": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Timings S",
+          "type": "object"
+        },
+        "fallback_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fallback Reasons",
+          "type": "array"
+        },
+        "cpu_operations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Cpu Operations",
+          "type": "array"
+        },
+        "semantics": {
+          "default": "Pair-parallel visibility; CPU resolves ambiguity and canonical first obstruction. FULL remains Sionna CUDA. Timings contain nested scopes.",
+          "title": "Semantics",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "requested",
+        "actual",
+        "strict",
+        "config_sha256",
+        "kernels",
+        "calls",
+        "work_items",
+        "segments",
+        "reference_resolutions",
+        "block_size",
+        "max_grid_blocks",
+        "precision",
+        "device_buffer_bytes",
+        "pool_reserved_bytes",
+        "timings_s",
+        "fallback_reasons",
+        "cpu_operations",
+        "semantics"
+      ],
+      "title": "ExecutionDiagnostics",
+      "type": "object"
+    },
+    "LinkSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "path_count": {
+          "title": "Path Count",
+          "type": "integer"
+        },
+        "los_count": {
+          "title": "Los Count",
+          "type": "integer"
+        },
+        "reflected_count": {
+          "title": "Reflected Count",
+          "type": "integer"
+        },
+        "coherent_power_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coherent Power Dbm"
+        },
+        "incoherent_power_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Incoherent Power Dbm"
+        },
+        "rms_delay_spread_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rms Delay Spread S"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unavailable Reason"
+        }
+      },
+      "required": [
+        "receiver_id",
+        "path_count",
+        "los_count",
+        "reflected_count",
+        "coherent_power_dbm",
+        "incoherent_power_dbm",
+        "rms_delay_spread_s",
+        "unavailable_reason"
+      ],
+      "title": "LinkSummary",
+      "type": "object"
+    },
+    "MethodAccounting": {
+      "additionalProperties": false,
+      "properties": {
+        "cache_before": {
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Cache Before",
+          "type": "integer"
+        },
+        "cache_after": {
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Cache After",
+          "type": "integer"
+        },
+        "eligible_cached_paths": {
+          "minimum": 0,
+          "title": "Eligible Cached Paths",
+          "type": "integer"
+        },
+        "reconstructed_paths": {
+          "minimum": 0,
+          "title": "Reconstructed Paths",
+          "type": "integer"
+        },
+        "validated_reused_paths": {
+          "minimum": 0,
+          "title": "Validated Reused Paths",
+          "type": "integer"
+        },
+        "invalidated_paths": {
+          "minimum": 0,
+          "title": "Invalidated Paths",
+          "type": "integer"
+        },
+        "unsupported_paths": {
+          "minimum": 0,
+          "title": "Unsupported Paths",
+          "type": "integer"
+        },
+        "uncertain_paths": {
+          "minimum": 0,
+          "title": "Uncertain Paths",
+          "type": "integer"
+        },
+        "freshly_solved_paths": {
+          "minimum": 0,
+          "title": "Freshly Solved Paths",
+          "type": "integer"
+        },
+        "independently_discovered_paths": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Independently Discovered Paths",
+          "type": "integer"
+        },
+        "full_solver_calls": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Full Solver Calls",
+          "type": "integer"
+        },
+        "refresh_requested": {
+          "title": "Refresh Requested",
+          "type": "boolean"
+        },
+        "refresh_performed": {
+          "title": "Refresh Performed",
+          "type": "boolean"
+        },
+        "refresh_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Refresh Reasons",
+          "type": "array"
+        },
+        "completeness": {
+          "enum": [
+            "finite_budget_full_solve",
+            "cached_topologies_only_births_may_be_missing",
+            "supported_candidate_search",
+            "budget_limited_candidate_search"
+          ],
+          "title": "Completeness",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cache_before",
+        "cache_after",
+        "eligible_cached_paths",
+        "reconstructed_paths",
+        "validated_reused_paths",
+        "invalidated_paths",
+        "unsupported_paths",
+        "uncertain_paths",
+        "freshly_solved_paths",
+        "full_solver_calls",
+        "refresh_requested",
+        "refresh_performed",
+        "refresh_reasons",
+        "completeness"
+      ],
+      "title": "MethodAccounting",
+      "type": "object"
+    },
+    "PathAudit": {
+      "additionalProperties": false,
+      "properties": {
+        "path_id": {
+          "title": "Path Id",
+          "type": "string"
+        },
+        "topology_id": {
+          "title": "Topology Id",
+          "type": "string"
+        },
+        "transmitter_id": {
+          "title": "Transmitter Id",
+          "type": "string"
+        },
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "interaction_types": {
+          "items": {
+            "const": "specular",
+            "type": "string"
+          },
+          "title": "Interaction Types",
+          "type": "array"
+        },
+        "object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Object Ids",
+          "type": "array"
+        },
+        "surface_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Surface Ids",
+          "type": "array"
+        },
+        "material_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Material Ids",
+          "type": "array"
+        },
+        "geometry_versions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Geometry Versions",
+          "type": "array"
+        },
+        "face_primitives": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Face Primitives",
+          "type": "array"
+        },
+        "topology_support": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "ambiguous"
+          ],
+          "title": "Topology Support",
+          "type": "string"
+        },
+        "coefficient_source": {
+          "enum": [
+            "sionna_fresh",
+            "numpy_physics",
+            "distance_approximation"
+          ],
+          "title": "Coefficient Source",
+          "type": "string"
+        },
+        "validation_status": {
+          "enum": [
+            "solver_only",
+            "validated",
+            "invalid",
+            "unsupported",
+            "ambiguous",
+            "uncertain"
+          ],
+          "title": "Validation Status",
+          "type": "string"
+        },
+        "validation_reason": {
+          "title": "Validation Reason",
+          "type": "string"
+        },
+        "source_run_id": {
+          "title": "Source Run Id",
+          "type": "string"
+        },
+        "source_frame": {
+          "minimum": 0,
+          "title": "Source Frame",
+          "type": "integer"
+        },
+        "source_path_id": {
+          "title": "Source Path Id",
+          "type": "string"
+        },
+        "last_full_refresh_frame": {
+          "minimum": 0,
+          "title": "Last Full Refresh Frame",
+          "type": "integer"
+        },
+        "last_validated_frame": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Validated Frame"
+        },
+        "age_frames": {
+          "minimum": 0,
+          "title": "Age Frames",
+          "type": "integer"
+        },
+        "discovery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DiscoveryProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "path_id",
+        "topology_id",
+        "transmitter_id",
+        "receiver_id",
+        "interaction_types",
+        "object_ids",
+        "surface_ids",
+        "material_ids",
+        "geometry_versions",
+        "face_primitives",
+        "topology_support",
+        "coefficient_source",
+        "validation_status",
+        "validation_reason",
+        "source_run_id",
+        "source_frame",
+        "source_path_id",
+        "last_full_refresh_frame",
+        "age_frames"
+      ],
+      "title": "PathAudit",
+      "type": "object"
+    },
+    "PathDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "path_id": {
+          "title": "Path Id",
+          "type": "string"
+        },
+        "length_m": {
+          "title": "Length M",
+          "type": "number"
+        },
+        "gain_db": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gain Db"
+        },
+        "primitive_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Primitive Indices",
+          "type": "array"
+        },
+        "material_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Material Ids",
+          "type": "array"
+        },
+        "maximum_surface_error_m": {
+          "title": "Maximum Surface Error M",
+          "type": "number"
+        },
+        "maximum_specular_error": {
+          "title": "Maximum Specular Error",
+          "type": "number"
+        },
+        "delay_length_error_m": {
+          "title": "Delay Length Error M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "path_id",
+        "length_m",
+        "gain_db",
+        "primitive_indices",
+        "material_ids",
+        "maximum_surface_error_m",
+        "maximum_specular_error",
+        "delay_length_error_m"
+      ],
+      "title": "PathDetail",
+      "type": "object"
+    },
+    "PropagationPath": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "transmitter_id": {
+          "title": "Transmitter Id",
+          "type": "string"
+        },
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "vertices_m": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 2,
+          "title": "Vertices M",
+          "type": "array"
+        },
+        "interaction_object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Interaction Object Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "los",
+            "specular"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "computed",
+            "reused",
+            "discovered"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "delay_s": {
+          "minimum": 0,
+          "title": "Delay S",
+          "type": "number"
+        },
+        "coefficient_real": {
+          "title": "Coefficient Real",
+          "type": "number"
+        },
+        "coefficient_imag": {
+          "title": "Coefficient Imag",
+          "type": "number"
+        },
+        "coefficient_convention": {
+          "const": "baseband_at_carrier",
+          "default": "baseband_at_carrier",
+          "title": "Coefficient Convention",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "transmitter_id",
+        "receiver_id",
+        "vertices_m",
+        "interaction_object_ids",
+        "kind",
+        "state",
+        "delay_s",
+        "coefficient_real",
+        "coefficient_imag",
+        "coefficient_convention"
+      ],
+      "title": "PropagationPath",
+      "type": "object"
+    },
+    "ReceiverSchedule": {
+      "additionalProperties": false,
+      "properties": {
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "features": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "contributions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Contributions",
+          "type": "object"
+        },
+        "missing_reasons": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Missing Reasons",
+          "type": "object"
+        },
+        "available_candidates": {
+          "minimum": 0,
+          "title": "Available Candidates",
+          "type": "integer"
+        },
+        "requested": {
+          "minimum": 0,
+          "title": "Requested",
+          "type": "integer"
+        },
+        "allocated": {
+          "minimum": 0,
+          "title": "Allocated",
+          "type": "integer"
+        },
+        "executed": {
+          "minimum": 0,
+          "title": "Executed",
+          "type": "integer"
+        },
+        "deferred": {
+          "minimum": 0,
+          "title": "Deferred",
+          "type": "integer"
+        },
+        "cycle_remaining": {
+          "minimum": 0,
+          "title": "Cycle Remaining",
+          "type": "integer"
+        },
+        "cycle_started_frame": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cycle Started Frame",
+          "type": "integer"
+        },
+        "oldest_deferred_age_frames": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Oldest Deferred Age Frames",
+          "type": "integer"
+        },
+        "completed_cycles": {
+          "minimum": 0,
+          "title": "Completed Cycles",
+          "type": "integer"
+        },
+        "service_age_before": {
+          "minimum": 0,
+          "title": "Service Age Before",
+          "type": "integer"
+        },
+        "last_service_frame": {
+          "title": "Last Service Frame",
+          "type": "integer"
+        },
+        "minimum_satisfied": {
+          "title": "Minimum Satisfied",
+          "type": "boolean"
+        },
+        "scheduling_reason": {
+          "title": "Scheduling Reason",
+          "type": "string"
+        },
+        "selected_surface_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Selected Surface Ids",
+          "type": "array"
+        },
+        "selected_ids_omitted": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Selected Ids Omitted",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "receiver_id",
+        "score",
+        "features",
+        "contributions",
+        "missing_reasons",
+        "available_candidates",
+        "requested",
+        "allocated",
+        "executed",
+        "deferred",
+        "cycle_remaining",
+        "cycle_started_frame",
+        "oldest_deferred_age_frames",
+        "completed_cycles",
+        "service_age_before",
+        "last_service_frame",
+        "minimum_satisfied",
+        "scheduling_reason",
+        "selected_surface_ids",
+        "selected_ids_omitted"
+      ],
+      "title": "ReceiverSchedule",
+      "type": "object"
+    },
+    "SchedulerStats": {
+      "additionalProperties": false,
+      "properties": {
+        "policy_sha256": {
+          "title": "Policy Sha256",
+          "type": "string"
+        },
+        "policy_name": {
+          "title": "Policy Name",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "ADAPT",
+            "ROUND_ROBIN"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "candidate_budget": {
+          "minimum": 0,
+          "title": "Candidate Budget",
+          "type": "integer"
+        },
+        "used_budget": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Used Budget",
+          "type": "integer"
+        },
+        "unused_budget": {
+          "minimum": 0,
+          "title": "Unused Budget",
+          "type": "integer"
+        },
+        "insufficient_minimum_budget": {
+          "default": false,
+          "title": "Insufficient Minimum Budget",
+          "type": "boolean"
+        },
+        "discretionary_search_performed": {
+          "default": false,
+          "title": "Discretionary Search Performed",
+          "type": "boolean"
+        },
+        "skipped_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skipped Reason"
+        },
+        "refresh_kind": {
+          "default": "none",
+          "enum": [
+            "none",
+            "mandatory",
+            "quality",
+            "mandatory_and_quality"
+          ],
+          "title": "Refresh Kind",
+          "type": "string"
+        },
+        "refresh_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Refresh Reasons",
+          "type": "array"
+        },
+        "mandatory_work_outside_budget": {
+          "default": true,
+          "title": "Mandatory Work Outside Budget",
+          "type": "boolean"
+        },
+        "budget_overrun_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Budget Overrun Reasons",
+          "type": "array"
+        },
+        "full_calls_outside_candidate_budget": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Full Calls Outside Candidate Budget",
+          "type": "integer"
+        },
+        "maximum_observed_service_gap": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Maximum Observed Service Gap",
+          "type": "integer"
+        },
+        "high_risk_streak": {
+          "default": 0,
+          "minimum": 0,
+          "title": "High Risk Streak",
+          "type": "integer"
+        },
+        "cooldown_remaining": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Cooldown Remaining",
+          "type": "integer"
+        },
+        "receivers": {
+          "items": {
+            "$ref": "#/$defs/ReceiverSchedule"
+          },
+          "title": "Receivers",
+          "type": "array"
+        },
+        "semantics": {
+          "default": "Heuristic scheduling risk, not error probability. Candidate cycles span changing states, never imply single-frame exhaustive search. Mandatory validation and FULL are outside the reflection-attempt budget.",
+          "title": "Semantics",
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy_sha256",
+        "policy_name",
+        "mode",
+        "candidate_budget",
+        "used_budget",
+        "unused_budget",
+        "insufficient_minimum_budget",
+        "discretionary_search_performed",
+        "skipped_reason",
+        "refresh_kind",
+        "refresh_reasons",
+        "mandatory_work_outside_budget",
+        "budget_overrun_reasons",
+        "full_calls_outside_candidate_budget",
+        "maximum_observed_service_gap",
+        "high_risk_streak",
+        "cooldown_remaining",
+        "receivers",
+        "semantics"
+      ],
+      "title": "SchedulerStats",
+      "type": "object"
+    },
+    "SearchDiagnostic": {
+      "additionalProperties": false,
+      "properties": {
+        "topology_id": {
+          "title": "Topology Id",
+          "type": "string"
+        },
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "surface_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Surface Id"
+        },
+        "rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rank"
+        },
+        "outcome": {
+          "title": "Outcome",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "vertices_m": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Vertices M",
+          "type": "array"
+        },
+        "blocker_object_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blocker Object Id"
+        }
+      },
+      "required": [
+        "topology_id",
+        "receiver_id",
+        "surface_id",
+        "rank",
+        "outcome",
+        "reason",
+        "vertices_m",
+        "blocker_object_id"
+      ],
+      "title": "SearchDiagnostic",
+      "type": "object"
+    },
+    "SimulationFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "scene_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scene Sha256",
+          "type": "string"
+        },
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "simulation_time_s": {
+          "minimum": 0,
+          "title": "Simulation Time S",
+          "type": "number"
+        },
+        "frequency_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Frequency Hz",
+          "type": "number"
+        },
+        "provenance": {
+          "enum": [
+            "sionna_rt",
+            "validated_incremental"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "compatibility_fixture",
+            "research"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/EntityState"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "paths": {
+          "items": {
+            "$ref": "#/$defs/PropagationPath"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "scene_id",
+        "scene_sha256",
+        "frame_index",
+        "simulation_time_s",
+        "frequency_hz",
+        "provenance",
+        "purpose",
+        "entities",
+        "paths"
+      ],
+      "title": "SimulationFrame",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "execution": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExecutionDiagnostics"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "default": "3.0",
+      "enum": [
+        "3.0",
+        "4.0",
+        "5.0"
+      ],
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "FULL",
+        "DISTANCE",
+        "REFIT",
+        "DISCOVER",
+        "ADAPT",
+        "ROUND_ROBIN"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "method_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Method Sha256",
+      "type": "string"
+    },
+    "scenario_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Scenario Sha256",
+      "type": "string"
+    },
+    "state_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "State Sha256",
+      "type": "string"
+    },
+    "frame": {
+      "$ref": "#/$defs/SimulationFrame"
+    },
+    "vehicle_poses": {
+      "items": {
+        "$ref": "#/$defs/EntityState"
+      },
+      "title": "Vehicle Poses",
+      "type": "array"
+    },
+    "path_details": {
+      "items": {
+        "$ref": "#/$defs/PathDetail"
+      },
+      "title": "Path Details",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/LinkSummary"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "path_audits": {
+      "items": {
+        "$ref": "#/$defs/PathAudit"
+      },
+      "title": "Path Audits",
+      "type": "array"
+    },
+    "diagnostics": {
+      "items": {
+        "$ref": "#/$defs/CandidateDiagnostic"
+      },
+      "title": "Diagnostics",
+      "type": "array"
+    },
+    "accounting": {
+      "$ref": "#/$defs/MethodAccounting"
+    },
+    "timings_s": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Timings S",
+      "type": "object"
+    },
+    "geometry_maximum_error_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Geometry Maximum Error M"
+    },
+    "recorded_at": {
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "discovery": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DiscoveryStats"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "scheduler": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SchedulerStats"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "method",
+    "method_sha256",
+    "scenario_sha256",
+    "state_sha256",
+    "frame",
+    "vehicle_poses",
+    "path_details",
+    "links",
+    "path_audits",
+    "diagnostics",
+    "accounting",
+    "timings_s",
+    "geometry_maximum_error_m",
+    "recorded_at"
+  ],
+  "title": "ResearchFrame",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

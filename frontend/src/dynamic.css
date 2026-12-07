@@ -1,0 +1,757 @@
+.dynamic-app {
+  height: 100%;
+  min-width: 700px;
+  display: grid;
+  /* Row 1 formerly held the per-workspace header; the application shell owns it now. */
+  grid-template: 0 minmax(0, 1fr) 26px/64px minmax(0, 1fr);
+  background: #111f29;
+  color: #d4e3ec;
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 12px;
+  --edge: #2a414e;
+  --accent: #78ded7;
+}
+.dynamic-app * {
+  box-sizing: border-box;
+}
+.dynamic-app button,
+.dynamic-app select,
+.dynamic-app input,
+.dynamic-app textarea {
+  font: inherit;
+}
+.dynamic-app button,
+.dynamic-app select {
+  border: 1px solid var(--edge);
+  background: #192d39;
+  color: #c9dfe9;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 7px 10px;
+}
+.dynamic-app button:hover,
+.dynamic-app button.active {
+  background: #294c58;
+  color: #9ff5e8;
+  border-color: #477d87;
+}
+.dynamic-app button:disabled,
+.dynamic-app fieldset:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.dynamic-app .primary {
+  background: #75d6d1;
+  color: #112f36;
+  border-color: #75d6d1;
+  font-weight: 600;
+}
+.dynamic-app a {
+  color: #91c3d7;
+  text-decoration: none;
+}
+.dyn-header {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 24px;
+  background: #0d1a23;
+  border-bottom: 1px solid var(--edge);
+}
+.dyn-brand {
+  font-size: 20px !important;
+  letter-spacing: 3px;
+  color: #e7f4ff !important;
+  position: relative;
+  padding-left: 39px;
+}
+.dyn-brand > span {
+  position: absolute;
+  left: 0;
+  color: #70d9d0;
+  font-size: 36px;
+  top: -6px;
+}
+.dyn-brand b {
+  font-weight: 300;
+  color: #8ac9dc;
+}
+.dyn-brand small {
+  display: block;
+  font-size: 6px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+.dyn-breadcrumb {
+  color: #9db9c9;
+  margin-right: auto;
+}
+.dyn-breadcrumb span {
+  padding: 0 18px;
+  color: #456675;
+}
+.dyn-version {
+  font: 9px monospace;
+  letter-spacing: 1.5px;
+  color: #8aa9bd;
+}
+.dyn-nav {
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--edge);
+  padding: 16px 5px;
+  background: #10212b;
+}
+.dyn-nav button {
+  border: 0;
+  background: none;
+  padding: 12px 0;
+  font-size: 9px;
+}
+.dyn-nav button span {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+.dyn-nav > a {
+  margin-top: auto;
+  font-size: 10px;
+  text-align: center;
+  padding: 12px 0;
+}
+.dyn-workspace {
+  grid-row: 2;
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 260px minmax(380px, 1fr) 280px;
+  min-height: 0;
+  min-width: 0;
+}
+.dyn-workspace.no-left {
+  grid-template-columns: minmax(380px, 1fr) 280px;
+}
+.dyn-workspace.no-right {
+  grid-template-columns: 260px minmax(380px, 1fr);
+}
+.dyn-workspace.no-left.no-right {
+  grid-template-columns: 1fr;
+}
+.dyn-left,
+.dyn-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #13232e;
+}
+.dyn-left {
+  border-right: 1px solid var(--edge);
+}
+.dyn-right {
+  border-left: 1px solid var(--edge);
+}
+.dyn-panel-title {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--edge);
+}
+.dyn-panel-title button {
+  border: 0;
+  background: none;
+  font-size: 20px;
+}
+.dyn-scroll {
+  overflow: auto;
+  flex: 1;
+  padding: 20px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #375666 transparent;
+}
+.dyn-panel-foot {
+  padding: 14px 18px;
+  border-top: 1px solid var(--edge);
+  font-size: 10px;
+  line-height: 1.7;
+  color: #7fa1b5;
+}
+.dyn-editor {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.dyn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+  color: #99b8c9;
+  font-size: 11px;
+}
+.dyn-field input,
+.dyn-editor textarea {
+  background: #0e202b;
+  border: 1px solid #304c5b;
+  color: #d3e9f2;
+  border-radius: 4px;
+  padding: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.dyn-field input[type="color"] {
+  height: 32px;
+  padding: 3px;
+}
+.dyn-field select {
+  min-width: 0;
+  width: 100%;
+}
+.dyn-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.dyn-hint {
+  font-size: 11px;
+  line-height: 1.65;
+  color: #829fb1;
+  margin: 10px 0 20px;
+}
+.dynamic-app details {
+  border-top: 1px solid var(--edge);
+  padding: 16px 0;
+}
+.dynamic-app summary {
+  cursor: pointer;
+  color: #bad4e2;
+  font-size: 12px;
+}
+.dynamic-app summary b {
+  float: right;
+  background: #263f4b;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 10px;
+}
+.dyn-config-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #213947;
+}
+.dyn-config-item strong {
+  font-size: 11px;
+  display: block;
+  margin-bottom: 12px;
+  color: #87d9dd;
+}
+.dyn-config-item button {
+  font-size: 10px;
+}
+.dyn-editor textarea {
+  height: 280px;
+  font: 10px/1.5 monospace;
+  margin-top: 12px;
+  resize: vertical;
+}
+.dyn-save {
+  width: 100%;
+  margin-top: 16px;
+}
+.dyn-check {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 0;
+  font-size: 11px;
+  color: #aac8d7;
+}
+.dynamic-app input[type="checkbox"] {
+  accent-color: #6bd9ce;
+}
+.dyn-record {
+  width: 100%;
+  text-align: left;
+  margin-top: 12px;
+  padding: 15px !important;
+  line-height: 1.6;
+}
+.dyn-record strong,
+.dyn-record span,
+.dyn-record small {
+  display: block;
+}
+.dyn-record span {
+  color: #7cd9d1;
+  font-size: 10px;
+  margin: 4px 0;
+}
+.dyn-record small {
+  font: 8px monospace;
+  color: #839baa;
+  overflow-wrap: anywhere;
+}
+.dyn-object {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  margin: 5px 0;
+  border-color: transparent !important;
+  background: none !important;
+}
+.dyn-object.active {
+  background: #284953 !important;
+}
+.dyn-object small {
+  display: block;
+  font-size: 10px;
+  color: #83a2b6;
+  margin-top: 4px;
+}
+.dyn-object > span {
+  font-size: 24px;
+}
+.dyn-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.dyn-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 22px 14px;
+  gap: 12px;
+}
+.dyn-title h1 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 8px 0 0;
+}
+.dyn-title button {
+  background: none;
+  border: 0;
+  font-size: 17px;
+  padding: 6px;
+}
+.dyn-kicker {
+  font: 9px monospace;
+  letter-spacing: 1.8px;
+  color: #85b5c9;
+}
+.dyn-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-block: 1px solid var(--edge);
+  background: #182c37;
+}
+.dyn-toolbar > div {
+  display: flex;
+  gap: 5px;
+}
+.dyn-toolbar button,
+.dyn-toolbar select {
+  padding: 6px 8px;
+  font-size: 10px;
+}
+.dyn-toolbar button {
+  border-color: transparent;
+  background: none;
+}
+.dyn-viewport {
+  position: relative;
+  min-height: 380px;
+  flex: 1;
+  isolation: isolate;
+}
+.dyn-viewport canvas {
+  outline: none;
+}
+.dyn-scene-caption,
+.dyn-state-caption {
+  position: absolute;
+  pointer-events: none;
+  font-size: 9px;
+  color: #acc6d2;
+  letter-spacing: 0.5px;
+}
+.dyn-scene-caption {
+  top: 20px;
+  left: 22px;
+}
+.dyn-state-caption {
+  bottom: 16px;
+  left: 22px;
+  background: #10242cce;
+  padding: 7px 9px;
+  border-radius: 3px;
+}
+.dyn-state-caption.interpolated {
+  color: #efc68b;
+}
+.dyn-state-caption span {
+  margin-left: 15px;
+  color: #82e0d5;
+}
+.dyn-computation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #1b303c;
+  border-top: 1px solid var(--edge);
+}
+.dyn-computation strong {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.dyn-computation small {
+  display: block;
+  color: #91b1c4;
+  font-size: 10px;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.dyn-computation i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7ddcca;
+  margin-right: 9px;
+}
+.dyn-computation i.busy {
+  background: #f3c485;
+}
+.dyn-compute-controls {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.dyn-compute-controls button {
+  font-size: 10px;
+}
+.dyn-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 20px;
+  background: #142a35;
+  color: #8daabb;
+  font-size: 9px;
+  border-top: 1px solid #2b434d;
+}
+.dyn-progress progress {
+  width: 85px;
+  height: 5px;
+  accent-color: #78dad0;
+}
+.dyn-playback {
+  padding: 12px 18px 10px;
+  background: #122630;
+  border-block: 1px solid #304552;
+}
+.dyn-playback-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #9ab8c7;
+  font-size: 10px;
+}
+.dyn-playback-head strong {
+  font: 9px monospace;
+  letter-spacing: 1px;
+  color: #bfe4ed;
+}
+.dyn-playback-head label {
+  margin-left: auto;
+  font-size: 9px;
+}
+.dyn-timeline {
+  width: 100%;
+  height: 14px;
+  margin: 12px 0;
+  accent-color: #76ded2;
+  cursor: pointer;
+}
+.dyn-playback-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.dyn-playback-buttons > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.dyn-playback-buttons button,
+.dyn-playback-buttons select {
+  padding: 5px 10px;
+  font-size: 10px;
+}
+.dyn-playback-buttons label {
+  font-size: 10px;
+  color: #9db9c9;
+  margin-left: 4px;
+}
+.dyn-playback > small {
+  display: block;
+  font-size: 9px;
+  color: #718e9f;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.dyn-path-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--edge);
+  font-size: 10px;
+}
+.dyn-path-toolbar b {
+  margin-left: 6px;
+  background: #294550;
+  padding: 2px 5px;
+}
+.dyn-path-toolbar select {
+  font-size: 9px;
+  padding: 4px 7px;
+}
+.dyn-path-toolbar > span {
+  margin-left: auto;
+  color: #7da3b2;
+  font-size: 9px;
+}
+.dyn-path-list {
+  height: 105px;
+  overflow: auto;
+}
+.dyn-path-list button {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  width: 100%;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #203c48;
+  background: none;
+  text-align: left;
+  font: 9px monospace;
+  padding: 8px 18px;
+}
+.dyn-path-list button span:nth-child(2) {
+  color: #83d5d0;
+}
+.dyn-path-list button span:last-child {
+  color: #beab83;
+}
+.dyn-path-list p {
+  padding: 4px 18px;
+  color: #7998a9;
+  font-size: 11px;
+}
+.dyn-right h2 {
+  font-size: 19px;
+  margin: 12px 0 25px;
+}
+.dyn-inspector-model {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #385768;
+  background: linear-gradient(140deg, #244451, #162c37);
+  color: #80d9dc;
+  font-size: 32px;
+  letter-spacing: 5px;
+  margin-bottom: 26px;
+}
+.dynamic-app dl {
+  font-size: 11px;
+}
+.dynamic-app dt {
+  font-size: 10px;
+  color: #789fb5;
+  margin: 20px 0 7px;
+}
+.dynamic-app dd {
+  margin: 0;
+  color: #bfd8e5;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.dyn-wide {
+  width: 100%;
+  margin-top: 16px;
+}
+.dyn-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.dyn-stat-grid > div {
+  border: 1px solid #355260;
+  background: #1a3340;
+  padding: 18px 12px;
+  font-size: 10px;
+  color: #85aec0;
+}
+.dyn-stat-grid b {
+  display: block;
+  font-size: 25px;
+  font-weight: 400;
+  color: #addce9;
+  margin-bottom: 7px;
+}
+.dyn-footer {
+  grid-column: 1/-1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-top: 1px solid var(--edge);
+  color: #7494a7;
+  font: 10px monospace;
+  gap: 20px;
+}
+.dyn-footer > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+.dyn-error {
+  position: fixed;
+  top: 66px;
+  left: 32%;
+  right: 20%;
+  z-index: 30;
+  padding: 14px 36px 14px 16px;
+  background: #4a2b27;
+  border: 1px solid #b97859;
+  color: #f5cdbb;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 1.6;
+  max-height: 140px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.dyn-error button {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  background: none;
+  border: 0;
+}
+.dyn-failure {
+  color: #efb99f !important;
+}
+@media (min-height: 1100px) {
+  .dyn-viewport {
+    min-height: 500px;
+  }
+}
+@media (max-width: 1250px) {
+  .dyn-workspace {
+    grid-template-columns: 230px minmax(340px, 1fr) 245px;
+  }
+  .dyn-workspace.no-left {
+    grid-template-columns: minmax(340px, 1fr) 245px;
+  }
+  .dyn-workspace.no-right {
+    grid-template-columns: 230px minmax(340px, 1fr);
+  }
+  .dyn-header {
+    gap: 15px;
+  }
+  .dyn-version {
+    display: none;
+  }
+  .dyn-toolbar {
+    flex-wrap: wrap;
+  }
+  .dyn-playback-head label {
+    display: none;
+  }
+  .dyn-playback-buttons {
+    flex-wrap: wrap;
+  }
+  .dyn-computation {
+    flex-wrap: wrap;
+  }
+  .dyn-path-toolbar > span {
+    display: none;
+  }
+}
+@media (max-width: 980px) {
+  .dynamic-app {
+    height: auto;
+    min-height: 100vh;
+    grid-template: 64px 1fr 26px/50px minmax(0, 1fr);
+  }
+  .dyn-workspace,
+  .dyn-workspace.no-left,
+  .dyn-workspace.no-right {
+    display: flex;
+    flex-direction: column;
+  }
+  .dyn-main {
+    order: 0;
+    overflow: visible;
+  }
+  .dyn-viewport {
+    height: 460px;
+    flex: none;
+  }
+  .dyn-left {
+    order: 1;
+    height: 390px;
+    border-top: 1px solid var(--edge);
+    border-right: 0;
+  }
+  .dyn-right {
+    order: 2;
+    min-height: 350px;
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .dyn-header {
+    padding: 0 14px;
+  }
+  .dyn-breadcrumb {
+    font-size: 10px;
+  }
+  .dyn-brand {
+    font-size: 16px !important;
+  }
+  .dyn-footer > span:last-child {
+    display: none;
+  }
+  .dyn-stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.dyn-readonly {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 2px solid #e9c46a;
+  background: #241f13;
+  color: #e8dcc0;
+  line-height: 1.45;
+}

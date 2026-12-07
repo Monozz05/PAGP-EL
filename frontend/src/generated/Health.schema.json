@@ -1,0 +1,62 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "application": {
+      "const": "WAVE TWIN",
+      "default": "WAVE TWIN",
+      "title": "Application",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "phase": {
+      "default": "dynamic_urban",
+      "enum": [
+        "initialization",
+        "static_urban",
+        "dynamic_urban"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "gpu_initialized_in_api": {
+      "const": false,
+      "default": false,
+      "title": "Gpu Initialized In Api",
+      "type": "boolean"
+    },
+    "packages": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Packages",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "application",
+    "version",
+    "phase",
+    "gpu_initialized_in_api",
+    "packages"
+  ],
+  "title": "Health",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

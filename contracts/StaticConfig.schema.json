@@ -1,0 +1,167 @@
+{
+  "$defs": {
+    "EntityState": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "transmitter",
+            "receiver",
+            "vehicle"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "orientation_rad": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Orientation Rad",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "position_m",
+        "orientation_rad"
+      ],
+      "title": "EntityState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scene_id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$",
+      "title": "Scene Id",
+      "type": "string"
+    },
+    "frequency_hz": {
+      "default": 3500000000.0,
+      "maximum": 10000000000.0,
+      "minimum": 1000000000.0,
+      "title": "Frequency Hz",
+      "type": "number"
+    },
+    "transmit_power_dbm": {
+      "default": 30,
+      "maximum": 60,
+      "minimum": -30,
+      "title": "Transmit Power Dbm",
+      "type": "number"
+    },
+    "max_depth": {
+      "default": 2,
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Max Depth",
+      "type": "integer"
+    },
+    "samples_per_src": {
+      "default": 100000,
+      "maximum": 1000000,
+      "minimum": 1000,
+      "title": "Samples Per Src",
+      "type": "integer"
+    },
+    "max_num_paths_per_src": {
+      "default": 100000,
+      "maximum": 200000,
+      "minimum": 100,
+      "title": "Max Num Paths Per Src",
+      "type": "integer"
+    },
+    "seed": {
+      "default": 91,
+      "maximum": 2147483647,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "los": {
+      "default": true,
+      "title": "Los",
+      "type": "boolean"
+    },
+    "specular_reflection": {
+      "default": true,
+      "title": "Specular Reflection",
+      "type": "boolean"
+    },
+    "deterministic": {
+      "const": true,
+      "default": true,
+      "title": "Deterministic",
+      "type": "boolean"
+    },
+    "antenna": {
+      "const": "single_isotropic_vertical",
+      "default": "single_isotropic_vertical",
+      "title": "Antenna",
+      "type": "string"
+    },
+    "entities": {
+      "items": {
+        "$ref": "#/$defs/EntityState"
+      },
+      "maxItems": 65,
+      "minItems": 2,
+      "title": "Entities",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scene_id",
+    "frequency_hz",
+    "transmit_power_dbm",
+    "max_depth",
+    "samples_per_src",
+    "max_num_paths_per_src",
+    "seed",
+    "los",
+    "specular_reflection",
+    "deterministic",
+    "antenna",
+    "entities"
+  ],
+  "title": "StaticConfig",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,411 @@
+{
+  "$defs": {
+    "LinkComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "reference_paths": {
+          "title": "Reference Paths",
+          "type": "integer"
+        },
+        "method_paths": {
+          "title": "Method Paths",
+          "type": "integer"
+        },
+        "channel_nmse": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "reference_incoherent_power_w": {
+          "title": "Reference Incoherent Power W",
+          "type": "number"
+        },
+        "method_incoherent_power_w": {
+          "title": "Method Incoherent Power W",
+          "type": "number"
+        },
+        "incoherent_power_error_db": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "reference_coherent_power_w": {
+          "title": "Reference Coherent Power W",
+          "type": "number"
+        },
+        "method_coherent_power_w": {
+          "title": "Method Coherent Power W",
+          "type": "number"
+        },
+        "coherent_power_error_db": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "channel_error_energy": {
+          "title": "Channel Error Energy",
+          "type": "number"
+        },
+        "reference_channel_energy": {
+          "title": "Reference Channel Energy",
+          "type": "number"
+        }
+      },
+      "required": [
+        "receiver_id",
+        "reference_paths",
+        "method_paths",
+        "channel_nmse",
+        "reference_incoherent_power_w",
+        "method_incoherent_power_w",
+        "incoherent_power_error_db",
+        "reference_coherent_power_w",
+        "method_coherent_power_w",
+        "coherent_power_error_db",
+        "channel_error_energy",
+        "reference_channel_energy"
+      ],
+      "title": "LinkComparison",
+      "type": "object"
+    },
+    "MatchedPath": {
+      "additionalProperties": false,
+      "properties": {
+        "topology_id": {
+          "title": "Topology Id",
+          "type": "string"
+        },
+        "reference_path_id": {
+          "title": "Reference Path Id",
+          "type": "string"
+        },
+        "method_path_id": {
+          "title": "Method Path Id",
+          "type": "string"
+        },
+        "length_error_m": {
+          "title": "Length Error M",
+          "type": "number"
+        },
+        "reflection_point_error_m": {
+          "title": "Reflection Point Error M",
+          "type": "number"
+        },
+        "delay_error_s": {
+          "title": "Delay Error S",
+          "type": "number"
+        },
+        "complex_absolute_error": {
+          "title": "Complex Absolute Error",
+          "type": "number"
+        },
+        "amplitude_absolute_error": {
+          "title": "Amplitude Absolute Error",
+          "type": "number"
+        },
+        "phase_error_rad": {
+          "$ref": "#/$defs/Quantity"
+        }
+      },
+      "required": [
+        "topology_id",
+        "reference_path_id",
+        "method_path_id",
+        "length_error_m",
+        "reflection_point_error_m",
+        "delay_error_s",
+        "complex_absolute_error",
+        "amplitude_absolute_error",
+        "phase_error_rad"
+      ],
+      "title": "MatchedPath",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unavailable Reason"
+        }
+      },
+      "required": [
+        "value",
+        "unavailable_reason"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "reference_run_id": {
+      "title": "Reference Run Id",
+      "type": "string"
+    },
+    "method_run_id": {
+      "title": "Method Run Id",
+      "type": "string"
+    },
+    "reference_method": {
+      "default": "FULL",
+      "title": "Reference Method",
+      "type": "string"
+    },
+    "method": {
+      "default": "REFIT",
+      "title": "Method",
+      "type": "string"
+    },
+    "discovered_paths": {
+      "default": 0,
+      "title": "Discovered Paths",
+      "type": "integer"
+    },
+    "restored_paths": {
+      "default": 0,
+      "title": "Restored Paths",
+      "type": "integer"
+    },
+    "search_truncated": {
+      "default": false,
+      "title": "Search Truncated",
+      "type": "boolean"
+    },
+    "search_reconstruction_attempts": {
+      "default": 0,
+      "title": "Search Reconstruction Attempts",
+      "type": "integer"
+    },
+    "search_time_s": {
+      "default": 0,
+      "title": "Search Time S",
+      "type": "number"
+    },
+    "reference_apparent_births": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reference Apparent Births",
+      "type": "array"
+    },
+    "missed_reference_births": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missed Reference Births",
+      "type": "array"
+    },
+    "discovery_precision": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "discovery_recall": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "frame_index": {
+      "title": "Frame Index",
+      "type": "integer"
+    },
+    "simulation_time_s": {
+      "title": "Simulation Time S",
+      "type": "number"
+    },
+    "frequency_offsets_hz": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Frequency Offsets Hz",
+      "type": "array"
+    },
+    "reference_paths": {
+      "title": "Reference Paths",
+      "type": "integer"
+    },
+    "method_paths": {
+      "title": "Method Paths",
+      "type": "integer"
+    },
+    "matched_paths": {
+      "items": {
+        "$ref": "#/$defs/MatchedPath"
+      },
+      "title": "Matched Paths",
+      "type": "array"
+    },
+    "missing_reference_path_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Reference Path Ids",
+      "type": "array"
+    },
+    "additional_method_path_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Additional Method Path Ids",
+      "type": "array"
+    },
+    "ambiguous_reference_path_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ambiguous Reference Path Ids",
+      "type": "array"
+    },
+    "ambiguous_method_path_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Ambiguous Method Path Ids",
+      "type": "array"
+    },
+    "geometric_mismatch_topologies": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Geometric Mismatch Topologies",
+      "type": "array"
+    },
+    "path_precision": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "path_recall": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "validated_reuse_ratio": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "matched_coefficient_nmse": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "matched_amplitude_nmse": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "aggregate_channel_nmse": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "unmatched_reference_energy_ratio": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "matched_complex_error_energy": {
+      "title": "Matched Complex Error Energy",
+      "type": "number"
+    },
+    "matched_reference_energy": {
+      "title": "Matched Reference Energy",
+      "type": "number"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/LinkComparison"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "reference_frame_time_s": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "method_frame_time_s": {
+      "$ref": "#/$defs/Quantity"
+    },
+    "reference_full_solver_calls": {
+      "title": "Reference Full Solver Calls",
+      "type": "integer"
+    },
+    "method_full_solver_calls": {
+      "title": "Method Full Solver Calls",
+      "type": "integer"
+    },
+    "reused_paths": {
+      "title": "Reused Paths",
+      "type": "integer"
+    },
+    "freshly_solved_paths": {
+      "title": "Freshly Solved Paths",
+      "type": "integer"
+    },
+    "refresh_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Refresh Reasons",
+      "type": "array"
+    },
+    "geometry_match_tolerance_m": {
+      "default": 0.001,
+      "title": "Geometry Match Tolerance M",
+      "type": "number"
+    },
+    "interpretation": {
+      "default": "Paired finite-budget numerical reference; no field-ground-truth or completeness claim",
+      "title": "Interpretation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "reference_run_id",
+    "method_run_id",
+    "reference_method",
+    "method",
+    "discovered_paths",
+    "restored_paths",
+    "search_truncated",
+    "search_reconstruction_attempts",
+    "search_time_s",
+    "reference_apparent_births",
+    "missed_reference_births",
+    "discovery_precision",
+    "discovery_recall",
+    "frame_index",
+    "simulation_time_s",
+    "frequency_offsets_hz",
+    "reference_paths",
+    "method_paths",
+    "matched_paths",
+    "missing_reference_path_ids",
+    "additional_method_path_ids",
+    "ambiguous_reference_path_ids",
+    "ambiguous_method_path_ids",
+    "geometric_mismatch_topologies",
+    "path_precision",
+    "path_recall",
+    "validated_reuse_ratio",
+    "matched_coefficient_nmse",
+    "matched_amplitude_nmse",
+    "aggregate_channel_nmse",
+    "unmatched_reference_energy_ratio",
+    "matched_complex_error_energy",
+    "matched_reference_energy",
+    "links",
+    "reference_frame_time_s",
+    "method_frame_time_s",
+    "reference_full_solver_calls",
+    "method_full_solver_calls",
+    "reused_paths",
+    "freshly_solved_paths",
+    "refresh_reasons",
+    "geometry_match_tolerance_m",
+    "interpretation"
+  ],
+  "title": "FrameComparison",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

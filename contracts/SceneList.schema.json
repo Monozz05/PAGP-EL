@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "SceneStatistics": {
+      "additionalProperties": false,
+      "properties": {
+        "buildings": {
+          "title": "Buildings",
+          "type": "integer"
+        },
+        "roads": {
+          "title": "Roads",
+          "type": "integer"
+        },
+        "electromagnetic_triangles": {
+          "title": "Electromagnetic Triangles",
+          "type": "integer"
+        },
+        "visual_triangles": {
+          "title": "Visual Triangles",
+          "type": "integer"
+        },
+        "vertices": {
+          "title": "Vertices",
+          "type": "integer"
+        },
+        "dimensions_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Dimensions M",
+          "type": "array"
+        },
+        "tagged_heights": {
+          "title": "Tagged Heights",
+          "type": "integer"
+        },
+        "levels_heights": {
+          "title": "Levels Heights",
+          "type": "integer"
+        },
+        "default_heights": {
+          "title": "Default Heights",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "buildings",
+        "roads",
+        "electromagnetic_triangles",
+        "visual_triangles",
+        "vertices",
+        "dimensions_m",
+        "tagged_heights",
+        "levels_heights",
+        "default_heights"
+      ],
+      "title": "SceneStatistics",
+      "type": "object"
+    },
+    "SceneSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "scene_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scene Sha256",
+          "type": "string"
+        },
+        "statistics": {
+          "$ref": "#/$defs/SceneStatistics"
+        },
+        "acquired_at": {
+          "title": "Acquired At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "scene_sha256",
+        "statistics",
+        "acquired_at"
+      ],
+      "title": "SceneSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/SceneSummary"
+      },
+      "title": "Scenes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scenes"
+  ],
+  "title": "SceneList",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

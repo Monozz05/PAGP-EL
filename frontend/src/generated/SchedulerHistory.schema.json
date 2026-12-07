@@ -1,0 +1,161 @@
+{
+  "$defs": {
+    "HistoryPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "frame_index": {
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "frame_time_s": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "reference_time_s": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "channel_nmse": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "path_recall": {
+          "$ref": "#/$defs/Quantity"
+        },
+        "full_calls": {
+          "title": "Full Calls",
+          "type": "integer"
+        },
+        "receivers": {
+          "items": {
+            "$ref": "#/$defs/ReceiverHistory"
+          },
+          "title": "Receivers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "frame_index",
+        "frame_time_s",
+        "reference_time_s",
+        "channel_nmse",
+        "path_recall",
+        "full_calls",
+        "receivers"
+      ],
+      "title": "HistoryPoint",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unavailable Reason"
+        }
+      },
+      "required": [
+        "value",
+        "unavailable_reason"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "ReceiverHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "risk": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Risk"
+        },
+        "allocation": {
+          "title": "Allocation",
+          "type": "integer"
+        },
+        "deferred": {
+          "title": "Deferred",
+          "type": "integer"
+        },
+        "age": {
+          "title": "Age",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "receiver_id",
+        "risk",
+        "allocation",
+        "deferred",
+        "age"
+      ],
+      "title": "ReceiverHistory",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "reference_run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Reference Run Id"
+    },
+    "points": {
+      "items": {
+        "$ref": "#/$defs/HistoryPoint"
+      },
+      "maxItems": 240,
+      "title": "Points",
+      "type": "array"
+    },
+    "interpretation": {
+      "title": "Interpretation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "reference_run_id",
+    "points",
+    "interpretation"
+  ],
+  "title": "SchedulerHistory",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

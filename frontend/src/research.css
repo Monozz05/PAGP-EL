@@ -1,0 +1,343 @@
+﻿.research-shell {
+  height: 100%;
+  background: #0c151c;
+  color: #d6e3eb;
+  font:
+    13px Inter,
+    system-ui,
+    sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+.research-header {
+  height: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 0 24px;
+  border-bottom: 1px solid #293b49;
+}
+.research-header a {
+  color: #d6e3eb;
+  text-decoration: none;
+}
+.research-header b {
+  letter-spacing: 0.15em;
+}
+.research-header span {
+  margin-left: 20px;
+  color: #8db9cb;
+}
+.research-header nav {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+.research-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(320px, 1fr) 300px;
+  min-height: 0;
+  flex: 1;
+}
+.research-layout.compact {
+  grid-template-columns: 68px minmax(320px, 1fr) 300px;
+}
+/* Immersive view (shell): the inspector has no toggle of its own, so hide it with the shell chrome. */
+.research-layout.compact.immersive {
+  grid-template-columns: 68px minmax(320px, 1fr);
+}
+.research-layout.immersive .research-inspector {
+  display: none;
+}
+.research-config,
+.research-inspector {
+  padding: 18px;
+  overflow: auto;
+  background: #111e28;
+}
+.research-config {
+  border-right: 1px solid #293b49;
+}
+.research-inspector {
+  border-left: 1px solid #293b49;
+}
+.research-shell h2 {
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 24px 0 14px;
+  color: #9dbbc9;
+}
+.research-shell label {
+  display: block;
+  margin: 12px 0;
+  color: #aac0cc;
+  line-height: 1.6;
+}
+.research-shell select,
+.research-shell input[type="number"] {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  background: #182b39;
+  border: 1px solid #354b5b;
+  color: #d6e3eb;
+  padding: 8px;
+  border-radius: 5px;
+}
+.research-shell button {
+  background: #1b303f;
+  color: #d6e3eb;
+  border: 1px solid #385363;
+  border-radius: 5px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.research-shell button:disabled {
+  opacity: 0.45;
+}
+.research-shell .research-primary {
+  background: #84e4be;
+  color: #10291f;
+  width: 100%;
+  font-weight: 650;
+}
+.research-note {
+  font-size: 11px;
+  color: #93a9b7;
+  line-height: 1.6;
+}
+.research-stage {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #14222e;
+}
+.research-toolbar {
+  min-height: 58px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.research-toolbar strong {
+  font-size: 13px;
+}
+.research-toolbar button {
+  font-size: 11px;
+  margin-left: 3px;
+}
+.research-viewport {
+  flex: 1;
+  min-height: 200px;
+  position: relative;
+}
+.research-legend {
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 10px;
+  border-top: 1px solid #293b49;
+}
+.research-timeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+.research-timeline input {
+  flex: 1;
+  min-width: 40px;
+  accent-color: #8de5c4;
+}
+.research-timeline select {
+  width: 65px;
+  margin: 0;
+}
+.research-timeline output {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.research-accounting {
+  padding: 8px 16px 16px;
+  color: #abcebd;
+  font-size: 11px;
+}
+.research-accounting span {
+  display: block;
+  color: #93a9b7;
+  margin-top: 5px;
+}
+.research-inspector dl {
+  line-height: 1.6;
+}
+.research-inspector p {
+  overflow-wrap: anywhere;
+}
+.research-inspector dt {
+  color: #7893a4;
+  font-size: 11px;
+  margin-top: 12px;
+}
+.research-inspector dd {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.research-inspector details {
+  margin-top: 20px;
+  color: #9dbbc9;
+  font-size: 11px;
+}
+.research-error {
+  background: #602f34;
+  padding: 10px 24px;
+  max-height: 130px;
+  overflow: auto;
+}
+.research-error button {
+  float: right;
+}
+.research-rejection {
+  color: #ff9296;
+  overflow-wrap: anywhere;
+}
+.research-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+@media (max-width: 1100px) {
+  .research-layout {
+    grid-template-columns: 220px minmax(250px, 1fr) 240px;
+  }
+  .research-header small {
+    display: none;
+  }
+  .research-toolbar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 800px) {
+  .research-layout {
+    grid-template-columns: 190px minmax(260px, 1fr);
+  }
+  .research-inspector {
+    grid-column: 1/-1;
+    max-height: 300px;
+  }
+  .research-shell {
+    height: auto;
+    min-height: 100vh;
+  }
+  .research-stage {
+    min-height: 650px;
+  }
+  .research-config {
+    max-height: 650px;
+  }
+}
+
+.scheduler-inspector summary,
+.adaptive-charts summary,
+.adaptive-policy summary {
+  cursor: pointer;
+  font-size: 12px;
+  color: #d2e5ef;
+  line-height: 1.6;
+}
+.scheduler-inspector {
+  border-top: 1px solid #39515f;
+  padding-top: 12px;
+}
+.scheduler-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.scheduler-table td,
+.scheduler-table th {
+  padding: 5px 3px;
+  border-bottom: 1px solid #293e4c;
+  text-align: left;
+}
+.risk-score {
+  font-size: 16px;
+  font-weight: 600;
+}
+.adaptive-chart {
+  margin: 14px 0;
+  border: 1px solid #29414e;
+  padding: 8px;
+  border-radius: 6px;
+}
+.adaptive-chart svg {
+  width: 100%;
+  display: block;
+}
+.adaptive-chart text {
+  fill: #a9c1cf;
+  font-size: 8px;
+}
+.adaptive-chart figcaption {
+  color: #c3dbe6;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+.adaptive-charts h3 {
+  font-size: 12px;
+  color: #a4cadc;
+}
+.adaptive-policy details {
+  margin-top: 12px;
+}
+
+.research-layout.compact .research-config {
+  padding: 12px 6px;
+}
+.research-layout.compact .research-config > button {
+  width: 100%;
+  padding: 8px 2px;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.scheduler-table th:nth-child(n + 2),
+.scheduler-table td:nth-child(n + 2) {
+  text-align: right;
+  min-width: 48px;
+}
+
+.research-fallback {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 8px;
+  border: 1px solid #66cfea;
+  border-radius: 999px;
+  color: #9fe2f5;
+  font-weight: 600;
+}
+.research-empty {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 360px;
+  padding: 16px 18px;
+  text-align: center;
+  background: #0f1a22e8;
+  border: 1px solid #2f4554;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.research-empty span {
+  color: #9fb4c0;
+  line-height: 1.45;
+}

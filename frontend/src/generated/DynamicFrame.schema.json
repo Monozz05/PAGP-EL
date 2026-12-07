@@ -1,0 +1,547 @@
+{
+  "$defs": {
+    "Correspondence": {
+      "additionalProperties": false,
+      "properties": {
+        "path_id": {
+          "title": "Path Id",
+          "type": "string"
+        },
+        "track_id": {
+          "title": "Track Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "appeared",
+            "continuing",
+            "uncertain"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "previous_path_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Path Id"
+        }
+      },
+      "required": [
+        "path_id",
+        "track_id",
+        "state",
+        "previous_path_id"
+      ],
+      "title": "Correspondence",
+      "type": "object"
+    },
+    "EntityState": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "transmitter",
+            "receiver",
+            "vehicle"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "position_m": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Position M",
+          "type": "array"
+        },
+        "orientation_rad": {
+          "default": [
+            0,
+            0,
+            0
+          ],
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Orientation Rad",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "position_m",
+        "orientation_rad"
+      ],
+      "title": "EntityState",
+      "type": "object"
+    },
+    "LinkSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "path_count": {
+          "title": "Path Count",
+          "type": "integer"
+        },
+        "los_count": {
+          "title": "Los Count",
+          "type": "integer"
+        },
+        "reflected_count": {
+          "title": "Reflected Count",
+          "type": "integer"
+        },
+        "coherent_power_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coherent Power Dbm"
+        },
+        "incoherent_power_dbm": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Incoherent Power Dbm"
+        },
+        "rms_delay_spread_s": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rms Delay Spread S"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unavailable Reason"
+        }
+      },
+      "required": [
+        "receiver_id",
+        "path_count",
+        "los_count",
+        "reflected_count",
+        "coherent_power_dbm",
+        "incoherent_power_dbm",
+        "rms_delay_spread_s",
+        "unavailable_reason"
+      ],
+      "title": "LinkSummary",
+      "type": "object"
+    },
+    "PathDetail": {
+      "additionalProperties": false,
+      "properties": {
+        "path_id": {
+          "title": "Path Id",
+          "type": "string"
+        },
+        "length_m": {
+          "title": "Length M",
+          "type": "number"
+        },
+        "gain_db": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Gain Db"
+        },
+        "primitive_indices": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Primitive Indices",
+          "type": "array"
+        },
+        "material_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Material Ids",
+          "type": "array"
+        },
+        "maximum_surface_error_m": {
+          "title": "Maximum Surface Error M",
+          "type": "number"
+        },
+        "maximum_specular_error": {
+          "title": "Maximum Specular Error",
+          "type": "number"
+        },
+        "delay_length_error_m": {
+          "title": "Delay Length Error M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "path_id",
+        "length_m",
+        "gain_db",
+        "primitive_indices",
+        "material_ids",
+        "maximum_surface_error_m",
+        "maximum_specular_error",
+        "delay_length_error_m"
+      ],
+      "title": "PathDetail",
+      "type": "object"
+    },
+    "PathEvents": {
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "items": {
+            "$ref": "#/$defs/Correspondence"
+          },
+          "title": "Current",
+          "type": "array"
+        },
+        "disappeared_track_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Disappeared Track Ids",
+          "type": "array"
+        },
+        "uncertain_previous_track_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertain Previous Track Ids",
+          "type": "array"
+        },
+        "interpretation": {
+          "const": "observed_full_recomputation_not_reuse",
+          "default": "observed_full_recomputation_not_reuse",
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "current",
+        "disappeared_track_ids",
+        "uncertain_previous_track_ids",
+        "interpretation"
+      ],
+      "title": "PathEvents",
+      "type": "object"
+    },
+    "PropagationPath": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "transmitter_id": {
+          "title": "Transmitter Id",
+          "type": "string"
+        },
+        "receiver_id": {
+          "title": "Receiver Id",
+          "type": "string"
+        },
+        "vertices_m": {
+          "items": {
+            "maxItems": 3,
+            "minItems": 3,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "minItems": 2,
+          "title": "Vertices M",
+          "type": "array"
+        },
+        "interaction_object_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Interaction Object Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "los",
+            "specular"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "computed",
+            "reused",
+            "discovered"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "delay_s": {
+          "minimum": 0,
+          "title": "Delay S",
+          "type": "number"
+        },
+        "coefficient_real": {
+          "title": "Coefficient Real",
+          "type": "number"
+        },
+        "coefficient_imag": {
+          "title": "Coefficient Imag",
+          "type": "number"
+        },
+        "coefficient_convention": {
+          "const": "baseband_at_carrier",
+          "default": "baseband_at_carrier",
+          "title": "Coefficient Convention",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "transmitter_id",
+        "receiver_id",
+        "vertices_m",
+        "interaction_object_ids",
+        "kind",
+        "state",
+        "delay_s",
+        "coefficient_real",
+        "coefficient_imag",
+        "coefficient_convention"
+      ],
+      "title": "PropagationPath",
+      "type": "object"
+    },
+    "SimulationFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "scene_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Scene Sha256",
+          "type": "string"
+        },
+        "frame_index": {
+          "minimum": 0,
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "simulation_time_s": {
+          "minimum": 0,
+          "title": "Simulation Time S",
+          "type": "number"
+        },
+        "frequency_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Frequency Hz",
+          "type": "number"
+        },
+        "provenance": {
+          "enum": [
+            "sionna_rt",
+            "validated_incremental"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "purpose": {
+          "enum": [
+            "compatibility_fixture",
+            "research"
+          ],
+          "title": "Purpose",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "$ref": "#/$defs/EntityState"
+          },
+          "title": "Entities",
+          "type": "array"
+        },
+        "paths": {
+          "items": {
+            "$ref": "#/$defs/PropagationPath"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "scene_id",
+        "scene_sha256",
+        "frame_index",
+        "simulation_time_s",
+        "frequency_hz",
+        "provenance",
+        "purpose",
+        "entities",
+        "paths"
+      ],
+      "title": "SimulationFrame",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scenario_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Scenario Sha256",
+      "type": "string"
+    },
+    "state_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "State Sha256",
+      "type": "string"
+    },
+    "frame": {
+      "$ref": "#/$defs/SimulationFrame"
+    },
+    "vehicle_poses": {
+      "items": {
+        "$ref": "#/$defs/EntityState"
+      },
+      "title": "Vehicle Poses",
+      "type": "array"
+    },
+    "path_details": {
+      "items": {
+        "$ref": "#/$defs/PathDetail"
+      },
+      "title": "Path Details",
+      "type": "array"
+    },
+    "links": {
+      "items": {
+        "$ref": "#/$defs/LinkSummary"
+      },
+      "title": "Links",
+      "type": "array"
+    },
+    "events": {
+      "$ref": "#/$defs/PathEvents"
+    },
+    "timings_s": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Timings S",
+      "type": "object"
+    },
+    "geometry_maximum_error_m": {
+      "title": "Geometry Maximum Error M",
+      "type": "number"
+    },
+    "recorded_at": {
+      "title": "Recorded At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "scenario_sha256",
+    "state_sha256",
+    "frame",
+    "vehicle_poses",
+    "path_details",
+    "links",
+    "events",
+    "timings_s",
+    "geometry_maximum_error_m",
+    "recorded_at"
+  ],
+  "title": "DynamicFrame",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

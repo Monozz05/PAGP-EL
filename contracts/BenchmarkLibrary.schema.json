@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "BenchmarkPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "work_items": {
+          "minimum": 0,
+          "title": "Work Items",
+          "type": "integer"
+        },
+        "cpu_ms": {
+          "minimum": 0,
+          "title": "Cpu Ms",
+          "type": "number"
+        },
+        "cuda_ms": {
+          "minimum": 0,
+          "title": "Cuda Ms",
+          "type": "number"
+        },
+        "kernel_ms": {
+          "minimum": 0,
+          "title": "Kernel Ms",
+          "type": "number"
+        },
+        "transfer_ms": {
+          "minimum": 0,
+          "title": "Transfer Ms",
+          "type": "number"
+        },
+        "device_bytes": {
+          "minimum": 0,
+          "title": "Device Bytes",
+          "type": "integer"
+        },
+        "mismatches": {
+          "minimum": 0,
+          "title": "Mismatches",
+          "type": "integer"
+        },
+        "full_calls": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Full Calls"
+        },
+        "speedup": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speedup"
+        }
+      },
+      "required": [
+        "label",
+        "work_items",
+        "cpu_ms",
+        "cuda_ms",
+        "kernel_ms",
+        "transfer_ms",
+        "device_bytes",
+        "mismatches",
+        "full_calls",
+        "speedup"
+      ],
+      "title": "BenchmarkPoint",
+      "type": "object"
+    },
+    "BenchmarkReport": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "device": {
+          "title": "Device",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/BenchmarkPoint"
+          },
+          "maxItems": 240,
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "device",
+        "source",
+        "limitations",
+        "points"
+      ],
+      "title": "BenchmarkReport",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "reports": {
+      "items": {
+        "$ref": "#/$defs/BenchmarkReport"
+      },
+      "maxItems": 32,
+      "title": "Reports",
+      "type": "array"
+    }
+  },
+  "required": [
+    "reports"
+  ],
+  "title": "BenchmarkLibrary",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
