@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0",
+  "id": "p3-stationary-free",
+  "name": "CONTROLLED | unchanged free space",
+  "description": "Short deterministic full-recomputation demonstration; not a large research study",
+  "scene_id": "dynamic-free-space",
+  "scene_sha256": "d2875ae22c03d5cb4113b491f4d2a44ba20e0f75d775a83cb837496d21e8c56c",
+  "purpose": "compatibility_fixture",
+  "clock": {
+    "duration_s": 4.0,
+    "step_s": 0.25
+  },
+  "solver": {
+    "scene_id": "dynamic-free-space",
+    "frequency_hz": 3500000000.0,
+    "transmit_power_dbm": 30.0,
+    "max_depth": 0,
+    "samples_per_src": 50000,
+    "max_num_paths_per_src": 100000,
+    "seed": 91,
+    "los": true,
+    "specular_reflection": true,
+    "deterministic": true,
+    "antenna": "single_isotropic_vertical",
+    "entities": [
+      {
+        "id": "tx-01",
+        "kind": "transmitter",
+        "position_m": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "orientation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "rx-01",
+        "kind": "receiver",
+        "position_m": [
+          10.0,
+          0.0,
+          2.0
+        ],
+        "orientation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "vehicles": [],
+  "receivers": [
+    {
+      "id": "rx-01",
+      "kind": "stationary",
+      "trajectory": {
+        "waypoints": [
+          {
+            "position_m": [
+              10.0,
+              0.0,
+              2.0
+            ],
+            "time_s": null
+          }
+        ],
+        "speed_m_s": null,
+        "end": "hold",
+        "stationary_heading_rad": 0.0,
+        "route_id": null
+      },
+      "parent_vehicle_id": null,
+      "local_offset_m": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "antenna": "single_isotropic_vertical"
+    }
+  ]
+}

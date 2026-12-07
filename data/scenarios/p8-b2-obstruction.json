@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0",
+  "id": "p8-b2-obstruction",
+  "name": "B2 real-road vehicle obstruction",
+  "description": "Short deterministic full-recomputation demonstration; not a large research study",
+  "scene_id": "bengaluru-indiranagar-1200",
+  "scene_sha256": "019ea7226a0a96d08b67b0dacdbbf64fae8ad6dd0b5f510fae2ca0d91c3e97d9",
+  "purpose": "research",
+  "clock": {
+    "duration_s": 4.0,
+    "step_s": 0.25
+  },
+  "solver": {
+    "scene_id": "bengaluru-indiranagar-1200",
+    "frequency_hz": 3500000000.0,
+    "transmit_power_dbm": 30.0,
+    "max_depth": 1,
+    "samples_per_src": 50000,
+    "max_num_paths_per_src": 100000,
+    "seed": 91,
+    "los": true,
+    "specular_reflection": true,
+    "deterministic": true,
+    "antenna": "single_isotropic_vertical",
+    "entities": [
+      {
+        "id": "tx-01",
+        "kind": "transmitter",
+        "position_m": [
+          69.51043662492079,
+          59.20063646563683,
+          1.5
+        ],
+        "orientation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "rx-01",
+        "kind": "receiver",
+        "position_m": [
+          61.51511911927123,
+          58.92696150541265,
+          1.5
+        ],
+        "orientation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "vehicles": [
+    {
+      "id": "van-01",
+      "model": "van",
+      "color": "#32aabb",
+      "dimensions_m": [
+        4.8,
+        1.9,
+        2.4
+      ],
+      "material_id": "vehicle-metal",
+      "trajectory": {
+        "waypoints": [
+          {
+            "position_m": [
+              65.23910291187187,
+              67.0591164911743,
+              0.0
+            ],
+            "time_s": null
+          },
+          {
+            "position_m": [
+              65.78645283232017,
+              51.068481479875175,
+              0.0
+            ],
+            "time_s": null
+          }
+        ],
+        "speed_m_s": 4.0,
+        "end": "hold",
+        "stationary_heading_rad": 0.0,
+        "route_id": "road-27227507-0"
+      }
+    }
+  ],
+  "receivers": [
+    {
+      "id": "rx-01",
+      "kind": "stationary",
+      "trajectory": {
+        "waypoints": [
+          {
+            "position_m": [
+              61.51511911927123,
+              58.92696150541265,
+              1.5
+            ],
+            "time_s": null
+          }
+        ],
+        "speed_m_s": null,
+        "end": "hold",
+        "stationary_heading_rad": 0.0,
+        "route_id": null
+      },
+      "parent_vehicle_id": null,
+      "local_offset_m": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "antenna": "single_isotropic_vertical"
+    }
+  ]
+}

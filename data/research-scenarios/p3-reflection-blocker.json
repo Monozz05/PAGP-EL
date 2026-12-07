@@ -1,0 +1,122 @@
+{
+  "schema_version": "2.0",
+  "id": "p3-reflection-blocker",
+  "name": "CONTROLLED | reflected segment obstruction",
+  "description": "Short deterministic full-recomputation demonstration; not a large research study",
+  "scene_id": "dynamic-reflection",
+  "scene_sha256": "f2ba2b7158eff0b3e44f1b905b059251edbd29dde42b329ae487bac0f94ad678",
+  "purpose": "compatibility_fixture",
+  "clock": {
+    "duration_s": 4.0,
+    "step_s": 0.25
+  },
+  "solver": {
+    "scene_id": "dynamic-reflection",
+    "frequency_hz": 3500000000.0,
+    "transmit_power_dbm": 30.0,
+    "max_depth": 1,
+    "samples_per_src": 50000,
+    "max_num_paths_per_src": 100000,
+    "seed": 91,
+    "los": false,
+    "specular_reflection": true,
+    "deterministic": true,
+    "antenna": "single_isotropic_vertical",
+    "entities": [
+      {
+        "id": "tx-01",
+        "kind": "transmitter",
+        "position_m": [
+          -8.0,
+          -8.0,
+          1.5
+        ],
+        "orientation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "rx-01",
+        "kind": "receiver",
+        "position_m": [
+          8.0,
+          -8.0,
+          1.5
+        ],
+        "orientation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "vehicles": [
+    {
+      "id": "van-01",
+      "model": "van",
+      "color": "#32aabb",
+      "dimensions_m": [
+        4.8,
+        1.9,
+        2.4
+      ],
+      "material_id": "vehicle-metal",
+      "trajectory": {
+        "waypoints": [
+          {
+            "position_m": [
+              -12.0,
+              -4.0,
+              0.0
+            ],
+            "time_s": 0.0
+          },
+          {
+            "position_m": [
+              4.0,
+              -4.0,
+              0.0
+            ],
+            "time_s": 4.0
+          }
+        ],
+        "speed_m_s": null,
+        "end": "hold",
+        "stationary_heading_rad": 0.0,
+        "route_id": null
+      }
+    }
+  ],
+  "receivers": [
+    {
+      "id": "rx-01",
+      "kind": "stationary",
+      "trajectory": {
+        "waypoints": [
+          {
+            "position_m": [
+              8.0,
+              -8.0,
+              1.5
+            ],
+            "time_s": null
+          }
+        ],
+        "speed_m_s": null,
+        "end": "hold",
+        "stationary_heading_rad": 0.0,
+        "route_id": null
+      },
+      "parent_vehicle_id": null,
+      "local_offset_m": [
+        0.0,
+        0.0,
+        2.0
+      ],
+      "antenna": "single_isotropic_vertical"
+    }
+  ]
+}
