@@ -1,0 +1,217 @@
+{
+  "schema_version": "2.0",
+  "id": "dynamic-500a402de44b42ae",
+  "scenario": {
+    "schema_version": "2.0",
+    "id": "post-cancel-1796643590484",
+    "name": "Controlled \u00b7 moving receivers",
+    "description": "Short deterministic full-recomputation demonstration; not a large research study",
+    "scene_id": "dynamic-free-space",
+    "scene_sha256": "d2875ae22c03d5cb4113b491f4d2a44ba20e0f75d775a83cb837496d21e8c56c",
+    "purpose": "compatibility_fixture",
+    "clock": {
+      "duration_s": 0.05,
+      "step_s": 0.05
+    },
+    "solver": {
+      "scene_id": "dynamic-free-space",
+      "frequency_hz": 3500000000.0,
+      "transmit_power_dbm": 30.0,
+      "max_depth": 0,
+      "samples_per_src": 50000,
+      "max_num_paths_per_src": 100000,
+      "seed": 91,
+      "los": true,
+      "specular_reflection": true,
+      "deterministic": true,
+      "antenna": "single_isotropic_vertical",
+      "entities": [
+        {
+          "id": "tx-01",
+          "kind": "transmitter",
+          "position_m": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "rx-01",
+          "kind": "receiver",
+          "position_m": [
+            10.0,
+            0.0,
+            2.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "rx-02",
+          "kind": "receiver",
+          "position_m": [
+            0.0,
+            12.0,
+            2.0
+          ],
+          "orientation_rad": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    "vehicles": [],
+    "receivers": [
+      {
+        "id": "rx-01",
+        "kind": "independent",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                10.0,
+                0.0,
+                2.0
+              ],
+              "time_s": null
+            },
+            {
+              "position_m": [
+                30.0,
+                0.0,
+                2.0
+              ],
+              "time_s": null
+            }
+          ],
+          "speed_m_s": 5.0,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        },
+        "parent_vehicle_id": null,
+        "local_offset_m": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "antenna": "single_isotropic_vertical"
+      },
+      {
+        "id": "rx-02",
+        "kind": "independent",
+        "trajectory": {
+          "waypoints": [
+            {
+              "position_m": [
+                0.0,
+                12.0,
+                2.0
+              ],
+              "time_s": null
+            },
+            {
+              "position_m": [
+                12.0,
+                12.0,
+                2.0
+              ],
+              "time_s": null
+            }
+          ],
+          "speed_m_s": 3.0,
+          "end": "hold",
+          "stationary_heading_rad": 0.0,
+          "route_id": null
+        },
+        "parent_vehicle_id": null,
+        "local_offset_m": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "antenna": "single_isotropic_vertical"
+      }
+    ]
+  },
+  "scenario_sha256": "4d7aa2584a2560db3e292b7f674702403e133e70e9c06a5f041013ba22d9ee4a",
+  "state": "completed",
+  "stage": "Every requested frame computed and committed",
+  "created_at": "2026-12-07T11:39:50.502835+00:00",
+  "updated_at": "2026-12-07T11:39:54.160293+00:00",
+  "expected_frames": 2,
+  "frames": [
+    {
+      "index": 0,
+      "simulation_time_s": 0.0,
+      "sha256": "1710a3dac4a43941d20f28df75912df5745667ee6ec1d42162e96fd78ec0c5c0",
+      "bytes": 2987,
+      "timings_s": {
+        "geometry_update": 0.00024470011703670025,
+        "full_trace_including_lazy_acceleration_update": 0.033321999944746494,
+        "extraction_validation_tracking": 0.003289199899882078,
+        "serialization_and_atomic_frame_write": 0.002321499865502119,
+        "frame_compute_and_write": 0.0396312999073416
+      },
+      "path_count": 2,
+      "los_count": 2
+    },
+    {
+      "index": 1,
+      "simulation_time_s": 0.05,
+      "sha256": "ccfe99f55366ce46701bc09c4bf9d3dba5aa1ddafbd0c32e77f889b2950a40d4",
+      "bytes": 3086,
+      "timings_s": {
+        "geometry_update": 0.00028820009902119637,
+        "full_trace_including_lazy_acceleration_update": 0.006397200049832463,
+        "extraction_validation_tracking": 0.00099839991889894,
+        "serialization_and_atomic_frame_write": 0.001709700096398592,
+        "frame_compute_and_write": 0.009606299921870232
+      },
+      "path_count": 2,
+      "los_count": 2
+    }
+  ],
+  "error": null,
+  "request": null,
+  "packages": {
+    "numpy": "2.3.5",
+    "pydantic": "2.12.5",
+    "fastapi": "0.165.2",
+    "uvicorn": "0.55.0",
+    "filelock": "3.20.0",
+    "shapely": "2.1.2",
+    "sionna-rt": "2.2.1",
+    "mitsuba": "3.9.1",
+    "drjit": "1.5.0",
+    "cupy-cuda12x": "14.2.0",
+    "cuda-toolkit": "12.9.2.0"
+  },
+  "adapter": "cuda_ad_mono_polarized",
+  "gpu_memory": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "device_used_mib": 151.0,
+    "device_total_mib": 6144.0,
+    "driver": "621.14",
+    "scope": "device-wide instantaneous sample, not worker allocation or peak",
+    "unavailable_reason": null
+  },
+  "timings_s": {
+    "worker_preflight_before_gpu_imports": 0.0029190999921411276,
+    "worker_gpu_imports": 2.8312028001528233,
+    "scene_initialization": 0.1010843999683857,
+    "worker_wall_total": 3.0702992000151426
+  },
+  "worker_pid": 58192,
+  "update_mechanism": "Sionna SceneObject.orientation/position; scene parameters notified; all paths recomputed"
+}

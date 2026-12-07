@@ -1,0 +1,11 @@
+jitc_llvm_init(): LLVM API initialization failed ..
+Traceback (most recent call last):
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\dynamic_worker.py", line 30, in main
+    execute(run, scene, args.root)
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\dynamic_engine.py", line 173, in execute
+    save_run(run, root)
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\dynamic_storage.py", line 48, in save_run
+    atomic_json(root / safe_id(run.id) / "run.json", run.model_dump(mode="json"))
+  File "C:\Users\Manjo\Desktop\7thSemEL2\src\wave_twin\storage.py", line 24, in atomic_json
+    os.replace(temporary, path)
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Manjo\\Desktop\\7thSemEL2\\data\\dynamic-runs\\dynamic-b8a543c770d34f5f\\tmp0aenvl48.tmp' -> 'C:\\Users\\Manjo\\Desktop\\7thSemEL2\\data\\dynamic-runs\\dynamic-b8a543c770d34f5f\\run.json'
