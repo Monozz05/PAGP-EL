@@ -1,0 +1,236 @@
+{
+  "matrix_results": "docs/phase9/processed/matrix-20261207T105135Z/results.json",
+  "matrix_results_sha256": "ca3e10a73dc2deeb442e75aa6083c2b0d6fe934eb06a3ee87b30707869da495a",
+  "statistics": "docs/phase9/figures/matrix-20261207T105135Z/statistics.json",
+  "statistics_sha256": "8eaae40554b9211064e0e00ab168b29c33cdae0b8f9aae9c090698a4f4582a19",
+  "hold": "docs/phase9/processed/auxiliary-20261207T110238Z/hold.json",
+  "hold_sha256": "9302bfbda5cc8089321c7a3f504cd636ee815ceb92a296599cec4b7c31e68d2c",
+  "coverage": "docs/phase9/processed/auxiliary-20261207T110238Z/coverage.json",
+  "coverage_sha256": "989d38f939e45ffaf81b716c9e6fe8610342d21ce2a626dd21389d33e340a8b4",
+  "kernels": "docs/phase9/kernels-20261207T110333Z/results.json",
+  "kernels_sha256": "f951a6c6ec4f18d26eb089cf424027b63fa96d842684609a1b58d6c443d008f1",
+  "generator_sha256": "8d51fefbcf0335f0613e81655296b4442bfffd6145c631b9dc22640f5e166c1c",
+  "plan_sha256": "eee2cf40bd264603a9f24719df914ff7cc8d596f38c0706d4348e32a248e7d1d",
+  "tables": [
+    {
+      "name": "T00-trial-accounting",
+      "title": "Phase 9 trial accounting by experiment directory",
+      "rows": 3,
+      "note": "Counts come from progress.json and attempt directories; preserved attempts are never deleted.",
+      "files": {
+        "md": "e8cac4ac589d774c4113794e7e6cb766a1fef2090e868f4e8430c15d47498399",
+        "csv": "2b66159e671cbb583e64b19446ca4af3ed310935a5cce6891192fd8659f4e3a1",
+        "tex": "67b0ce418f5c65cb118507d64dbffaf2acbb5d3153ec5f3f8cd42fbf836fc38e"
+      }
+    },
+    {
+      "name": "T01-experiment-groups",
+      "title": "Frozen experiment groups (overlapping membership)",
+      "rows": 10,
+      "note": "Groups overlap deliberately; do not sum trial counts across groups. All listed trials are sealed and verified.",
+      "files": {
+        "md": "36083c16f12619d314e76a28f61bc5c76ab5072ea442c66792df95c914c702cf",
+        "csv": "bbdff608052270bed4a89b70c44ee3dbe8e0addc15d75101007b227134bc30bb",
+        "tex": "a3ef07b4ac7825960fb140759a20dd2a85738444c91b5a9565ef9fd24337829f"
+      }
+    },
+    {
+      "name": "T02-environment",
+      "title": "Hardware and software environment",
+      "rows": 17,
+      "note": "Versions from the pinned project environment; GPU from the leased kernel benchmark.",
+      "files": {
+        "md": "cf445abac5d1212ea38f7117f90865c68eb4bcad7c19a8c73af1c72103883d10",
+        "csv": "16929808e6749c10dd0e38e01fb3944efa2559d6023ef7969dae108484a2df4f",
+        "tex": "9f1ac8987c08bd5bd5400eb6b37843fc9d9125525a1305d6d3d3d4bad24f3c64"
+      }
+    },
+    {
+      "name": "T03-scenes",
+      "title": "Scene characteristics (unchanged canonical scenes)",
+      "rows": 2,
+      "note": "Source: docs/phase9/figures/context-v1/01-b1-b2-geometry-data.json. Default heights are estimated, not measured.",
+      "files": {
+        "md": "94ef371b0fa1931379b049af4fcdd87c42a2773408d0195ea7949bd7109c76f6",
+        "csv": "41a34241f77cf7a87d0340ffbf8608b95d4040a8fd01194cd395a92cb152705a",
+        "tex": "207e5c8bb4279e28bba4b042edc6da38bae219e44eeefe328e9b8a390fad838f"
+      }
+    },
+    {
+      "name": "T04-methods",
+      "title": "Frozen method definitions",
+      "rows": 9,
+      "note": "Budgets count reflected reconstruction attempts, not time; LOS, validation and FULL are outside the budget.",
+      "files": {
+        "md": "6db05eb8de3f26639ab2e38f5cf405bc84f1181563fab800af5c0100c704f7ee",
+        "csv": "2cf849fba0ce51d408bb1e80c55c5f56d1d50894735e55e520f602e2a84f0f6a",
+        "tex": "122c13351d345112d638782597f72c08f3e8e71d93b8a699e67c5f326004dc82"
+      }
+    },
+    {
+      "name": "T05-accuracy",
+      "title": "Numerical agreement with paired FULL (run-level)",
+      "rows": 42,
+      "note": "Run NMSE pools channel energy over receivers, frames and 5 offsets; matched metrics use uniquely matched paths only. Precision/recall are relative to finite-budget FULL, not physical truth.",
+      "files": {
+        "md": "61ed72db9883c0de8f83f92d83bb038b4a18714db906334ab251c59fba9270df",
+        "csv": "f725e3ec40634c9d3ccaecf86eb2c182cf8f52b84652c1fa85e62bea3441d6cd",
+        "tex": "32e5178d5ac46594e87144dad68436b60e22b2f620063a2f59dfcdc4aa6379b4"
+      }
+    },
+    {
+      "name": "T06-paired-ratios",
+      "title": "Paired run-level ratios (exact scenario hash and repeat)",
+      "rows": 28,
+      "note": "Ratio >1 means the first method has larger error/time. Exploratory paired percentile bootstrap (seed 901, 4,000 resamples) only for >=5 defined pairs; zero-valued errors make a ratio undefined and are excluded with count. Not significance tests.",
+      "files": {
+        "md": "35a81b4d5a61df5da04650b157a0ee5ba5f00480797b9ba1a6950116ea07fec1",
+        "csv": "541ae08cdc85b0661fe2b0e69c4a294d82faaebbfe159cece319663524b7702b",
+        "tex": "db01abc0fa277dfb9ff04e73023c07e5a8ab840b54154df725907ac986d7748f"
+      }
+    },
+    {
+      "name": "T07-scheduling-missing-paths",
+      "title": "ADAPT versus round-robin: missing reference path-frames",
+      "rows": 11,
+      "note": "Per exact realization; positive difference means ADAPT missed more reference path-frames. Historical reproduction families are development evidence.",
+      "files": {
+        "md": "6f4cf1496d600cfbd0f0623e0d2217e21c95ca62dcd20ca82640a3d424c3def7",
+        "csv": "8ed816abc4fe7d9d3bfb3f6183a81aee0c210242b56a139b21a456564353a410",
+        "tex": "3bbe056295bc3891c9e218a2223a3df0ba763f363544469537475de954e4317c"
+      }
+    },
+    {
+      "name": "T08-scheduling",
+      "title": "Scheduling, budgets and ablations (CPU backend)",
+      "rows": 20,
+      "note": "Fixed total budgets, not per-receiver budgets. Equal nominal budgets do not imply equal measured cost.",
+      "files": {
+        "md": "b3a1967b70dc7dbe6209964b41fe599e5f22773a98286c55accafc9dc18f176c",
+        "csv": "d8ff294dd125ba93e7c1188601cf237d1fbd5a20cc5bd84beddfb5d55b0d5e0c",
+        "tex": "7a162324dc082b54455e988f0fb506b2a9ae4c426d7de76af51f9a47ff0b200c"
+      }
+    },
+    {
+      "name": "T09-discovery",
+      "title": "Apparent path births/restorations relative to paired FULL",
+      "rows": 25,
+      "note": "Events are relative to finite-budget FULL, not physical births. Unrecovered episodes have undefined delay (excluded from the median), never zero.",
+      "files": {
+        "md": "e077a24b8e0326742d6f9e52975ed4b5b53255426749c20e1bb452d995648ebc",
+        "csv": "e3fb56ae3ddfb39a3c2116b0a06551fa3d69676b37bb6c8b4d2937252494b39b",
+        "tex": "9f3789d357bee723ccad1bada0ddffc9be4852201342cc32ca521c514e4575e8"
+      }
+    },
+    {
+      "name": "T10-cpu-cuda-end-to-end",
+      "title": "Same-method CPU/CUDA pairs: complete-process time",
+      "rows": 20,
+      "note": "All 80 pairs (1640 frames) checked; pairs with any scientific-output mismatch: 0. Zero-custom-work pairs get no speedup ratio. Workstation not isolated.",
+      "files": {
+        "md": "3b43dab5eec32462b6eb96adbb00da98bc93bc8cc6d22871794b71064c4233c1",
+        "csv": "cce9a92517718aa8bc90944283d4ffc24fd3969a749179cb88282fb942f650d2",
+        "tex": "b420f6112f9cf42619cfbff2ce5fff51b0c9f5085048edf4635e8c18976a39a1"
+      }
+    },
+    {
+      "name": "T11-speed-vs-full",
+      "title": "Complete-process FULL/method time ratio (paired with exact FULL)",
+      "rows": 87,
+      "note": "Ratio >1 means the method's complete process was faster than its paired FULL process. Includes startup, initialization, fallback and shutdown.",
+      "files": {
+        "md": "364f4c96a7293fa1f2668b1caa845f00d077628b81b944028829591a1f5e0720",
+        "csv": "ff669d41ea3ebd7b2070b1b13964e210ae72743c17bc9cc937f1d775a923dcc1",
+        "tex": "b5f364b735a9f71bcf466a1741f9ae20752530afb2b0e1ef0a72b50b9489d0bd"
+      }
+    },
+    {
+      "name": "T12-kernel-benchmark",
+      "title": "Unchanged custom CUDA visibility microbenchmark (median of repetitions)",
+      "rows": 8,
+      "note": "Device NVIDIA GeForce RTX 3060 Laptop GPU; float64; block 128; one-time initialization excluded from rows (cuda_context 2.485 s, nvrtc_compile_or_cache_load 0.2878 s). Microbenchmark of attempt a002 (a001 failed before measurement); not complete-frame speedup.",
+      "files": {
+        "md": "5114dca69cf94311e0442226444eb55efb37aa8ace8989b6043d91c2eb1878a5",
+        "csv": "ab5f5f5cc05b36ca3de1d93bb539ce70e006beec35188ac17fd3776585878ae1",
+        "tex": "79f14d1987e135912d51aec069674084db4bda0c4c7908033a8f8c5f2e67e306"
+      }
+    },
+    {
+      "name": "T13-scalability",
+      "title": "Receiver-population and B1/B2 scalability (complete workers)",
+      "rows": 27,
+      "note": "Population cells are exact receiver subsets of one 64-receiver realization (timing repeats at r16/n=5). Device memory is sampled device-wide; RSS is launcher-sampled, not a peak.",
+      "files": {
+        "md": "5d61b5235aaaa3c07b2ef0efcc0282115ce5b48f09c30de188b585e240b33ac1",
+        "csv": "268896bb4185248149cb75c90ce313334abb8a241021b6c7a14c9d667a3ca90a",
+        "tex": "6e88e674b1d485295480fd20c56ae4b173558236f95b360ba3f57e42f25295be"
+      }
+    },
+    {
+      "name": "T14-runtime-decomposition",
+      "title": "Runtime decomposition: per-run mean of named stage totals (s)",
+      "rows": 16,
+      "note": "Named stages may nest and are NOT additive; compare columns, do not sum them. Outside-frame time = process minus recorded frame totals (imports, initialization, shutdown). Conditional no-fallback frame time is secondary to complete-run time.",
+      "files": {
+        "md": "cb91ef3c45ebf12b346349e10ccb18a9bcf66498221721d120ab6d14cdc1f059",
+        "csv": "e5d966cd886f6e7ca47eb0dc4d299e19c6c527a39b3b637f86df465cfab4d000",
+        "tex": "4c27bcabdc896991e229fb6ddef3c1842e3e3f0fa9d04cdf63d62ec9f16a4dbb"
+      }
+    },
+    {
+      "name": "T18-full-fallback",
+      "title": "FULL calls and recorded refresh reasons per family and method",
+      "rows": 85,
+      "note": "Every FULL call is counted, including the initial solve. near_grazing_outside_verified_reuse_domain is the preserved cos(incidence)>=0.2 guard; it was not relaxed.",
+      "files": {
+        "md": "cc7e60d559cc4c5c43c2be24f7878f5607da7a8474495611867c4af08a0df1b5",
+        "csv": "f4f612812c866afa2656d90bb82e1cc8b7f3c45b2a309bf6b598ca57c5e16d1d",
+        "tex": "2b039c8bc00505489c007a1c8e1985fb6a74055d6cde9fabf7517d74af596b6f"
+      }
+    },
+    {
+      "name": "T15-held-out",
+      "title": "Held-out movement realizations (41 frames each, existing geography)",
+      "rows": 17,
+      "note": "Frozen before inspection; no retuning. Not held-out-city generalization. 41 correlated frames per run are not 41 samples.",
+      "files": {
+        "md": "f23b28f09dc7b1b4265dc3a77bd3fdef482532cc62d585396326bdb7956858ad",
+        "csv": "f365ab23bcea72f3748a9b881a495a5d55eff4963193bf412a2b484eb151acb3",
+        "tex": "6c4cac5d05a00795daa9c973fe6eb10355e9af7391d28f3f89106ac1db7401f0"
+      }
+    },
+    {
+      "name": "T16-hold4",
+      "title": "Auxiliary HOLD-4 (channel-only) versus paired FULL",
+      "rows": 10,
+      "note": "HOLD-4 holds the previous FULL channel for 3 of every 4 frames. No path geometry, recall or reflection metrics exist for it. Process time comes from an independent Sionna session.",
+      "files": {
+        "md": "c3317c52ba75a1482ce4d6b062f23a23fc03383f6494d9b96d0b6f669080ca82",
+        "csv": "e7fba32312d3c96f3b1a8eae0e74b771ba337b8afa6039f5ed88948b357fa78a",
+        "tex": "c7e63398cf68bfe2c8406af8eca27ebcac1bf31f2dbcc711ec84c1d5bdccdfac"
+      }
+    },
+    {
+      "name": "T19-coverage-seed-spread",
+      "title": "Coverage seed-to-seed spread of native estimates",
+      "rows": 6,
+      "note": "Numerical sampling variability across solver seeds on identical geometry; not physical uncertainty.",
+      "files": {
+        "md": "d4a6be3f77b796e662996fcacc13a7dce98a6883222dfcb0a70ecf4dfd4ccf49",
+        "csv": "236c1bd20d9d826767e350ca55a8f8d7e7d4d2a5bedeeccb2e3a434938703ebc",
+        "tex": "102d1d350b616249619cb653ca73230d0ee2121df52bb2b9873b575264e6c439"
+      }
+    },
+    {
+      "name": "T17-coverage",
+      "title": "Separate native Sionna coverage capability study",
+      "rows": 27,
+      "note": "Native noncoherent matched-receiver cell averages; not incremental point links and not accelerated by custom CUDA. Zero estimates do not prove absence; convergence is numerical, not physical error.",
+      "files": {
+        "md": "8104f662dd42ab79c3bcbf82123815d4b5c0e0ffc9beba5da8b22e11fecea6a6",
+        "csv": "d0d0f1b2b9946fc69040a8fe5b083869de735dbd032a74f16210163f56e04747",
+        "tex": "8ea31a356649de36503eddc363f74f7fa6fd921c87b3644776b7876567dffde5"
+      }
+    }
+  ]
+}
